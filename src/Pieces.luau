@@ -4,10 +4,11 @@ local gold = Color3.fromRGB(180,141,83)
 local ink = Color3.fromRGB(24,22,19)
 local teal = Color3.fromRGB(48,63,52)
 
-return function(form, enemy, tint)
+return function(form, enemy, tint, aggressive)
     local model = Instance.new("Model")
     model.Name = enemy and "Guard" or "Hero"
-    local body = enemy and Color3.fromRGB(39,35,32) or tint or ivory
+    local angry = if aggressive == nil then enemy else aggressive
+    local body = enemy and (angry and Color3.fromRGB(48,26,24) or Color3.fromRGB(39,35,32)) or tint or ivory
     local function part(size, offset, color, shape)
         local p = Instance.new("Part")
         p.Anchored = true
@@ -16,7 +17,7 @@ return function(form, enemy, tint)
         p.Size = size
         p.CFrame = offset
         p.Color = color
-        p.Material = if color==gold then Enum.Material.Metal elseif color==body then Enum.Material.Marble else Enum.Material.SmoothPlastic
+        p.Material = if color==gold then Enum.Material.Metal elseif color==body then Enum.Material.Wood else Enum.Material.SmoothPlastic
         p.Shape = shape or Enum.PartType.Block
         p.Parent = model
         return p
@@ -28,7 +29,7 @@ return function(form, enemy, tint)
         return part(V(d,d,d),CF(x,y,z),color,Enum.PartType.Ball)
     end
     disc(.18,3.45,.32,ink)
-    disc(.39,3.36,.12,gold)
+    disc(.39,3.36,.12,enemy and angry and Color3.fromRGB(204,40,22) or gold)
     disc(.56,3.16,.22,body)
     disc(.72,2.77,.16,body)
     local eyeY,eyeZ = 2.7,1.1
@@ -74,10 +75,15 @@ return function(form, enemy, tint)
         eyeY,eyeZ = 2.94,1.06
     end
     for _,sign in {-1,1} do
-        ball(sign*.45,eyeY,eyeZ,.38,enemy and gold or ink)
-        ball(sign*.45-.045,eyeY+.09,eyeZ+.17,.13,ivory)
-        if enemy then
+        local eyeColor = if enemy and angry then Color3.fromRGB(236,53,22)
+            elseif enemy then Color3.fromRGB(255,214,132)
+            else ink
+        local eye=ball(sign*.45,eyeY,eyeZ,.38,eyeColor)
+        if enemy and angry then
+            eye.Material=Enum.Material.Neon
             part(V(.74,.16,.2),CF(sign*.46,eyeY+.32,eyeZ)*rot(0,0,sign*.34),ink)
+        else
+            ball(sign*.45-.045,eyeY+.09,eyeZ+.17,.13,ivory)
         end
     end
     model.WorldPivot = CF()

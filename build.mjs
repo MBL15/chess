@@ -3,13 +3,14 @@ import { LuauState } from 'luau-web'
 
 const read = p => readFileSync(p, 'utf8')
 const vm = await LuauState.createAsync()
-const modules = ['Rules','Pieces','Session','Hub','Plaza','Art']
+const modules = ['Rules','Pieces','Session','Hub','Plaza','Art','Workshop','Console','Encounters','Journey','Board']
 const scripts = Object.fromEntries([...modules,'Client','Server'].map(name => {
   const src = read('src/'+name+'.luau')
   vm.loadstring(src,name,true)
   return [name,src]
 }))
-const [board] = await vm.loadstring('local Rules = (function()\n'+scripts.Rules+'\nend)()\nlocal Session = (function()\n'+scripts.Session+'\nend)()\n'+read('test.luau'),'tests',true)()
+const domain = ['Rules','Session','Encounters','Journey'].map(key=>'local '+key+' = (function()\n'+scripts[key]+'\nend)()\n').join('')
+const [board] = await vm.loadstring(domain+'Encounters=Encounters(Rules)\nJourney=Journey(Rules,Encounters)\n'+read('test.luau'),'tests',true)()
 vm.destroy()
 console.log('Luau compiled, movement tests passed')
 
@@ -33,21 +34,27 @@ let parts = ''
 for (const [i,c] of [...board].entries()) {
   if(c==='_') continue
   const x = (i%7-3)*6, z = (3-Math.floor(i/7))*6
-  parts += part(String(i+1),x,-0.5,z,5.98,1,5.98,i%2?0x236e54:0xf6f2d6)
+  parts += part(String(i+1),x,-0.5,z,5.94,1,5.94,i%2?0x47554a:0xdfbe90)
   parts += part('Base',x,-1.7,z,5.94,1.4,5.94,0x242a28)
   parts += part('Trim',x,-1.1,z,5.94,.18,5.94,0x92724c)
   if(c==='#'){
-    parts += part('Wall',x,1.5,z,5.6,3,5.6,0x272c2a)
-    parts += part('Cap',x,3,z,5.8,.4,5.8,0x48514a)
-    parts += part('Keystone',x,3.35,z,4.7,.32,4.7,0x343936)
+    // Keep the square behind each wall visible from the low camera.
+    parts += part('Wall',x,.75,z,5.6,1.5,5.6,0x272c2a)
+    parts += part('Cap',x,1.6,z,5.8,.25,5.8,0x48514a)
+    parts += part('Keystone',x,1.82,z,4.7,.2,4.7,0x343936)
   }
 }
-const camera = item('Camera','Camera',frame(0,48,36,.6,.8))
+const pitch = 32*Math.PI/180
+const a = Math.SQRT1_2, c = Math.cos(pitch), s = Math.sin(pitch)
+const rows = [[a,-s*a,c*a],[0,c,s],[-a,-s*a,c*a]]
+const rotation = rows.flatMap((row,i)=>row.map((v,j)=>`<R${i}${j}>${v}</R${i}${j}>`)).join('')
+const camera = item('Camera','Camera',`<CoordinateFrame name="CFrame">${point(4+60*c*a,60*s,4+60*c*a)}${rotation}</CoordinateFrame>`)
 const world = item('Workspace','Workspace','<bool name="StreamingEnabled">false</bool>',camera+item('Folder','Board','',parts))
 const server = item('ServerScriptService','ServerScriptService','',script('Script','Server'))
 const shared = item('ReplicatedStorage','ReplicatedStorage','',modules.map(name=>script('ModuleScript',name)).join(''))
 const client = item('StarterPlayer','StarterPlayer','',item('StarterPlayerScripts','StarterPlayerScripts','',script('LocalScript','Client')))
 if (!process.argv.includes('--test')) {
-  writeFileSync('PawnOdyssey-Clockwork.rbxlx','<roblox version="4"><External>null</External><External>nil</External>'+world+server+shared+client+'</roblox>')
+  const chat = item('Chat','Chat','<bool name="LoadDefaultChat">false</bool>')
+  writeFileSync('PawnOdyssey-7777.rbxlx','<roblox version="4"><External>null</External><External>nil</External>'+world+server+shared+client+chat+'</roblox>')
 }
 

@@ -37,15 +37,22 @@ function Session:start()
     self.jumped = false
 end
 
+function Session:milestone(steps)
+    self.wins+=1
+    self.best=math.min(self.best or steps,steps)
+    if self.jumped and self.quest=="active" then self.quest="ready" end
+end
+
 function Session:finish(result,steps)
     if not self.running then return end
     self.running = false
     if result == "win" then
-        self.wins += 1
-        self.best = math.min(self.best or steps,steps)
+        self:milestone(steps)
         self.coins += 10
         if self.jumped and self.quest == "active" then self.quest = "ready" end
         return "Финиш за "..steps.." х.   •   +10 монет"
+    elseif result == "heaven" then
+        return "7777 шагов пройдено. Ты достиг Рая!"
     elseif result == "death" then
         self.deaths += 1
         return "Пешка выбыла. Добро пожаловать обратно!"

@@ -1,34 +1,13 @@
 -- Visual treatment shared by the plaza and board.
 local Art = {}
 local rgb,V,CF,R = Color3.fromRGB,Vector3.new,CFrame.new,CFrame.Angles
-Art.ink = rgb(24,26,25)
-Art.bone = rgb(245,231,193)
-Art.brass = rgb(204,166,107)
-Art.signal = rgb(207,59,39)
-Art.jade = rgb(48,98,79)
-
-local function stroke(obj,c,width)
-    local line=Instance.new("UIStroke")
-    line.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-    line.Color,line.Thickness=c,width
-    line.Parent=obj
-end
-
-function Art.plate(obj)
-    obj.Font=Enum.Font.Code
-    obj.TextColor3=Art.bone
-    Instance.new("UICorner",obj).CornerRadius=UDim.new(0,3)
-    stroke(obj,rgb(123,99,69),1.5)
-    local gradient=Instance.new("UIGradient")
-    gradient.Rotation=90
-    gradient.Color=ColorSequence.new({
-        ColorSequenceKeypoint.new(0,rgb(255,255,255)),
-        ColorSequenceKeypoint.new(.09,rgb(238,237,221)),
-        ColorSequenceKeypoint.new(.94,rgb(202,198,186)),
-        ColorSequenceKeypoint.new(1,rgb(167,150,132)),
-    })
-    gradient.Parent=obj
-end
+Art.ink = rgb(24,21,18)
+Art.bone = rgb(255,230,182)
+Art.brass = rgb(209,152,91)
+Art.signal = rgb(236,53,22)
+-- View from the near corner. The route runs from lower left to upper right.
+local pitch = math.rad(32)
+Art.cameraOffset = V(1,0,1).Unit*math.cos(pitch)+V(0,math.sin(pitch),0)
 
 local function box(parent,x,y,w,h,c)
     local p=Instance.new("Frame")
@@ -40,78 +19,50 @@ local function box(parent,x,y,w,h,c)
     p.Parent=parent
     return p
 end
-local function round(p)
-    Instance.new("UICorner",p).CornerRadius=UDim.new(.5,0)
-    return p
-end
-local function text(parent,x,y,w,h,caption,c)
-    local t=Instance.new("TextLabel")
-    t.AnchorPoint=Vector2.new(.5,.5)
-    t.Position=UDim2.fromScale(x,y)
-    t.Size=UDim2.fromScale(w,h)
-    t.BackgroundTransparency=1
-    t.Font=Enum.Font.Code
-    t.TextScaled=true
-    t.TextColor3=c
-    t.Text=caption
-    t.Parent=parent
-    return t
-end
-
-function Art.instruments(gui)
-    local root=box(gui,.5,.5,1,1,Art.ink)
-    root.BackgroundTransparency=1
-    root.Visible=false
-    local dial=round(box(root,.095,.46,0,0,Art.ink))
-    stroke(dial,Art.brass,2)
-    local face=round(box(dial,.5,.5,.86,.86,rgb(218,194,149)))
-    stroke(face,rgb(109,86,52),3)
-    for i=0,39 do
-        local a=i*math.pi/20
-        local tick=box(face,.5+.435*math.sin(a),.5-.435*math.cos(a),.014,i%5==0 and .093 or .042,Art.ink)
-        tick.Rotation=i*9
+-- Build a small monochrome film tile once. Some clients cannot allocate
+-- editable images, so the lens and game must work independently of it.
+local function grain(overlay)
+    local side=128
+    local image=game:GetService("AssetService"):CreateEditableImage({Size=Vector2.new(side,side)})
+    if not image then return end
+    local rng=Random.new(118)
+    local pixels=buffer.create(side*side*4)
+    for i=0,side*side-1 do
+        local value=rng:NextInteger(0,255)
+        local alpha=if math.floor(i/side)%2==0 then 61 else 38
+        buffer.writeu32(pixels,i*4,alpha*16777216+value*65793)
     end
-    -- Rotate about a fixed axle rather than the centre of the needle.
-    local axle=box(face,.5,.5,1,1,Art.ink)
-    axle.BackgroundTransparency=1
-    local needle=box(axle,.5,.5,.024,.39,Art.signal)
-    needle.AnchorPoint=Vector2.new(.5,1)
-    round(box(face,.5,.5,.105,.105,Art.ink))
-    local counter=box(face,.5,.685,.45,.2,Art.ink)
-    local count=text(counter,.5,.5,.95,.9,"00",Art.bone)
-    text(dial,.5,1.17,.92,.16,"Х О Д Ы",Art.ink)
-    local card=box(root,.905,.46,0,0,Art.ink)
-    stroke(card,Art.brass,2)
-    text(card,.5,.19,.91,.16,"КЛЕТКА",Art.brass)
-    local cell=text(card,.5,.51,.85,.39,"D2",Art.bone)
-    box(card,.5,.745,.84,.013,Art.brass)
-    local name=text(card,.5,.87,.9,.16,"",Art.bone)
-    return function(active,steps,square,form)
-        local size=root.AbsoluteSize
-        local d=math.min(146,size.X*.155,size.Y*.26)
-        root.Visible=active and d>86 and size.X>size.Y*1.27
-        if not root.Visible then return end
-        dial.Size=UDim2.fromOffset(d,d)
-        card.Size=UDim2.fromOffset(d*.82,d)
-        count.Text=string.format("%02d",steps)
-        axle.Rotation=(steps%40)*9
-        cell.Text=square
-        name.Text=form
-    end
+    image:WritePixelsBuffer(Vector2.zero,image.Size,pixels)
+    local layer=Instance.new("ImageLabel")
+    layer.Name="Emulsion"
+    layer.BackgroundTransparency=1
+    layer.ImageContent=Content.fromObject(image)
+    layer.ImageTransparency=.68
+    layer.ResampleMode=Enum.ResamplerMode.Pixelated
+    layer.ScaleType=Enum.ScaleType.Tile
+    layer.TileSize=UDim2.fromOffset(256,256)
+    layer.Size=UDim2.fromScale(1,1)
+    layer.Parent=overlay
 end
 
 function Art.scenery(gui)
     local lighting=game:GetService("Lighting")
-    lighting.ClockTime=15
-    lighting.Brightness=2.1
-    lighting.Ambient=rgb(105,103,98)
-    lighting.OutdoorAmbient=rgb(143,149,141)
+    lighting.ClockTime=0
+    lighting.Brightness=0
+    lighting.Ambient=rgb(52,48,42)
+    lighting.OutdoorAmbient=rgb(68,71,64)
     lighting.GlobalShadows=true
+    lighting.FogColor=rgb(24,22,18)
+    lighting.FogStart=120
+    lighting.FogEnd=215
     local grade=Instance.new("ColorCorrectionEffect")
-    grade.Contrast=.085
-    grade.Saturation=-.24
-    grade.TintColor=rgb(255,249,234)
+    grade.Contrast=.15
+    grade.Saturation=-.29
+    grade.TintColor=rgb(255,235,216)
     grade.Parent=lighting
+    local bloom=Instance.new("BloomEffect")
+    bloom.Intensity,bloom.Threshold,bloom.Size=.38,1.15,21
+    bloom.Parent=lighting
     local overlay=Instance.new("ScreenGui")
     overlay.Name="Lens"
     overlay.IgnoreGuiInset=true
@@ -119,60 +70,24 @@ function Art.scenery(gui)
     overlay.ResetOnSpawn=false
     overlay.Parent=gui.Parent
     for _,angle in {0,90} do
-        local shade=box(overlay,.5,.5,1,1,rgb(27,30,26))
+        local shade=box(overlay,.5,.5,1,1,rgb(5,3,2))
         local g=Instance.new("UIGradient")
         g.Rotation=angle
         g.Transparency=NumberSequence.new({
-            NumberSequenceKeypoint.new(0,.68),NumberSequenceKeypoint.new(.21,1),
-            NumberSequenceKeypoint.new(.79,1),NumberSequenceKeypoint.new(1,.68)})
+            NumberSequenceKeypoint.new(0,.27),NumberSequenceKeypoint.new(.12,.79),
+            NumberSequenceKeypoint.new(.34,1),NumberSequenceKeypoint.new(.66,1),
+            NumberSequenceKeypoint.new(.88,.79),NumberSequenceKeypoint.new(1,.27)})
         g.Parent=shade
     end
-    local group=Instance.new("Folder")
-    group.Name="Basalt"
-    group.Parent=workspace
-    local random=Random.new(147)
-    local function rock(pos,size,color,rotation)
-        local p=Instance.new("Part")
-        p.Anchored,p.CanCollide,p.CanQuery,p.CastShadow=true,false,false,false
-        p.Material=Enum.Material.Slate
-        p.Size=size
-        p.Color=color
-        p.CFrame=CF(pos)*rotation
-        p.Parent=group
-        return p
-    end
-    -- A milky, layered cloud bank below both islands.
-    local mist=rock(V(90,-58,0),V(900,1,900),rgb(158,195,192),CF())
-    mist.Material=Enum.Material.SmoothPlastic
-    for _,cx in {0,180} do
-        for i=1,42 do
-            local x,z=random:NextNumber(-100,100),random:NextNumber(-170,45)
-            local p=rock(V(cx+x,-42+random:NextNumber(-9,9),z),V(random:NextNumber(27,81),8,random:NextNumber(12,39)),rgb(233,237,216),R(0,.15,0))
-            Instance.new("SpecialMesh",p).MeshType=Enum.MeshType.Sphere
-            p.Material=Enum.Material.SmoothPlastic
-            p.Transparency=random:NextNumber(.54,.79)
-        end
-        local w,h=if cx==0 then 21 else 22,if cx==0 then 21 else 18
-        for side=0,3 do
-            local basis=R(0,math.pi/2*side,0)
-            local length=side%2==0 and w or h
-            local edge=side%2==0 and h or w
-            for i=-length+1,length,2 do
-                local depth=random:NextNumber(4,9)
-                local out=edge+1.25
-                if cx~=0 and math.abs(i)>length-4 then out-=2 end
-                local v=V(cx,0,0)+basis*V(i,-depth*.5-.8,out)
-                local tone=random:NextInteger(43,83)
-                rock(v,V(2.9,depth,3.8),rgb(tone-6,tone,tone-2),basis*R(.12,random:NextNumber(-.4,.4),.12))
-                rock(v+V(0,depth*.5,0),V(2.35,1.8,2.4),rgb(tone+23,tone+27,tone+17),
-                    basis*R(random:NextNumber(-.6,.6),.42,random:NextNumber(-.5,.5)))
-            end
-        end
-    end
+    task.defer(function()
+        local ok,reason=pcall(grain,overlay)
+        if not ok then warn("Film texture unavailable",reason) end
+    end)
+    require(script.Parent:WaitForChild("Workshop"))()
     for _,p in workspace:WaitForChild("Board"):GetChildren() do
-        if tonumber(p.Name) then p.Material=Enum.Material.Marble
+        if tonumber(p.Name) then p.Material=Enum.Material.Wood
         elseif p.Name=="Trim" then p.Material=Enum.Material.Metal
-        else p.Material=Enum.Material.Slate end
+        else p.Material=Enum.Material.CorrodedMetal end
     end
 end
 return Art

@@ -1,0 +1,2763 @@
+<roblox version="4"><External>null</External><External>nil</External><Item class="Workspace" referent="RBX147"><Properties><string name="Name">Workspace</string><bool name="StreamingEnabled">false</bool></Properties><Item class="Camera" referent="RBX145"><Properties><string name="Name">Camera</string><CoordinateFrame name="CFrame"><X>39.97963357387301</X><Y>31.795155853992295</Y><Z>39.97963357387301</Z><R00>0.7071067811865476</R00><R01>-0.3747095052206851</R01><R02>0.5996605595645501</R02><R10>0</R10><R11>0.848048096156426</R11><R12>0.5299192642332049</R12><R20>-0.7071067811865476</R20><R21>-0.3747095052206851</R21><R22>0.5996605595645501</R22></CoordinateFrame></Properties></Item>
+<Item class="Folder" referent="RBX146"><Properties><string name="Name">Board</string></Properties><Item class="Part" referent="RBX1"><Properties><string name="Name">1</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX2"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX3"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX4"><Properties><string name="Name">2</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX5"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX6"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX7"><Properties><string name="Name">3</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX8"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX9"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX10"><Properties><string name="Name">Wall</string><CoordinateFrame name="CFrame"><X>-6</X><Y>0.75</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.6</X><Y>1.5</Y><Z>5.6</Z></Vector3><Color3uint8 name="Color3uint8">4280757290</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX11"><Properties><string name="Name">Cap</string><CoordinateFrame name="CFrame"><X>-6</X><Y>1.6</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.8</X><Y>0.25</Y><Z>5.8</Z></Vector3><Color3uint8 name="Color3uint8">4282929482</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX12"><Properties><string name="Name">Keystone</string><CoordinateFrame name="CFrame"><X>-6</X><Y>1.82</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>4.7</X><Y>0.2</Y><Z>4.7</Z></Vector3><Color3uint8 name="Color3uint8">4281612598</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX13"><Properties><string name="Name">4</string><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX14"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX15"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX16"><Properties><string name="Name">5</string><CoordinateFrame name="CFrame"><X>6</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX17"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX18"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX19"><Properties><string name="Name">6</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX20"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX21"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX22"><Properties><string name="Name">7</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX23"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX24"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX25"><Properties><string name="Name">8</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX26"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX27"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX28"><Properties><string name="Name">9</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX29"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX30"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX31"><Properties><string name="Name">10</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX32"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX33"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX34"><Properties><string name="Name">11</string><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX35"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX36"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX37"><Properties><string name="Name">12</string><CoordinateFrame name="CFrame"><X>6</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX38"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX39"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX40"><Properties><string name="Name">13</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX41"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX42"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX43"><Properties><string name="Name">14</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX44"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX45"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX46"><Properties><string name="Name">15</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX47"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX48"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX49"><Properties><string name="Name">16</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX50"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX51"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX52"><Properties><string name="Name">17</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX53"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX54"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX55"><Properties><string name="Name">18</string><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX56"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX57"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX58"><Properties><string name="Name">19</string><CoordinateFrame name="CFrame"><X>6</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX59"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX60"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX61"><Properties><string name="Name">20</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX62"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX63"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX64"><Properties><string name="Name">Wall</string><CoordinateFrame name="CFrame"><X>12</X><Y>0.75</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.6</X><Y>1.5</Y><Z>5.6</Z></Vector3><Color3uint8 name="Color3uint8">4280757290</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX65"><Properties><string name="Name">Cap</string><CoordinateFrame name="CFrame"><X>12</X><Y>1.6</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.8</X><Y>0.25</Y><Z>5.8</Z></Vector3><Color3uint8 name="Color3uint8">4282929482</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX66"><Properties><string name="Name">Keystone</string><CoordinateFrame name="CFrame"><X>12</X><Y>1.82</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>4.7</X><Y>0.2</Y><Z>4.7</Z></Vector3><Color3uint8 name="Color3uint8">4281612598</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX67"><Properties><string name="Name">21</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX68"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX69"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX70"><Properties><string name="Name">22</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX71"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX72"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX73"><Properties><string name="Name">23</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX74"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.7</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX75"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX76"><Properties><string name="Name">Wall</string><CoordinateFrame name="CFrame"><X>-12</X><Y>0.75</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.6</X><Y>1.5</Y><Z>5.6</Z></Vector3><Color3uint8 name="Color3uint8">4280757290</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX77"><Properties><string name="Name">Cap</string><CoordinateFrame name="CFrame"><X>-12</X><Y>1.6</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.8</X><Y>0.25</Y><Z>5.8</Z></Vector3><Color3uint8 name="Color3uint8">4282929482</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX78"><Properties><string name="Name">Keystone</string><CoordinateFrame name="CFrame"><X>-12</X><Y>1.82</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>4.7</X><Y>0.2</Y><Z>4.7</Z></Vector3><Color3uint8 name="Color3uint8">4281612598</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX79"><Properties><string name="Name">25</string><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX80"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.7</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX81"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX82"><Properties><string name="Name">27</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX83"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX84"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX85"><Properties><string name="Name">28</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX86"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX87"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX88"><Properties><string name="Name">29</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX89"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX90"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX91"><Properties><string name="Name">33</string><CoordinateFrame name="CFrame"><X>6</X><Y>-0.5</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX92"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.7</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX93"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.1</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX94"><Properties><string name="Name">34</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX95"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX96"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX97"><Properties><string name="Name">35</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX98"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX99"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>-6</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX100"><Properties><string name="Name">36</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX101"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX102"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX103"><Properties><string name="Name">37</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX104"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX105"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX106"><Properties><string name="Name">38</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX107"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX108"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX109"><Properties><string name="Name">39</string><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX110"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX111"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX112"><Properties><string name="Name">Wall</string><CoordinateFrame name="CFrame"><X>0</X><Y>0.75</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.6</X><Y>1.5</Y><Z>5.6</Z></Vector3><Color3uint8 name="Color3uint8">4280757290</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX113"><Properties><string name="Name">Cap</string><CoordinateFrame name="CFrame"><X>0</X><Y>1.6</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.8</X><Y>0.25</Y><Z>5.8</Z></Vector3><Color3uint8 name="Color3uint8">4282929482</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX114"><Properties><string name="Name">Keystone</string><CoordinateFrame name="CFrame"><X>0</X><Y>1.82</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>4.7</X><Y>0.2</Y><Z>4.7</Z></Vector3><Color3uint8 name="Color3uint8">4281612598</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX115"><Properties><string name="Name">40</string><CoordinateFrame name="CFrame"><X>6</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX116"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX117"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX118"><Properties><string name="Name">41</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX119"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX120"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX121"><Properties><string name="Name">42</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX122"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX123"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>-12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX124"><Properties><string name="Name">43</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX125"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX126"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-18</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX127"><Properties><string name="Name">44</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX128"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX129"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-12</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX130"><Properties><string name="Name">45</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX131"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX132"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>-6</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX133"><Properties><string name="Name">46</string><CoordinateFrame name="CFrame"><X>0</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX134"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX135"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>0</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX136"><Properties><string name="Name">47</string><CoordinateFrame name="CFrame"><X>6</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX137"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX138"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>6</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX139"><Properties><string name="Name">48</string><CoordinateFrame name="CFrame"><X>12</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4282864970</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX140"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX141"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>12</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX142"><Properties><string name="Name">49</string><CoordinateFrame name="CFrame"><X>18</X><Y>-0.5</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4292853392</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX143"><Properties><string name="Name">Base</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.7</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>1.4</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4280560168</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+<Item class="Part" referent="RBX144"><Properties><string name="Name">Trim</string><CoordinateFrame name="CFrame"><X>18</X><Y>-1.1</Y><Z>-18</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="size"><X>5.94</X><Y>0.18</Y><Z>5.94</Z></Vector3><Color3uint8 name="Color3uint8">4287787596</Color3uint8><bool name="Anchored">true</bool><token name="TopSurface">0</token><token name="BottomSurface">0</token></Properties></Item>
+</Item>
+</Item>
+<Item class="ServerScriptService" referent="RBX149"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX148"><Properties><string name="Name">Server</string><ProtectedString name="Source"><![CDATA[local players=game:GetService("Players")
+players.CharacterAutoLoads=false
+local shared=game:GetService("ReplicatedStorage")
+local Rules=require(shared.Rules)
+local Journey=require(shared.Journey)(Rules,require(shared.Encounters)(Rules))
+local store
+if not game:GetService("RunService"):IsStudio() then
+    store=game:GetService("DataStoreService"):GetDataStore("OdysseySteps_v1")
+end
+local users={}
+local function load(player)
+    if users[player] then return end
+    local data={total=0,saved=0,nextAction=0}
+    users[player]=data
+    if store then
+        local ok,value=pcall(function() return store:GetAsync(tostring(player.UserId)) end)
+        if ok then
+            data.total=tonumber(value) or 0
+            data.saved=data.total
+        else
+            data.offline=true
+            warn("Step storage unavailable",value)
+        end
+    end
+    data.ready=true
+end
+local function save(player,data)
+    if not store or not data or data.offline or data.total<=data.saved then return end
+    local total=data.total
+    for attempt=1,3 do
+        local ok=pcall(function()
+            store:UpdateAsync(tostring(player.UserId),function(old)
+                return math.max(tonumber(old) or 0,total)
+            end)
+        end)
+        if ok then data.saved=math.max(total,data.saved) return end
+        task.wait(attempt)
+    end
+    warn("Failed to save steps",player.UserId)
+end
+players.PlayerAdded:Connect(load)
+for _,player in players:GetPlayers() do task.spawn(load,player) end
+players.PlayerRemoving:Connect(function(player)
+    save(player,users[player])
+    users[player]=nil
+end)
+game:BindToClose(function()
+    for player,data in users do save(player,data) end
+end)
+task.spawn(function()
+    while task.wait(45) do
+        for player,data in users do task.spawn(save,player,data) end
+    end
+end)
+
+local rpc=Instance.new("RemoteFunction")
+rpc.Name="Expedition"
+rpc.OnServerInvoke=function(player,action,a,b)
+    if not users[player] then load(player) end
+    local data=users[player]
+    if not data then return end
+    while not data.ready do task.wait() end
+    if action=="status" then return {total=data.total,offline=data.offline} end
+    if os.clock()<data.nextAction then return end
+    local result
+    if action=="start" then
+        data.game=Journey.new(math.random(1,1000000000),data.total)
+        result="start"
+    elseif data.game then
+        result=data.game:act(action,a,b)
+    end
+    if not result then return end
+    data.nextAction=os.clock()+(action=="move" and .18 or .03)
+    local g=data.game
+    data.total=g.total
+    if g.done then task.spawn(save,player,data) end
+    return {result=result,rows=g.state.rows,pos=g.state.pos,steps=g.steps,perks=g.perks,
+        total=g.total,coins=g.coins,offset=g.state.offset,limit=g.state.limit,
+        unlock=g.unlock,furthest=g.furthest,travellers=g.travellers,
+        health=g.health,attacker=action=="move" and g.attacker or nil,
+        lock=g.lock,title=g.title,offer=g.offer,front=g.front,best=g.best,practice=g.practice}
+end
+rpc.Parent=shared
+]]></ProtectedString></Properties></Item>
+</Item>
+<Item class="ReplicatedStorage" referent="RBX161"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX150"><Properties><string name="Name">Rules</string><ProtectedString name="Source"><![CDATA[local Rules = {}
+Rules.slideRange = 3
+Rules.rows = {
+    "..#....",
+    "...S..!",
+    "..E..#.",
+    ".#_._..",
+    ".___..E",
+    "...#...",
+    "...G...",
+}
+
+function Rules.id(x, y)
+    return (y - 1) * 7 + x
+end
+
+function Rules.xy(id)
+    return (id - 1) % 7 + 1, math.ceil(id / 7)
+end
+
+function Rules.new(rows,perks,offset,limit)
+    local state = { offset=offset or 0, limit=limit, enemies = {}, steps = 0, rows=table.clone(rows or Rules.rows), perks=perks or {}, switches=0 }
+    for y, row in state.rows do
+        for x = 1, #row do
+            local c = row:sub(x,x)
+            local id = Rules.id(x,y+state.offset)
+            if c == "S" then state.pos = id
+            elseif c == "G" then state.goal = id
+            elseif c == "!" then state.trap = id
+            elseif c == "K" then state.switches+=1
+            elseif c == "E" then state.enemies[id] = true end
+        end
+    end
+    return state
+end
+
+function Rules.floor(x,y,state)
+    if state and state.limit and (y>state.limit or y<=state.offset) then return false end
+    local row = (state and state.rows or Rules.rows)[y-(state and state.offset or 0)]
+    if not row or x < 1 or x > #row then return false end
+    local c = row:sub(x,x)
+    return c ~= "_" and c ~= "#" and c~="B" and not (c=="G" and state and state.switches>0)
+end
+
+function Rules.at(state,id)
+    local x,y=Rules.xy(id)
+    return state.rows[y-state.offset]:sub(x,x)
+end
+
+function Rules.set(state,id,c)
+    local x,y=Rules.xy(id)
+    local row=state.rows[y-state.offset]
+    state.rows[y-state.offset]=row:sub(1,x-1)..c..row:sub(x+1)
+end
+
+function Rules.moves(state, form)
+    local x,y = Rules.xy(state.pos)
+    local targets = {}
+    local function free(a,b)
+        return Rules.floor(a,b,state) and not state.enemies[Rules.id(a,b)]
+    end
+    if form == 1 then
+        if free(x,y+1) then targets[Rules.id(x,y+1)] = "step" end
+        if state.perks.coffee and free(x,y+2) and Rules.at(state,Rules.id(x,y+1))=="_" then
+            targets[Rules.id(x,y+2)]="leap"
+        end
+        for _,dx in {-1,1} do
+            local id = Rules.id(x+dx,y+1)
+            if Rules.floor(x+dx,y+1,state) and state.enemies[id] then targets[id] = "attack" end
+        end
+    elseif form == 2 then
+        for dx = -2,2 do
+            for dy = -2,2 do
+                if math.abs(dx*dy) == 2 and free(x+dx,y+dy) then
+                    targets[Rules.id(x+dx,y+dy)] = "jump"
+                end
+            end
+        end
+    elseif form == 3 or form == 4 then
+        local dirs = if form == 3 then {{1,0},{-1,0},{0,1},{0,-1}}
+            else {{1,1},{1,-1},{-1,1},{-1,-1}}
+        for _,dir in dirs do
+            local a,b = x,y
+            for step=1,Rules.slideRange do
+                if not free(a+dir[1],b+dir[2]) then break end
+                a,b = a+dir[1],b+dir[2]
+                if form == 4 then targets[Rules.id(a,b)] = "glide"
+                elseif state.perks.brakes then targets[Rules.id(a,b)]="roll" end
+            end
+            if form == 3 and (a ~= x or b ~= y) then targets[Rules.id(a,b)] = "roll" end
+        end
+    end
+    return targets
+end
+
+function Rules.move(state, form, dest)
+    local kind = Rules.moves(state, form)[dest]
+    if kind then
+        local tile=Rules.at(state,dest)
+        if Rules.at(state,state.pos)=="F" and not state.perks.repair then Rules.set(state,state.pos,"_") end
+        if tile=="K" then
+            state.switches-=1
+            if not state.limit and state.switches==0 then
+                for y,row in state.rows do state.rows[y]=row:gsub("B","=") end
+            end
+        end
+        if tile=="K" or tile=="E" or tile=="$" then Rules.set(state,dest,".") end
+        state.enemies[dest] = nil
+        state.pos = dest
+        state.steps += 1
+        return kind,tile
+    end
+    return nil
+end
+
+return Rules
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX151"><Properties><string name="Name">Pieces</string><ProtectedString name="Source"><![CDATA[local V, CF, rot = Vector3.new, CFrame.new, CFrame.Angles
+local ivory = Color3.fromRGB(255,244,206)
+local gold = Color3.fromRGB(180,141,83)
+local ink = Color3.fromRGB(24,22,19)
+local teal = Color3.fromRGB(48,63,52)
+
+return function(form, enemy, tint, aggressive)
+    local model = Instance.new("Model")
+    model.Name = enemy and "Guard" or "Hero"
+    local angry = if aggressive == nil then enemy else aggressive
+    local body = enemy and (angry and Color3.fromRGB(48,26,24) or Color3.fromRGB(39,35,32)) or tint or ivory
+    local function part(size, offset, color, shape)
+        local p = Instance.new("Part")
+        p.Anchored = true
+        p.CanCollide = false
+        p.CanQuery = false
+        p.Size = size
+        p.CFrame = offset
+        p.Color = color
+        p.Material = if color==gold then Enum.Material.Metal elseif color==body then Enum.Material.Wood else Enum.Material.SmoothPlastic
+        p.Shape = shape or Enum.PartType.Block
+        p.Parent = model
+        return p
+    end
+    local function disc(y,w,h,color)
+        return part(V(h,w,w),CF(0,y,0)*rot(0,0,math.pi/2),color,Enum.PartType.Cylinder)
+    end
+    local function ball(x,y,z,d,color)
+        return part(V(d,d,d),CF(x,y,z),color,Enum.PartType.Ball)
+    end
+    disc(.18,3.45,.32,ink)
+    disc(.39,3.36,.12,enemy and angry and Color3.fromRGB(204,40,22) or gold)
+    disc(.56,3.16,.22,body)
+    disc(.72,2.77,.16,body)
+    local eyeY,eyeZ = 2.7,1.1
+    if form == 1 then
+        for i=0,6 do disc(.86+i*.18,1.34+.85*(1-i/6)^2,.2,body) end
+        disc(2.07,2.06,.17,gold)
+        disc(2.22,2.25,.17,body)
+        ball(0,3.26,0,2.35,body)
+        eyeY,eyeZ=3.36,1.02
+    elseif form == 2 then
+        for i=0,23 do
+            local a = i*math.pi/4
+            part(V(.28,.28,.69),CF(.74*math.cos(a),.78+i*.06,.74*math.sin(a))*rot(0,-a,0),ink)
+        end
+        part(V(2.2,2,2),CF(0,2.9,-.3)*rot(-.22,0,0),body)
+        part(V(2.1,1.04,1.7),CF(0,2.46,1.05)*rot(.16,0,0),body)
+        for _,sign in {-1,1} do
+            part(V(.53,1,.6),CF(sign*.72,4,-.54)*rot(0,0,-sign*.19),body)
+            ball(sign*.54,2.64,1.89,.22,ink)
+        end
+        part(V(.62,2.5,.68),CF(0,3,-1.34),teal)
+        eyeY,eyeZ = 3.35,.66
+    elseif form == 3 then
+        disc(1.83,2.7,2.25,body)
+        disc(2.96,3.25,.42,gold)
+        for i=0,5 do
+            part(V(.9,.76,.76),rot(0,i*math.pi/3,0)*CF(0,3.46,1.17),body)
+        end
+        for _,x in {-1.42,1.42} do
+            for _,z in {-.92,.92} do
+                part(V(.6,1.2,1.2),CF(x,.6,z),ink,Enum.PartType.Cylinder)
+                part(V(.66,.5,.5),CF(x,.6,z),gold,Enum.PartType.Cylinder)
+            end
+        end
+        eyeY,eyeZ = 2,1.27
+    else
+        disc(1.4,1.6,1.4,body)
+        disc(1.98,2.5,.36,teal)
+        ball(0,3,0,2.36,body)
+        part(V(1.48,1.48,1.48),CF(0,3.76,0)*rot(0,0,.785),body)
+        part(V(.21,1.15,.22),CF(.32,3.91,.8)*rot(0,0,-.55),ink)
+        ball(0,4.87,0,.55,gold)
+        eyeY,eyeZ = 2.94,1.06
+    end
+    for _,sign in {-1,1} do
+        local eyeColor = if enemy and angry then Color3.fromRGB(236,53,22)
+            elseif enemy then Color3.fromRGB(255,214,132)
+            else ink
+        local eye=ball(sign*.45,eyeY,eyeZ,.38,eyeColor)
+        if enemy and angry then
+            eye.Material=Enum.Material.Neon
+            part(V(.74,.16,.2),CF(sign*.46,eyeY+.32,eyeZ)*rot(0,0,sign*.34),ink)
+        else
+            ball(sign*.45-.045,eyeY+.09,eyeZ+.17,.13,ivory)
+        end
+    end
+    model.WorldPivot = CF()
+    model.Parent = workspace
+    return model
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX152"><Properties><string name="Name">Session</string><ProtectedString name="Source"><![CDATA[local Session = {}
+Session.__index = Session
+Session.skins = {
+    {name="Фарфор", price=0, color=0xfff4ce},
+    {name="Мята", price=10, color=0x95bda5},
+    {name="Коралл", price=20, color=0xce9277},
+    {name="Сирень", price=30, color=0xb3a5bd},
+}
+
+function Session.new()
+    return setmetatable({coins=10, owned={true}, skin=1, wins=0, deaths=0, quest="new"},Session)
+end
+
+function Session:equip(i)
+    local skin = self.skins[i]
+    if self.running or not skin then return false end
+    if not self.owned[i] then
+        if self.coins < skin.price then return false end
+        self.coins -= skin.price
+        self.owned[i] = true
+    end
+    self.skin = i
+    return true
+end
+
+function Session:talk()
+    if self.running then return end
+    if self.quest == "new" then self.quest = "active"
+    elseif self.quest == "ready" then
+        self.coins += 15
+        self.quest = "done"
+    end
+end
+
+function Session:start()
+    self.running = true
+    self.jumped = false
+end
+
+function Session:milestone(steps)
+    self.wins+=1
+    self.best=math.min(self.best or steps,steps)
+    if self.jumped and self.quest=="active" then self.quest="ready" end
+end
+
+function Session:finish(result,steps)
+    if not self.running then return end
+    self.running = false
+    if result == "win" then
+        self:milestone(steps)
+        self.coins += 10
+        if self.jumped and self.quest == "active" then self.quest = "ready" end
+        return "Финиш за "..steps.." х.   •   +10 монет"
+    elseif result == "heaven" then
+        return "7777 шагов пройдено. Ты достиг Рая!"
+    elseif result == "death" then
+        self.deaths += 1
+        return "Пешка выбыла. Добро пожаловать обратно!"
+    end
+    return "Забег прерван"
+end
+
+return Session
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX153"><Properties><string name="Name">Hub</string><ProtectedString name="Source"><![CDATA[local shared = game:GetService("ReplicatedStorage")
+local makePiece = require(shared:WaitForChild("Pieces"))
+local build = require(shared:WaitForChild("Plaza"))
+local input = game:GetService("UserInputService")
+local V,CF = Vector3.new,CFrame.new
+local origin = V(180,0,0)
+local Art=require(shared:WaitForChild("Art"))
+local UI=require(shared:WaitForChild("Console"))
+local stations = {
+    {title="В забег",pos=V(0,10,-10),stop=V(0,0,-9)},
+    {title="Лавка",pos=V(-13,9,-3),stop=V(-13,0,2),npc=4,base=V(-12,0,-3)},
+    {title="Задание",pos=V(12,7,-3),stop=V(12,0,1),npc=2,base=V(12,0,-3)},
+    {title="Рекорды",pos=V(10,1,14),stop=V(8,0,8),npc=3,base=V(8.7,3.2,12)},
+}
+local function color(item)
+    return Color3.fromHex(string.format("%06x",item.color))
+end
+
+return function(gui,profile,startRun)
+    local _,clock = build(origin)
+    local root = Instance.new("Frame")
+    root.BackgroundTransparency = 1
+    root.Size = UDim2.fromScale(1,1)
+    root.Parent = gui
+    local wallet,tip,strip=UI.lobby(root)
+    local avatar,location,dest,pending,dialog,flashUntil
+    local function equip()
+        wallet.Text = string.format("%04d",profile.coins)
+        if avatar then avatar:Destroy() end
+        avatar = makePiece(1,false,color(profile.skins[profile.skin]))
+    end
+    local function close()
+        if dialog then dialog:Destroy() dialog=nil end
+        strip.Visible=true
+        for _,s in stations do s.button.Visible=true end
+    end
+    local function show(index)
+        close()
+        if index==1 then
+            root.Visible=false
+            avatar:Destroy()
+            avatar=nil
+            startRun()
+            return
+        end
+        strip.Visible=false
+        for _,s in stations do s.button.Visible=false end
+        if index==3 then
+            local messages={
+                new="Я высоты боюсь. Прыгни конём и дойди до механика за один забег. Вернёшься — дам 15 монет!",
+                active="Задание принято! Сделай ход конём и дойди до механика. Награда — 15 монет.",
+                ready="Ты долетел! Я почти не зажмурился. Забирай свои 15 монет.",
+                done="Спасибо за испытание пружины! Я пока потренируюсь на ковре.",
+            }
+            local inspectLine="Пружина скрипит, коленки дрожат. Боится высоты, но всё равно упорно ходит буквой Г."
+            local function knightOptions()
+                local opts={}
+                if profile.quest=="new" then
+                    table.insert(opts,{label="Принять задание",tone="primary",onSelect=function(c)
+                        profile:talk()
+                        equip()
+                        c.setTag("ЗАДАНИЕ")
+                        c.say(messages[profile.quest])
+                        c.setOptions(knightOptions())
+                    end})
+                elseif profile.quest=="ready" then
+                    table.insert(opts,{label="Получить 15 монет",tone="primary",onSelect=function(c)
+                        profile:talk()
+                        equip()
+                        c.setTag("ГОТОВО")
+                        c.say(messages[profile.quest])
+                        c.setOptions(knightOptions())
+                    end})
+                end
+                table.insert(opts,{label="Осмотреть",tone="muted",onSelect=function(c)
+                    c.say(inspectLine)
+                end})
+                table.insert(opts,{label="На площадь",tone="muted",onSelect=close})
+                return opts
+            end
+            dialog=UI.dialogue(root,{
+                name="Конь на пружине",
+                tag=profile.quest=="ready" and "НАГРАДА +15" or (profile.quest=="done" and "ГОТОВО" or "ЗАДАНИЕ"),
+                hostile=false,
+                piece={form=2,enemy=false},
+                voice=1.65,
+                text=messages[profile.quest],
+                options=knightOptions(),
+                onCancel=close,
+            })
+            return
+        end
+        local shop=index==2
+        local title=({"","Лавка Слона","","Ладья-инспектор"})[index]
+        local paper
+        dialog,paper=UI.sheet(root,title,shop and 389 or 296,close)
+        if shop then
+            UI.note(paper,61,28,"Цвет всех фигур   •   "..profile.coins.." монет")
+            for i,item in profile.skins do
+                local owned=profile.owned[i]
+                local text=if profile.skin==i then "Надето" elseif owned then "Надеть"
+                    elseif profile.coins<item.price then "Нужно "..item.price.." монет" else "Купить за "..item.price
+                local canEquip=profile.skin~=i and (owned or profile.coins>=item.price)
+                UI.swatch(paper,i,color(item),item.name,text,canEquip and function()
+                    if profile:equip(i) then equip() show(index) end
+                end or nil)
+            end
+        else
+            UI.note(paper,62,33,"ЖУРНАЛ  /  ТЕКУЩАЯ СМЕНА")
+            UI.note(paper,99,30,("Рубежей ............ %03d"):format(profile.wins))
+            UI.note(paper,133,30,("Смертей ............ %03d"):format(profile.deaths))
+            UI.note(paper,167,30,"Рекорд в ходах ..... "..(profile.best and string.format("%03d",profile.best) or "---"))
+        end
+    end
+    local function go(i)
+        if dialog or not root.Visible then return end
+        dest,pending=stations[i].stop,i
+    end
+    for i,s in stations do
+        s.button,s.caption=UI.sign(root,s.title,i==1,function() go(i) end)
+        if s.npc then
+            s.figure=makePiece(s.npc)
+            s.figure:PivotTo(CF(origin+s.base))
+        end
+    end
+    local hub={}
+    function hub.enter(message)
+        root.Visible=true
+        close()
+        location,dest,pending=V(0,0,6),nil,nil
+        flashUntil=os.clock()+(message and 4 or 0)
+        tip.Text=message or "Королевская площадь"
+        equip()
+    end
+    function hub.click(camera,pos)
+        if dialog or not root.Visible then return end
+        local ray=camera:ViewportPointToRay(pos.X,pos.Y)
+        if ray.Direction.Y>=0 then return end
+        local p=ray.Origin-ray.Direction*(ray.Origin.Y/ray.Direction.Y)-origin
+        for i,s in stations do
+            local q=s.base or V(0,0,-12)
+            if math.abs(p.X-q.X)<4.5 and p.Z>=q.Z-10 and p.Z<q.Z+2 then go(i) return end
+        end
+        if math.abs(p.X)<=19 and math.abs(p.Z)<=17 then
+            dest,pending=V(math.clamp(p.X,-15,15),0,math.clamp(p.Z,0,9)),nil
+        end
+    end
+    function hub.update(camera,dt)
+        local size=camera.ViewportSize
+        local distance=math.max(33*size.Y/size.X,22*size.Y/math.max(120,size.Y-90))/math.tan(math.rad(17))
+        local focus=origin+V(2,3,2)
+        camera.CFrame=CFrame.lookAt(focus+Art.cameraOffset*distance,focus)
+        camera.Focus=CF(focus)
+        local now=os.clock()
+        clock(now)
+        local width=math.clamp(size.X*.21,70,118)
+        for i,s in stations do
+            local pt=camera:WorldToScreenPoint(origin+s.pos)
+            s.button.Size=UDim2.fromOffset(width,40)
+            s.button.Position=UDim2.fromOffset(pt.X,pt.Y)
+            if i==3 then
+                s.caption.Text=profile.quest=="ready" and "+15 монет" or s.title
+                s.figure:PivotTo(CF(origin+s.base+V(0,.45*math.abs(math.sin(3*now)),0)))
+            end
+        end
+        if now>=flashUntil then tip.Text="Выбери вывеску   •   Механик каждые 50 рядов" end
+        local function axis(a,b)
+            return (input:IsKeyDown(a) and 1 or 0)-(input:IsKeyDown(b) and 1 or 0)
+        end
+        local k=Enum.KeyCode
+        local right,back=axis(k.D,k.A),axis(k.S,k.W)
+        local walk=V(right+back,0,back-right)
+        local moving=false
+        if not dialog and not input:GetFocusedTextBox() and walk.Magnitude>0 then
+            dest,pending=nil,nil
+            local nextPos=location+walk.Unit*dt*18
+            location=V(math.clamp(nextPos.X,-15,15),0,math.clamp(nextPos.Z,-9,9))
+            moving=true
+        elseif dest then
+            local delta=dest-location
+            if delta.Magnitude<=dt*27 then
+                location,dest=dest,nil
+                local choice=pending
+                pending=nil
+                if choice then show(choice) end
+            else
+                moving=true
+                location+=delta.Unit*dt*27
+            end
+        end
+        if avatar and not dialog and not dest then
+            for i,s in stations do
+                if (location-s.stop).Magnitude<2.6 then
+                    tip.Text="E   •   "..s.title
+                    if input:IsKeyDown(k.E) then go(i) end
+                end
+            end
+        end
+        if avatar then
+            local hop=moving and .82*math.abs(math.sin(now*12)) or 0
+            avatar:PivotTo(CF(origin+location+V(0,.19+hop,0))*CFrame.Angles(0,0,hop*.18))
+        end
+    end
+    return hub
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX154"><Properties><string name="Name">Plaza</string><ProtectedString name="Source"><![CDATA[-- Local scenery for the floating chess courtyard.
+local V,CF,R = Vector3.new,CFrame.new,CFrame.Angles
+local navy,cream,gold,teal,rose = 0x393631,0xdec399,0xb18a54,0x505c4e,0x672c20
+local function build(origin)
+    local model = Instance.new("Model")
+    model.Name = "Королевская площадь"
+    local function part(x,y,z,w,h,d,c,rotation,shape)
+        local p = Instance.new("Part")
+        p.Anchored, p.CanCollide, p.CanQuery = true,false,false
+        p.Color = Color3.fromHex(string.format("%06x",c))
+        p.Size = V(w,h,d)
+        p.CFrame = CF(origin+V(x,y,z))*(rotation or CF())
+        p.Shape = shape or Enum.PartType.Block
+        p.Material = if c==gold then Enum.Material.Metal elseif c==navy then Enum.Material.Slate
+            elseif c==rose then Enum.Material.WoodPlanks else Enum.Material.Wood
+        p.Parent = model
+        return p
+    end
+    local function ball(x,y,z,w,c)
+        return part(x,y,z,w,w,w,c,nil,Enum.PartType.Ball)
+    end
+    local function disc(x,y,z,w,h,c)
+        return part(x,y,z,h,w,w,c,R(0,0,math.pi/2),Enum.PartType.Cylinder)
+    end
+    for i=-5,5 do
+        for j=-4,4 do
+            if math.abs(i)+math.abs(j) <= 8 then
+                local edge = math.abs(i)==5 or math.abs(j)==4
+                local color = if edge then navy elseif (i+j)%2==0 then cream else teal
+                part(i*4,-.54,j*4,3.98,1.06,3.98,color)
+                part(i*4,-2.36,j*4,3.96,2.4,3.96,navy)
+                if edge then part(i*4,-1.13,j*4,4,.21,4,gold) end
+            end
+        end
+    end
+    for _,s in {-1,1} do
+        for _,z in {-14,4,13} do
+            local x = s*(z==4 and 20 or 17)
+            -- Wind-bent thorn trees growing through the rim.
+            local function branch(a,b,r)
+                local m=(a+b)*.5
+                part(m.X,m.Y,m.Z,r,r,(b-a).Magnitude,navy,CFrame.lookAt(a,b).Rotation)
+            end
+            local base=V(x,0,z)
+            local bend=V(s*.65,3.5,.4)
+            branch(base,base+bend,.77)
+            local tip=base+V(-s*.65,6,-.6)
+            branch(base+bend,tip,.45)
+            branch(tip,tip+V(-s*.45,2.1,1),.26)
+            branch(tip,tip+V(s*1.6,1.6,-1),.2)
+            for _,side in {-1,1} do
+                local endPoint=base+bend+V(side*2.15,1,1.1*side)
+                branch(base+bend,endPoint,.36)
+                branch(endPoint,endPoint+V(side*.48,2,-.4),.24)
+                branch(endPoint,endPoint+V(side*1.4,.74,.5),.17)
+            end
+        end
+        for _,z in {-6,11} do
+            local x = s*(z==11 and 9 or 18.5)
+            disc(x,.48,z,1.45,.95,navy)
+            disc(x,2.5,z,.38,4,gold)
+            disc(x,4.4,z,1.55,.45,navy)
+            local bulb=part(x,5.3,z,1.02,1.54,1.02,0xff9a47,R(0,.785,0))
+            bulb.Material=Enum.Material.Neon
+            local light=Instance.new("PointLight",bulb)
+            light.Color=bulb.Color
+            light.Range,light.Brightness=10,1.25
+            disc(x,6.18,z,1.45,.36,navy)
+            ball(x,6.6,z,.6,gold)
+        end
+        -- Battlements behind the gate
+        for _,x in {6,11} do
+            local h = x==6 and 10 or 7
+            disc(x*s,h/2,-15,4,h,navy)
+            for y=1,h-2,2 do disc(x*s,y,-15,4.05,.14,0x505346) end
+            part(x*s,h-2.6,-13.02,.52,1.9,.13,0xffce88).Material=Enum.Material.Neon
+            disc(x*s,h,-15,4.5,.7,gold)
+            disc(x*s,h-.8,-15,4.1,.9,navy)
+            for i=1,6 do
+                local a=i*math.pi/3
+                part(x*s+1.62*math.cos(a),h+.84,-15+1.62*math.sin(a),1.1,1.1,1.1,navy,R(0,-a,0))
+            end
+            disc(x*s,h+2,-15,.18,4,navy)
+            part(x*s+s*1.35,h+3,-15,2.65,1.45,.15,rose)
+        end
+    end
+    part(0,5,-12,1.6,11.4,11.4,navy,R(0,math.pi/2,0),Enum.PartType.Cylinder)
+    part(0,5,-11.1,.24,9.2,9.2,cream,R(0,math.pi/2,0),Enum.PartType.Cylinder)
+    for i=0,23 do
+        local a=i*math.pi/12
+        part(5.1*math.sin(a),5+5.1*math.cos(a),-11.2,1.26,.85,.85,i%2==0 and gold or navy,R(0,0,-a))
+        part(3.96*math.sin(a),5+3.96*math.cos(a),-10.9,.2,i%2==0 and .86 or .35,.12,navy,R(0,0,-a))
+    end
+    part(-1,5.78,-10.65,.42,3,.2,navy,R(0,0,.91))
+    local hand=part(0,6.6,-10.5,.23,3.9,.15,rose)
+    ball(0,5,-10.25,.84,gold)
+    -- Striped market stand and counter
+    for _,x in {-17,-9} do part(x,3.65,-4,.42,7.3,.42,gold) end
+    for i=-4,4 do
+        local c=i%2==0 and rose or cream
+        part(-13+i*1.1,7.2,-4,1.1,.5,5,c,R(.22,0,0))
+        ball(-13+i*1.1,6.56,-1.6,1.11,c)
+    end
+    part(-13,1,-1,8.6,2,1.5,rose)
+    part(-13,2,-1,9,.35,1.9,gold)
+    for i,c in {0x95bda5,0xce9277,0xb3a5bd} do ball(-17+i,2.62,-1,.88,c) end
+    -- Trophy podium, circular spawn medallion
+    for i=1,3 do
+        local h=({2,3.5,1.25})[i]
+        part(4+i*2.35,h/2,12,2.28,h,2.5,navy)
+        part(4+i*2.35,h,12,2.34,.3,2.6,gold)
+    end
+    for _,r in {{9,navy},{8.5,gold},{8,teal},{6.9,navy}} do
+        disc(0,.05+(9-r[1])*.045,6,r[1],.09,r[2])
+    end
+    for i=1,8 do
+        local a=i*math.pi/4
+        part(2.9*math.sin(a),.21,6+2.9*math.cos(a),.47,.07,.47,gold,R(0,a+.785,0))
+    end
+    model.Parent=workspace
+    return model,function(now)
+        hand.CFrame=CF(origin+V(0,5,-10.5))*R(0,0,-math.floor(now)*math.pi/30)*CF(0,1.53,0)
+    end
+end
+return build
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX155"><Properties><string name="Name">Art</string><ProtectedString name="Source"><![CDATA[-- Visual treatment shared by the plaza and board.
+local Art = {}
+local rgb,V,CF,R = Color3.fromRGB,Vector3.new,CFrame.new,CFrame.Angles
+Art.ink = rgb(24,21,18)
+Art.bone = rgb(255,230,182)
+Art.brass = rgb(209,152,91)
+Art.signal = rgb(236,53,22)
+-- View from the near corner. The route runs from lower left to upper right.
+local pitch = math.rad(32)
+Art.cameraOffset = V(1,0,1).Unit*math.cos(pitch)+V(0,math.sin(pitch),0)
+
+local function box(parent,x,y,w,h,c)
+    local p=Instance.new("Frame")
+    p.AnchorPoint=Vector2.new(.5,.5)
+    p.Position=UDim2.fromScale(x,y)
+    p.Size=UDim2.fromScale(w,h)
+    p.BorderSizePixel=0
+    p.BackgroundColor3=c
+    p.Parent=parent
+    return p
+end
+-- Build a small monochrome film tile once. Some clients cannot allocate
+-- editable images, so the lens and game must work independently of it.
+local function grain(overlay)
+    local side=128
+    local image=game:GetService("AssetService"):CreateEditableImage({Size=Vector2.new(side,side)})
+    if not image then return end
+    local rng=Random.new(118)
+    local pixels=buffer.create(side*side*4)
+    for i=0,side*side-1 do
+        local value=rng:NextInteger(0,255)
+        local alpha=if math.floor(i/side)%2==0 then 61 else 38
+        buffer.writeu32(pixels,i*4,alpha*16777216+value*65793)
+    end
+    image:WritePixelsBuffer(Vector2.zero,image.Size,pixels)
+    local layer=Instance.new("ImageLabel")
+    layer.Name="Emulsion"
+    layer.BackgroundTransparency=1
+    layer.ImageContent=Content.fromObject(image)
+    layer.ImageTransparency=.68
+    layer.ResampleMode=Enum.ResamplerMode.Pixelated
+    layer.ScaleType=Enum.ScaleType.Tile
+    layer.TileSize=UDim2.fromOffset(256,256)
+    layer.Size=UDim2.fromScale(1,1)
+    layer.Parent=overlay
+end
+
+function Art.scenery(gui)
+    local lighting=game:GetService("Lighting")
+    lighting.ClockTime=0
+    lighting.Brightness=0
+    lighting.Ambient=rgb(52,48,42)
+    lighting.OutdoorAmbient=rgb(68,71,64)
+    lighting.GlobalShadows=true
+    lighting.FogColor=rgb(24,22,18)
+    lighting.FogStart=120
+    lighting.FogEnd=215
+    local grade=Instance.new("ColorCorrectionEffect")
+    grade.Contrast=.15
+    grade.Saturation=-.29
+    grade.TintColor=rgb(255,235,216)
+    grade.Parent=lighting
+    local bloom=Instance.new("BloomEffect")
+    bloom.Intensity,bloom.Threshold,bloom.Size=.38,1.15,21
+    bloom.Parent=lighting
+    local overlay=Instance.new("ScreenGui")
+    overlay.Name="Lens"
+    overlay.IgnoreGuiInset=true
+    overlay.DisplayOrder=-1
+    overlay.ResetOnSpawn=false
+    overlay.Parent=gui.Parent
+    for _,angle in {0,90} do
+        local shade=box(overlay,.5,.5,1,1,rgb(5,3,2))
+        local g=Instance.new("UIGradient")
+        g.Rotation=angle
+        g.Transparency=NumberSequence.new({
+            NumberSequenceKeypoint.new(0,.27),NumberSequenceKeypoint.new(.12,.79),
+            NumberSequenceKeypoint.new(.34,1),NumberSequenceKeypoint.new(.66,1),
+            NumberSequenceKeypoint.new(.88,.79),NumberSequenceKeypoint.new(1,.27)})
+        g.Parent=shade
+    end
+    task.defer(function()
+        local ok,reason=pcall(grain,overlay)
+        if not ok then warn("Film texture unavailable",reason) end
+    end)
+    require(script.Parent:WaitForChild("Workshop"))()
+    for _,p in workspace:WaitForChild("Board"):GetChildren() do
+        if tonumber(p.Name) then p.Material=Enum.Material.Wood
+        elseif p.Name=="Trim" then p.Material=Enum.Material.Metal
+        else p.Material=Enum.Material.CorrodedMetal end
+    end
+end
+return Art
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX156"><Properties><string name="Name">Workshop</string><ProtectedString name="Source"><![CDATA[-- Local coordinates in the workshop face the diagonal camera.
+local V,CF,R,rgb=Vector3.new,CFrame.new,CFrame.Angles,Color3.fromRGB
+local metal,wood,rust=Enum.Material.Metal,Enum.Material.Wood,Enum.Material.CorrodedMetal
+local neon=Enum.Material.Neon
+local iron,black,copper=rgb(64,63,54),rgb(23,23,20),rgb(139,84,48)
+local red,amber=rgb(203,30,12),rgb(255,176,90)
+local barrel=R(0,0,math.pi/2)
+local toward=R(0,math.pi/2,0)
+
+local function room(origin,w,d)
+    local group=Instance.new("Model")
+    group.Name="Часовая мастерская"
+    local front=CF(origin)*R(0,math.pi/4,0)
+    local rng=Random.new(147)
+    local function part(pose,size,tint,material,cylinder)
+        local p=Instance.new("Part")
+        p.Anchored,p.CanCollide,p.CanQuery,p.CanTouch=true,false,false,false
+        p.Material=material or metal
+        p.Color=tint
+        if cylinder then p.Shape=Enum.PartType.Cylinder end
+        p.Size=size
+        p.CFrame=front*pose
+        p.Parent=group
+        return p
+    end
+    local function disc(pose,length,diameter,tint,material)
+        return part(pose,V(length,diameter,diameter),tint,material,true)
+    end
+    local function lamp(p,color,power,range)
+        local light=Instance.new("PointLight")
+        light.Color,light.Brightness,light.Range=color,power,range
+        light.Parent=p
+        return light
+    end
+    local function wire(a,b,sag,radius)
+        local prev=a
+        for n=1,10 do
+            local t=n/10
+            local p=a:Lerp(b,t)-V(0,sag*4*t*(1-t),0)
+            local length=(prev-p).Magnitude
+            disc(CFrame.lookAt((p+prev)*.5,p)*toward,length+.07,radius,black)
+            prev=p
+        end
+    end
+
+    -- The oak workbench and a recessed black tray under the gaps.
+    for i=-10,10 do
+        local c=rng:NextInteger(85,118)
+        part(CF(0,-4,i*4.5),V(150,1.8,4.46),rgb(c,c*.64,c*.41),wood)
+    end
+    local board=R(0,-math.pi/4,0)
+    part(board*CF(0,-2.91,0),V(w*2+.4,.38,d*2+.4),rgb(14,12,10),Enum.Material.Slate)
+    for i=0,3 do
+        local side=board*R(0,i*math.pi/2,0)
+        local length,edge=if i%2==0 then w else d,if i%2==0 then d else w
+        local rail=side*CF(0,-1.62,edge+1.25)
+        part(rail,V(2*length+2.5,3.2,2.52),rgb(78,47,30),wood)
+        part(rail*CF(0,1.62,-1.05),V(length*2+.32,.1,.23),rgb(202,145,73))
+        part(rail*CF(0,1.62,.97),V(length*2+4.5,.1,.15),copper)
+        for j=-3,3 do
+            local pos=rail*CF((length-1)*j/3,1.64,0)
+            disc(pos*barrel,.13,.62,iron)
+            part(pos*R(0,j*1.83,0)*CF(0,.08,0),V(.5,.04,.11),black)
+        end
+        for sign=-1,1,2 do
+            part(rail*CF((length+.45)*sign,0,0),V(1.7,3.34,2.65),iron,rust)
+        end
+    end
+    -- Machinery behind the workbench, grazing red light on the pipes.
+    part(CF(0,5,-39),V(200,100,2),rgb(58,62,54),Enum.Material.Concrete)
+    for i=-9,9 do
+        part(CF(i*7,8,-37.4),V(.46,45,.8),iron,rust)
+    end
+    for _,y in {-.6,1.6,13} do
+        disc(CF(0,y,-34),134,1.4,copper,rust)
+        for x=-56,56,8 do disc(CF(x,y,-34),.6,1.87,iron) end
+    end
+    for _,s in {-1,1} do
+        local x=s*24
+        disc(CF(x,8,-31)*barrel,35,3.4,iron,rust)
+        for y=0,21,7 do disc(CF(x,y,-31)*barrel,1,4.5,iron) end
+        local panel=CF(s*13,6.8,-34.9)
+        part(panel,V(10,7,3),iron,rust)
+        part(panel*CF(0,0,1.55),V(9,6,.17),black)
+        for i=-3,3 do
+            part(panel*CF(i,1,1.7),V(.45,2.4,.15),iron)
+            part(panel*CF(i,-1.44,1.77),V(.5,.44,.28),i%3==0 and red or copper,i%3==0 and neon or metal)
+        end
+        local strip=part(CF(17*s,1.8,-29),V(8,.42,.42),red,neon)
+        lamp(strip,red,2.2,14)
+        wire(V(0,17,-37),V(x,12,-30),6,.22)
+        wire(V(x,14,-30),V(43*s,21,-24),11,.37)
+        -- Suspended enamel lamps flanking the table.
+        local light=CF(s*27,6,-14)
+        disc(light*CF(0,13,0)*barrel,25,.2,black)
+        disc(light*CF(0,1.85,0)*barrel,1.8,1.55,copper,rust)
+        for j=0,4 do
+            disc(light*CF(0,1.06-j*.36,0)*barrel,.4,2.5+j*.87,iron)
+        end
+        local bulb=disc(light*CF(0,-.55,0)*barrel,.32,5.48,amber,neon)
+        lamp(bulb,amber,2,21)
+        -- Spare cogs and cable loops on the table.
+        for n=1,3 do
+            local hub=CF((24+n*2)*s,-2.85,5+n*3)
+            local r=1+n*.48
+            disc(hub*barrel,.44,r*2,copper,rust)
+            disc(hub*CF(0,.25,0)*barrel,.08,r*1.2,black)
+            disc(hub*CF(0,.32,0)*barrel,.2,r*.46,iron)
+            for k=0,11 do
+                part(hub*R(0,k*math.pi/6,0)*CF(0,0,r),V(r*.26,.4,.76),iron,rust)
+            end
+        end
+        wire(V(37*s,-2.8,-16),V(22*s,-2.8,15),0,.46)
+    end
+    -- Diffuse overhead source. Nothing obstructs the camera ray.
+    local fixture=part(CF(0,23,1),V(1,1,1),black)
+    fixture.Transparency=1
+    local key=Instance.new("SpotLight")
+    key.Face=Enum.NormalId.Bottom
+    key.Color=rgb(255,218,162)
+    key.Range,key.Angle,key.Brightness=52,107,3.6
+    key.Shadows=true
+    key.Parent=fixture
+    local bounce=part(CF(7,11,14),V(1,1,1),black)
+    bounce.Transparency=1
+    lamp(bounce,rgb(170,193,166),1.1,33)
+    group.Parent=workspace
+end
+
+return function()
+    room(V(180,0,0),22,18)
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX157"><Properties><string name="Name">Console</string><ProtectedString name="Source"><![CDATA[-- Workshop hardware. All hit targets remain standard Roblox buttons.
+local UI={}
+local Art=require(script.Parent:WaitForChild("Art"))
+local Pieces=require(script.Parent:WaitForChild("Pieces"))
+local UserInput=game:GetService("UserInputService")
+local RunService=game:GetService("RunService")
+local SoundService=game:GetService("SoundService")
+local rgb,U,P,S=Color3.fromRGB,UDim2.new,UDim2.fromOffset,UDim2.fromScale
+local coal,iron,brass,bone=rgb(15,13,11),rgb(70,63,52),Art.brass,Art.bone
+local orange,red,ink=rgb(255,154,64),rgb(151,46,26),rgb(46,31,20)
+local function box(parent,pos,size,c,kind)
+    local f=Instance.new(kind or "Frame")
+    f.BackgroundColor3=c
+    f.BorderSizePixel=0
+    f.Position,f.Size=pos,size
+    if kind=="TextButton" then f.Text="" f.AutoButtonColor=false end
+    f.Parent=parent
+    return f
+end
+local function centred(obj)
+    obj.AnchorPoint=Vector2.new(.5,.5)
+    return obj
+end
+local function line(parent,pos,size,c)
+    return box(parent,pos,size,c)
+end
+local function edge(obj,c,t)
+    local stroke=Instance.new("UIStroke")
+    stroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+    stroke.LineJoinMode=Enum.LineJoinMode.Miter
+    stroke.Color,stroke.Thickness=c,t or 1
+    stroke.Parent=obj
+end
+local function curve(obj,r)
+    Instance.new("UICorner",obj).CornerRadius=UDim.new(0,r)
+    return obj
+end
+local function shade(obj,top,bottom)
+    local g=Instance.new("UIGradient")
+    g.Color=ColorSequence.new(top,bottom)
+    g.Rotation=90
+    g.Parent=obj
+end
+local white=rgb(255,255,255)
+local function printOn(parent,pos,size,value,c,max,font)
+    local t=box(parent,pos,size,coal,"TextLabel")
+    t.BackgroundTransparency=1
+    t.Font=font or Enum.Font.Code
+    t.TextColor3,t.TextScaled,t.Text=c,true,value or ""
+    Instance.new("UITextSizeConstraint",t).MaxTextSize=max or 17
+    return t
+end
+local function circle(parent,pos,d,c)
+    return curve(centred(box(parent,pos,P(d,d),c)),d)
+end
+local function screw(parent,pos,angle)
+    local head=circle(parent,pos,7,rgb(163,144,116))
+    shade(head,white,iron)
+    edge(head,coal)
+    centred(line(head,S(.5,.5),P(6,1),coal)).Rotation=angle
+end
+local function chassis(parent,pos,size)
+    local body=curve(box(parent,pos,size,iron),5)
+    shade(body,white,rgb(86,79,71))
+    edge(body,coal,3)
+    line(body,P(4,1),U(1,-8,0,1),rgb(153,135,107))
+    for _,x in {0,1} do
+        for _,y in {0,1} do
+            screw(body,U(x,x==0 and 8 or -8,y,y==0 and 9 or -9),32+x*47+y*82)
+        end
+    end
+    return body
+end
+local function lens(parent,pos,on)
+    local socket=circle(parent,pos,11,coal)
+    edge(socket,rgb(133,109,76))
+    local bulb=circle(socket,S(.5,.5),8,on and orange or rgb(76,41,20))
+    shade(bulb,white,rgb(179,107,55))
+    circle(bulb,S(.39,.29),2,bone).BackgroundTransparency=.34
+    return bulb
+end
+local function display(parent,pos,size)
+    local glass=curve(box(parent,pos,size,rgb(29,20,13)),3)
+    edge(glass,coal,2)
+    shade(glass,rgb(92,88,84),white)
+    line(glass,P(1,1),U(1,-2,0,1),rgb(67,50,33))
+    return printOn(glass,P(5,2),U(1,-10,1,-4),"",orange,17)
+end
+local function button(parent,pos,size,caption,fn,tone)
+    local base=curve(box(parent,pos,size,coal,"TextButton"),4)
+    edge(base,rgb(106,92,71))
+    local cap=curve(box(base,P(2,2),U(1,-4,1,-7),tone or iron),3)
+    shade(cap,white,rgb(182,172,158))
+    line(cap,P(2,1),U(1,-4,0,1),bone).BackgroundTransparency=.55
+    local text=printOn(cap,P(4,1),U(1,-8,1,-2),caption,tone==bone and ink or bone,16,Enum.Font.GothamBold)
+    local function press(down)
+        cap.Position=P(2,down and 5 or 2)
+    end
+    base.MouseButton1Down:Connect(function() press(true) end)
+    base.MouseButton1Up:Connect(function() press(false) end)
+    base.MouseLeave:Connect(function() press(false) end)
+    base.Activated:Connect(function() press(false) fn() end)
+    return base,text,cap
+end
+local function drum(parent,pos,width)
+    local face=curve(box(parent,pos,P(width,28),coal),2)
+    edge(face,rgb(141,114,80))
+    local digits=printOn(face,P(1,0),U(1,-2,1,0),"0000",bone,23)
+    line(face,S(0,.5),U(1,0,0,1),coal).BackgroundTransparency=.35
+    return digits
+end
+
+function UI.console(gui,names,selectForm,reset,leave)
+    local body=chassis(gui,U(.5,0,1,-6),U(.98,0,0,110))
+    body.AnchorPoint=Vector2.new(.5,1)
+    Instance.new("UISizeConstraint",body).MaxSize=Vector2.new(792,110)
+    local centre=centred(box(body,S(.5,.5),U(1,-224,1,-16),coal))
+    centre.BackgroundTransparency=1
+    local hint=display(centre,P(1,2),U(1,-2,0,29))
+    local exit=button(gui,U(1,-122,0,5),P(114,39),"В хаб",leave)
+    local keys={}
+    for i=1,5 do
+        local _,text,cap=button(centre,U((i-1)/5,2,0,37),U(.2,-4,0,56),names[i] or "Сброс",
+            function() if i==5 then reset() else selectForm(i) end end,i==5 and red or iron)
+        text.Position=P(2,17)
+        text.Size=U(1,-4,1,-19)
+        local digit=printOn(cap,P(6,2),P(14,16),i==5 and "R" or tostring(i),bone,14)
+        local light=lens(cap,U(1,-12,0,11),false)
+        keys[i]={cap=cap,text=text,digit=digit,light=light}
+    end
+    local dial=circle(body,U(0,59,.5,0),88,coal)
+    edge(dial,brass,2)
+    local face=circle(dial,S(.5,.5),76,rgb(224,187,129))
+    shade(face,white,rgb(183,152,112))
+    for n=0,30 do
+        local angle=math.rad(-120+n*8)
+        local tick=centred(line(face,S(.5+.418*math.sin(angle),.5-.418*math.cos(angle)),P(n%5==0 and 2 or 1,n%5==0 and 8 or 4),n>24 and red or ink))
+        tick.Rotation=-120+n*8
+    end
+    local axle=box(face,P(0,0),S(1,1),coal)
+    axle.BackgroundTransparency=1
+    line(axle,S(.5,.5),P(2,30),red).AnchorPoint=Vector2.new(.5,1)
+    circle(face,S(.5,.5),7,coal)
+    local count=drum(face,S(.5,.736),38)
+    centred(count.Parent)
+    count.Parent.Size=P(58,17)
+    printOn(face,S(.16,.86),S(.68,.14),"ХОДЫ",ink,11)
+    local meter=box(body,U(1,-101,0,11),P(84,88),coal)
+    edge(meter,brass)
+    printOn(meter,P(2,3),P(80,17),"КЛЕТКА",bone,13)
+    local cell=printOn(meter,P(2,19),P(80,43),"",orange,36)
+    for i=1,9 do line(meter,P(4,19+4*i),P(76,1),coal).BackgroundTransparency=.69 end
+    for i=0,6 do line(meter,P(10+i*10,66),P(4,14),iron) end
+    local compact=display(gui,U(.5,0,0,65),P(124,29))
+    compact.Parent.AnchorPoint=Vector2.new(.5,.5)
+    local api={hint=hint}
+    local function layout()
+        local narrow=body.AbsoluteSize.X<595
+        dial.Visible,meter.Visible=not narrow,not narrow
+        compact.Parent.Visible=body.Visible and narrow
+        centre.Size=U(1,narrow and -30 or -224,1,-16)
+        exit.Size=P(narrow and 82 or 114,39)
+        exit.Position=U(1,narrow and -86 or -122,0,5)
+    end
+    body:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+    function api.show(on)
+        body.Visible,exit.Visible=on,on
+        layout()
+    end
+    function api.update(index,steps,square,unlock,furthest,target)
+        axle.Rotation=-120+steps%31*8
+        count.Text=string.format("%02d",steps)
+        cell.Text=square
+        compact.Text=square.."  /  "..steps.." х."
+        for i,k in keys do
+            local active=i==index
+            local locked=unlock[i] and furthest<unlock[i]
+            k.cap.BackgroundColor3=locked and coal or active and bone or (i==5 and red or iron)
+            k.text.TextColor3=locked and rgb(161,151,131) or active and ink or bone
+            k.digit.TextColor3=locked and brass or k.text.TextColor3
+            k.digit.Size=locked and U(1,-29,0,16) or P(14,16)
+            k.digit.Text=locked and (unlock[i]>=target and "—" or "Ряд "..unlock[i]) or (i==5 and "R" or tostring(i))
+            k.light.BackgroundColor3=locked and coal or active and rgb(255,176,46) or rgb(79,35,18)
+        end
+    end
+    api.show(false)
+    return api
+end
+
+function UI.lobby(root)
+    local wallet=chassis(root,U(1,-9,0,8),P(172,46))
+    wallet.AnchorPoint=Vector2.new(1,0)
+    local coin=circle(wallet,P(30,23),20,brass)
+    edge(coin,coal,2)
+    circle(coin,S(.5,.5),9,iron)
+    local amount=drum(wallet,P(45,9),66)
+    printOn(wallet,P(112,8),P(46,30),"МОНЕТ",bone,13)
+    local strip=chassis(root,U(.5,0,1,-8),U(.96,0,0,48))
+    strip.AnchorPoint=Vector2.new(.5,1)
+    Instance.new("UISizeConstraint",strip).MaxSize=Vector2.new(532,48)
+    lens(strip,P(25,24),true)
+    local tip=display(strip,P(39,7),U(1,-57,1,-14))
+    return amount,tip,strip
+end
+
+function UI.sign(parent,title,primary,fn)
+    local base,text,cap=button(parent,P(0,0),P(116,40),title,fn,primary and bone or iron)
+    base.AnchorPoint=Vector2.new(.5,.5)
+    text.Size=U(1,-22,1,-2)
+    text.Position=P(11,1)
+    for _,x in {0,1} do
+        local offset=x==0 and 7 or -7
+        screw(cap,U(x,offset,.5,0),x*76+20)
+        line(base,U(x,offset,1,0),P(2,9),iron)
+    end
+    return base,text
+end
+
+function UI.sheet(root,title,height,close)
+    local shadeLayer=box(root,P(0,0),S(1,1),coal)
+    shadeLayer.BackgroundTransparency=.36
+    shadeLayer.Active=true
+    local board=centred(chassis(shadeLayer,S(.5,.5),P(382,height)))
+    local scale=Instance.new("UIScale",board)
+    local function resize()
+        scale.Scale=math.min(1,(root.AbsoluteSize.X-12)/382,(root.AbsoluteSize.Y-24)/height)
+    end
+    shadeLayer:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+    resize()
+    local paper=box(board,P(15,15),U(1,-30,1,-30),rgb(238,216,173))
+    shade(paper,white,rgb(209,193,166))
+    edge(paper,ink)
+    local clamp=centred(box(board,U(.5,0,0,16),P(128,24),rgb(142,123,93)))
+    shade(clamp,white,iron)
+    edge(clamp,coal)
+    screw(clamp,S(.1,.5),42)
+    screw(clamp,S(.9,.5),78)
+    printOn(paper,P(18,19),P(316,35),title,ink,23,Enum.Font.GothamBold)
+    line(paper,P(16,58),P(320,2),ink)
+    if close then button(paper,U(0,16,1,-56),P(320,44),"На площадь",close) end
+    return shadeLayer,paper
+end
+
+function UI.note(parent,y,h,value)
+    local t=printOn(parent,P(19,y),P(314,h),value,ink,18)
+    t.TextWrapped=true
+    return t
+end
+function UI.action(parent,y,title,fn)
+    button(parent,P(16,y),P(320,44),title,fn,red)
+end
+function UI.swatch(parent,i,tint,name,status,fn)
+    local y=91+(i-1)*50
+    local row=box(parent,P(16,y),P(320,46),ink,"TextButton")
+    row.BackgroundTransparency=.94
+    local sample=curve(box(row,P(9,8),P(30,30),tint),3)
+    edge(sample,ink)
+    shade(sample,white,rgb(192,174,144))
+    printOn(row,P(46,0),P(91,46),name,ink,16,Enum.Font.GothamBold).TextXAlignment=Enum.TextXAlignment.Left
+    if fn then
+        row.Activated:Connect(fn)
+        button(row,P(141,3),P(176,40),status,fn)
+    else
+        local stamp=printOn(row,P(143,7),P(171,32),status,red,16)
+        stamp.Rotation=-3
+        edge(stamp,red)
+    end
+end
+function UI.route(gui)
+    local housing=chassis(gui,P(8,7),U(.65,-6,0,41))
+    Instance.new("UISizeConstraint",housing).MaxSize=Vector2.new(442,41)
+    local readout=display(housing,P(14,6),U(1,-28,1,-12))
+    return function(total,room,warning)
+        readout.Text=("%04d / 7777   •   %s"):format(total,room or "Путь в Рай")
+        if warning then readout.Text..="  [локально]" end
+        housing.Size=U(1,room and -140 or -204,0,41)
+    end
+end
+
+function UI.dialogue(gui,config)
+    local hostile=config.hostile==true
+    local accent=hostile and Art.signal or Art.bone
+    local innerTone=hostile and rgb(142,38,22) or rgb(118,104,82)
+    local obsidian=rgb(11,10,9)
+    local dim=box(gui,P(0,0),S(1,1),rgb(5,4,3),"TextButton")
+    dim.BackgroundTransparency=.72
+    dim.ZIndex=10
+
+    local panel=box(dim,U(.5,0,1,-12),U(.95,0,0,236),obsidian)
+    panel.AnchorPoint=Vector2.new(.5,1)
+    panel.Active=true
+    panel.ZIndex=11
+    Instance.new("UISizeConstraint",panel).MaxSize=Vector2.new(780,236)
+    edge(panel,accent,2)
+
+    local inner=box(panel,P(5,5),U(1,-10,1,-10),obsidian)
+    inner.BackgroundTransparency=1
+    inner.ZIndex=12
+    edge(inner,innerTone,1)
+
+    for i=1,11 do
+        local scan=line(panel,U(0,6,i/12,0),U(1,-12,0,1),accent)
+        scan.BackgroundTransparency=.94
+        scan.ZIndex=12
+    end
+
+    local portraitBox=box(panel,P(11,11),U(0,152,1,-22),rgb(18,14,12))
+    portraitBox.ZIndex=13
+    edge(portraitBox,hostile and Art.signal or innerTone,1)
+
+    local viewport=Instance.new("ViewportFrame")
+    viewport.BackgroundColor3=hostile and rgb(26,10,10) or rgb(16,15,13)
+    viewport.BorderSizePixel=0
+    viewport.Position=P(2,2)
+    viewport.Size=U(1,-4,1,-30)
+    viewport.Ambient=hostile and rgb(172,118,108) or rgb(168,152,130)
+    viewport.LightColor=hostile and rgb(255,204,178) or rgb(255,228,186)
+    viewport.LightDirection=Vector3.new(-.5,-.7,-1)
+    viewport.ZIndex=14
+    viewport.Parent=portraitBox
+
+    local cam=Instance.new("Camera")
+    cam.FieldOfView=36
+    cam.CFrame=CFrame.lookAt(Vector3.new(1.6,3.2,6.2),Vector3.new(0,2.35,0))
+    cam.Parent=viewport
+    viewport.CurrentCamera=cam
+
+    local model
+    if config.piece then
+        model=Pieces(config.piece.form,config.piece.enemy,config.piece.tint,config.piece.aggressive)
+        model.Parent=viewport
+        model:PivotTo(CFrame.new())
+    end
+
+    local badge=box(portraitBox,U(0,2,1,-26),U(1,-4,0,24),hostile and rgb(117,18,12) or rgb(28,24,20))
+    badge.ZIndex=14
+    local badgeText=printOn(badge,P(4,0),U(1,-8,1,0),config.tag or (hostile and "АГРЕССИВНЫЙ" or "МИРНЫЙ"),
+        hostile and rgb(255,224,206) or Art.bone,12,Enum.Font.Code)
+    badgeText.ZIndex=15
+
+    local right=box(panel,P(173,11),U(1,-184,1,-22),obsidian)
+    right.BackgroundTransparency=1
+    right.ZIndex=13
+
+    local header=printOn(right,P(0,0),U(.68,0,0,24),"[ "..string.upper(config.name or "").." ]",
+        hostile and rgb(255,112,86) or Art.bone,15,Enum.Font.Code)
+    header.TextXAlignment=Enum.TextXAlignment.Left
+    header.ZIndex=14
+
+    local statusHint=printOn(right,U(.68,0,0,0),U(.32,0,0,24),"[Esc] закрыть",
+        rgb(166,154,132),12,Enum.Font.Code)
+    statusHint.TextXAlignment=Enum.TextXAlignment.Right
+    statusHint.ZIndex=14
+
+    local div1=line(right,P(0,26),U(1,0,0,1),innerTone)
+    div1.ZIndex=14
+
+    local textBtn=box(right,P(0,30),U(1,0,0,66),obsidian,"TextButton")
+    textBtn.BackgroundTransparency=1
+    textBtn.ZIndex=14
+
+    local textLabel=box(textBtn,P(2,0),U(1,-18,1,0),obsidian,"TextLabel")
+    textLabel.BackgroundTransparency=1
+    textLabel.Font=Enum.Font.Code
+    textLabel.TextColor3=Art.bone
+    textLabel.TextScaled=true
+    textLabel.TextWrapped=true
+    textLabel.TextXAlignment=Enum.TextXAlignment.Left
+    textLabel.TextYAlignment=Enum.TextYAlignment.Top
+    textLabel.Text=""
+    textLabel.MaxVisibleGraphemes=0
+    textLabel.ZIndex=15
+    Instance.new("UITextSizeConstraint",textLabel).MaxTextSize=16
+
+    local nextMark=printOn(textBtn,U(1,-14,1,-16),P(14,16),"▼",accent,13,Enum.Font.Code)
+    nextMark.Visible=false
+    nextMark.ZIndex=15
+
+    local div2=line(right,P(0,99),U(1,0,0,1),innerTone)
+    div2.ZIndex=14
+
+    local choicesFrame=box(right,P(0,104),U(1,0,1,-104),obsidian)
+    choicesFrame.BackgroundTransparency=1
+    choicesFrame.ZIndex=14
+
+    local blip=Instance.new("Sound")
+    blip.SoundId="rbxasset://sounds/action_jump_land.mp3"
+    blip.Volume=.14
+    blip.Parent=SoundService
+
+    local baseVoice=config.voice or 1.5
+    local alive,speaking,cleaned=true,false,false
+    local speechId,selected=0,1
+    local currentOptions,optionRows={},{}
+    local renderConn,keyConn
+    local startClock=os.clock()
+
+    local function layout()
+        local narrow=panel.AbsoluteSize.X<540
+        local pw=narrow and 96 or 152
+        portraitBox.Size=U(0,pw,1,-22)
+        right.Position=P(pw+21,11)
+        right.Size=U(1,-(pw+32),1,-22)
+    end
+    panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+    layout()
+
+    local function cleanup()
+        if cleaned then return end
+        cleaned=true
+        alive=false
+        speechId+=1
+        if renderConn then renderConn:Disconnect() renderConn=nil end
+        if keyConn then keyConn:Disconnect() keyConn=nil end
+        if blip then blip:Destroy() blip=nil end
+    end
+    dim.Destroying:Connect(cleanup)
+
+    local controls={}
+    function controls.close()
+        cleanup()
+        if dim.Parent then dim:Destroy() end
+    end
+    function controls.setTag(newTag)
+        badgeText.Text=newTag
+    end
+    function controls.skip()
+        if not speaking then return false end
+        speechId+=1
+        textLabel.MaxVisibleGraphemes=-1
+        speaking=false
+        nextMark.Visible=true
+        statusHint.Text="[Esc] закрыть"
+        return true
+    end
+    function controls.say(newText)
+        speechId+=1
+        local myId=speechId
+        local fullText=newText or ""
+        textLabel.Text=fullText
+        textLabel.MaxVisibleGraphemes=0
+        speaking=true
+        nextMark.Visible=false
+        statusHint.Text="[Пробел] пропустить"
+        local total=utf8.len(fullText) or #fullText
+        task.spawn(function()
+            local spoken=0
+            for i=1,total do
+                if not alive or speechId~=myId then return end
+                textLabel.MaxVisibleGraphemes=i
+                local startPos=utf8.offset(fullText,i)
+                local nextPos=utf8.offset(fullText,i+1)
+                local ch=if startPos then fullText:sub(startPos,nextPos and nextPos-1 or #fullText) else ""
+                local isSpace=ch==" " or ch=="\n" or ch=="\t"
+                local isPause=ch=="." or ch=="!" or ch=="?"
+                if not isSpace and not isPause then
+                    spoken+=1
+                    if spoken%2==1 and blip then
+                        blip.PlaybackSpeed=baseVoice*(.94+math.random()*.14)
+                        blip:Play()
+                    end
+                end
+                task.wait(if isPause and i<total then .08 else .022)
+            end
+            if alive and speechId==myId then
+                textLabel.MaxVisibleGraphemes=-1
+                speaking=false
+                nextMark.Visible=true
+                statusHint.Text="[Esc] закрыть"
+            end
+        end)
+    end
+
+    local function refreshOptions()
+        for i,row in optionRows do
+            local opt=currentOptions[i]
+            local isSel=i==selected
+            if opt.tone=="danger" then
+                row.btn.BackgroundTransparency=isSel and 0 or .85
+                row.btn.BackgroundColor3=isSel and rgb(118,24,18) or rgb(38,14,12)
+                row.label.TextColor3=isSel and rgb(255,146,126) or rgb(244,92,70)
+            elseif opt.tone=="muted" then
+                row.btn.BackgroundTransparency=isSel and .15 or 1
+                row.btn.BackgroundColor3=rgb(40,34,26)
+                row.label.TextColor3=isSel and Art.bone or rgb(186,174,152)
+            else
+                row.btn.BackgroundTransparency=isSel and .1 or 1
+                row.btn.BackgroundColor3=rgb(44,37,28)
+                row.label.TextColor3=isSel and rgb(255,244,206) or Art.bone
+            end
+            row.label.Text=(isSel and "▸ " or "  ").."["..i.."] "..opt.label
+        end
+    end
+
+    local function activate(index)
+        local opt=currentOptions[index]
+        if not alive or not opt then return end
+        if opt.onSelect then opt.onSelect(controls) end
+    end
+
+    function controls.setOptions(options)
+        for _,row in optionRows do row.btn:Destroy() end
+        table.clear(optionRows)
+        currentOptions=options or {}
+        selected=math.clamp(selected,1,math.max(1,#currentOptions))
+        local count=math.max(1,#currentOptions)
+        local rowH=math.min(27,math.floor(110/count))
+        for i,opt in currentOptions do
+            local btn=box(choicesFrame,P(0,(i-1)*(rowH+2)),U(1,0,0,rowH),rgb(40,34,26),"TextButton")
+            btn.BackgroundTransparency=1
+            btn.ZIndex=15
+            local lbl=box(btn,P(4,0),U(1,-8,1,0),obsidian,"TextLabel")
+            lbl.BackgroundTransparency=1
+            lbl.Font=Enum.Font.Code
+            lbl.TextScaled=true
+            lbl.TextXAlignment=Enum.TextXAlignment.Left
+            lbl.ZIndex=16
+            Instance.new("UITextSizeConstraint",lbl).MaxTextSize=15
+            btn.MouseEnter:Connect(function()
+                if selected~=i then selected=i refreshOptions() end
+            end)
+            btn.Activated:Connect(function()
+                selected=i
+                refreshOptions()
+                activate(i)
+            end)
+            optionRows[i]={btn=btn,label=lbl}
+        end
+        refreshOptions()
+    end
+
+    textBtn.Activated:Connect(function() controls.skip() end)
+    dim.Activated:Connect(function()
+        if config.onCancel then config.onCancel() end
+    end)
+
+    local hotkeys={Enum.KeyCode.One,Enum.KeyCode.Two,Enum.KeyCode.Three,Enum.KeyCode.Four}
+    keyConn=UserInput.InputBegan:Connect(function(inputObj,processed)
+        if processed or not alive or UserInput:GetFocusedTextBox() then return end
+        local code=inputObj.KeyCode
+        local digit=table.find(hotkeys,code)
+        if digit and currentOptions[digit] then
+            selected=digit
+            refreshOptions()
+            activate(digit)
+        elseif code==Enum.KeyCode.Up or code==Enum.KeyCode.W then
+            if #currentOptions>0 then
+                selected=(selected-2)%#currentOptions+1
+                refreshOptions()
+            end
+        elseif code==Enum.KeyCode.Down or code==Enum.KeyCode.S then
+            if #currentOptions>0 then
+                selected=selected%#currentOptions+1
+                refreshOptions()
+            end
+        elseif code==Enum.KeyCode.Space or code==Enum.KeyCode.Return then
+            if not controls.skip() then activate(selected) end
+        elseif code==Enum.KeyCode.Escape then
+            if config.onCancel then config.onCancel() end
+        end
+    end)
+
+    renderConn=RunService.RenderStepped:Connect(function()
+        if not alive then return end
+        local t=os.clock()-startClock
+        if model then
+            local bob=math.sin(t*2.2)*.08
+            local yaw=math.sin(t*1.4)*.14
+            local pitch=hostile and -.1 or 0
+            local roll=0
+            if speaking then
+                local hop=math.abs(math.sin(t*18))
+                bob+=hop*.24
+                pitch-=.14*hop
+            end
+            if hostile and math.sin(t*13)>.96 then
+                roll=.09
+            end
+            model:PivotTo(CFrame.new(0,bob,0)*CFrame.Angles(pitch,yaw,roll))
+        end
+        if not speaking then
+            nextMark.Visible=math.floor(t*2.5)%2==0
+        end
+    end)
+
+    controls.setOptions(config.options)
+    controls.say(config.text)
+    return dim,controls
+end
+
+function UI.meeting(gui,person,kind,reward,capture,duplicate,hostile,decide)
+    local sent=false
+    local dialogControls
+    local function choose(action)
+        if sent then return end
+        sent=true
+        if dialogControls then dialogControls.close() end
+        decide(action)
+    end
+    local strikeLabel=(capture and "Взять пешкой" or (hostile and "Напасть первым" or "Напасть")).."  [+"..reward.." мон.]"
+    local initialOptions
+    local function buildPeaceful(talking)
+        local opts={
+            {label=talking and "Принять подарок и уйти" or "Поговорить",tone="primary",onSelect=function(c)
+                if talking then choose("talk") return end
+                c.say(duplicate and "Вижу, это у тебя уже есть. Тогда держи предохранитель от ловушки." or person.reply)
+                c.setOptions(buildPeaceful(true))
+            end},
+            {label=strikeLabel,tone="danger",onSelect=function() choose("strike") end},
+            {label="Осмотреть",tone="muted",onSelect=function(c)
+                c.say(person.inspect or "Выглядит подозрительно спокойно.")
+            end},
+            {label="Пройти мимо",tone="muted",onSelect=function() choose(nil) end},
+        }
+        return opts
+    end
+    if hostile then
+        initialOptions={
+            {label=strikeLabel,tone="danger",onSelect=function() choose("strike") end},
+            {label="Осмотреть",tone="muted",onSelect=function(c)
+                c.say(person.hostileInspect or "Красные клетки под ударом. После выпада отдыхает 2 хода.")
+            end},
+            {label="Отступить на доску",tone="muted",onSelect=function() choose(nil) end},
+        }
+    else
+        initialOptions=buildPeaceful(false)
+    end
+    _,dialogControls=UI.dialogue(gui,{
+        name=person.name,
+        tag=hostile and "АГРЕССИВНЫЙ · ПОД УДАРОМ" or "МИРНЫЙ",
+        hostile=hostile,
+        piece={form=kind,enemy=true,aggressive=hostile},
+        voice=(person.voice or 1.5)*(hostile and .72 or 1),
+        text=hostile and (person.hostileLine or "На службе у Короля. Переговоров не будет.") or person.line,
+        options=initialOptions,
+        onCancel=function() choose(nil) end,
+    })
+end
+
+function UI.choose(gui,offer,upgrades,selectUpgrade)
+    local layer,paper=UI.sheet(gui,"Лавка механика",#offer*83+126)
+    UI.note(paper,61,28,"Выбери один подарок")
+    for i,index in offer do
+        local item=upgrades[index]
+        local y=91+(i-1)*83
+        button(paper,P(16,y),P(320,41),item[2],function()
+            if selectUpgrade(index) then layer:Destroy() end
+        end)
+        UI.note(paper,y+41,38,item[3])
+    end
+end
+
+function UI.heaven(gui,close)
+    local sky=box(gui,P(0,0),S(1,1),rgb(255,244,204))
+    sky.Active=true
+    shade(sky,rgb(159,205,228),white)
+    for i=0,30 do
+        local ray=centred(box(sky,S(.5,.4),U(.018,0,3,0),white))
+        ray.Rotation=i*6
+        ray.BackgroundTransparency=.8
+    end
+    circle(sky,S(.5,.4),200,bone)
+    for i=1,14 do
+        local tread=centred(box(sky,S(.5,.52+.034*i),S(.1+.003*i*i,.036),white))
+        shade(tread,white,rgb(201,176,136))
+    end
+    printOn(sky,S(.1,.22),S(.8,.19),"Р А Й",ink,62,Enum.Font.GothamBold)
+    printOn(sky,S(.08,.42),S(.84,.09),"7777 / 7777   •   Путь окончен",ink,24)
+    button(sky,U(.5,-110,1,-64),P(220,48),"В мастерскую",function()
+        sky:Destroy()
+        close()
+    end)
+end
+return UI
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX158"><Properties><string name="Name">Encounters</string><ProtectedString name="Source"><![CDATA[-- Travellers occupy cells without replacing the underlying board.
+return function(Rules)
+    local Encounters={}
+    Encounters.cast={
+        {name="Пешка-почтальон",line="Письмо из Рая. Адресовано пешке, которая ещё жива. Подходишь.",
+            reply="В конверте предохранитель. Один раз спасёт от ловушки.",
+            inspect="Сумка набита уведомлениями о просроченных ходах. Выглядит уставшей, но опасной не кажется.",
+            hostileLine="Почту отменили. Теперь разношу только диагональные удары.",
+            hostileInspect="Атакует на 1 клетку по диагонали вперёд (к тебе). После выпада отдыхает 2 хода (Z 2 → Z 1).",
+            voice=2.1,gift="shield"},
+        {name="Конь-ревизор",line="Меня послали проверить пропасти. Уже две проверил. Обе глубокие.",
+            reply="Держи кофе. Теперь пешка перепрыгнет один провал.",
+            inspect="В руках линейка с одним делением: «буква Г». В пропасть не смотрит, боится свалиться.",
+            hostileLine="Акт о твоём нарушении подписан. Захожу с фланга буквой Г.",
+            hostileInspect="Прыгает буквой Г через любые преграды. После выпада отдыхает 2 хода (Z 2 → Z 1).",
+            voice=1.65,gift="coffee"},
+        {name="Ладья-механик",line="Слышишь скрип? Это мои тормоза. Вчера я их изобрела. Сегодня попробую.",
+            reply="Поставлю комплект и тебе. Ладью можно остановить раньше.",
+            inspect="Пахнет машинным маслом и сомнительной гарантией. Колёса прикручены на честное слово.",
+            hostileLine="Тормоза отказали. Перехожу в режим тарана по прямой.",
+            hostileInspect="Бьёт по прямой до 3 клеток в любую сторону. После выпада отдыхает 2 хода (Z 2 → Z 1).",
+            voice=1.05,gift="brakes"},
+        {name="Слон-реставратор",line="Вчера склеил трещину на полу. Сегодня она привела семью.",
+            reply="Возьми заклёпки. Хрупкие плиты под тобой больше не рухнут.",
+            inspect="Весь в эпоксидном клее и обломках плитки. Бормочет про несанкционированные диагонали.",
+            hostileLine="Ты пошёл не по той диагонали. Сейчас всё переклею обратно.",
+            hostileInspect="Бьёт по диагонали до 3 клеток. После выпада отдыхает 2 хода (Z 2 → Z 1).",
+            voice=1.85,gift="repair"},
+    }
+
+    function Encounters.near(pos,other)
+        local x,y=Rules.xy(pos)
+        local a,b=Rules.xy(other)
+        return math.max(math.abs(a-x),math.abs(b-y))==1
+    end
+
+    -- Both the client and the server use the position BEFORE the player's move.
+    -- The recorded attacker is the one that performs the lunge.
+    function Encounters.threats(state,travellers)
+        local cells={}
+        for _,npc in travellers do
+            if not npc.hostile or npc.cooldown>0 then continue end
+            local x,y=Rules.xy(npc.pos)
+            if y>state.limit then continue end
+            local function aim(a,b)
+                if not Rules.floor(a,b,state) then return false end
+                local id=Rules.id(a,b)
+                if state.enemies[id] then return false end
+                -- A trap already resolves the landing. Never charge twice.
+                if Rules.at(state,id)~="!" then cells[id]=cells[id] or npc.pos end
+                return true
+            end
+            if npc.kind==1 then
+                aim(x-1,y-1)
+                aim(x+1,y-1)
+            elseif npc.kind==2 then
+                for dx=-2,2 do
+                    for dy=-2,2 do
+                        if math.abs(dx*dy)==2 then aim(x+dx,y+dy) end
+                    end
+                end
+            else
+                local dirs=if npc.kind==3 then {{1,0},{-1,0},{0,1},{0,-1}}
+                    else {{1,1},{1,-1},{-1,1},{-1,-1}}
+                for _,dir in dirs do
+                    for step=1,Rules.slideRange do
+                        if not aim(x+step*dir[1],y+step*dir[2]) then break end
+                    end
+                end
+            end
+        end
+        return cells
+    end
+
+    -- Three short lanes per checkpoint, always outside the guaranteed path.
+    local function lane(seed,d)
+        local n=d%25
+        local stop=if n>=2 and n<=5 then 5 elseif n>=10 and n<=13 then 13
+            elseif n>=17 and n<=20 then 20 else nil
+        if not stop then return end
+        local origin=d-n+stop
+        if origin%777<=3 or origin%777==776 then return end
+        local side=(seed+math.floor((origin-1)/5))%2==0 and -1 or 1
+        return 4+side,origin
+    end
+
+    function Encounters.reserve(seed,d,line)
+        local file=lane(seed,d)
+        if not file then return line end
+        return line:sub(1,file-1).."."..line:sub(file+1)
+    end
+
+    function Encounters.populate(game,seed,advance)
+        local s=game.state
+        local active={}
+        for _,npc in game.travellers do
+            local x,y=Rules.xy(npc.pos)
+            if y>s.offset and y<=s.offset+#s.rows and not game.met[npc.origin] then
+                if advance and npc.cooldown>0 then
+                    npc.cooldown-=1
+                elseif advance and y>s.offset+1 and y-1>npc.origin-3 and not Encounters.near(s.pos,npc.pos) then
+                    local nextId=Rules.id(x,y-1)
+                    if nextId~=s.pos and Rules.at(s,nextId)=="." then npc.pos=nextId end
+                end
+                active[npc.origin]=npc
+            end
+        end
+        game.travellers={}
+        for d=s.offset,s.offset+#s.rows-1 do
+            local file,origin=lane(seed,d)
+            if origin~=d or game.met[d] then continue end
+            local npc=active[d]
+            if not npc and d>game.front then
+                local kind=1+(seed+math.floor(d/25)*3+(d%25==5 and 0 or d%25==13 and 1 or 2))%4
+                local hostile=d%25==13 or (d%25==20 and (seed+math.floor(d/25))%3==0)
+                npc={origin=d,pos=Rules.id(file,d+1),kind=kind,hostile=hostile,cooldown=0}
+            end
+            if npc then
+                table.insert(game.travellers,npc)
+                s.enemies[npc.pos]=true
+            end
+        end
+    end
+
+    function Encounters.resolve(game,id,talk,from)
+        for i,npc in game.travellers do
+            if npc.pos~=id or not Encounters.near(from or game.state.pos,id) then continue end
+            if talk and npc.hostile then return end
+            game.met[npc.origin]=true
+            game.state.enemies[id]=nil
+            table.remove(game.travellers,i)
+            if talk then
+                local gift=Encounters.cast[npc.kind].gift
+                if gift=="shield" or game.perks[gift] then
+                    game.perks.shield=(game.perks.shield or 0)+1
+                    return "shield"
+                end
+                game.perks[gift]=true
+                return gift
+            end
+            game.coins+=game.perks.bounty and 6 or 3
+            return "strike"
+        end
+    end
+    return Encounters
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX159"><Properties><string name="Name">Journey</string><ProtectedString name="Source"><![CDATA[return function(Rules,Encounters)
+    local Journey={target=7777,maxHealth=3}
+    -- Ranks are relative to the start of this run, even on a saved route.
+    local function unlockRanks(start)
+        local boss=(math.floor(start/777)+1)*777-1
+        return {start,start+3,math.min(start+6,boss),start+10}
+    end
+    Journey.upgrades={
+        {"brakes","Тормоза","Ладья останавливается на любой клетке пути."},
+        {"coffee","Кофеин","Пешка перепрыгивает один провал."},
+        {"repair","Заклёпки","Треснувшие плиты больше не рушатся."},
+        {"shield","Предохранитель","Поглотит один удар или спасёт от ловушки."},
+        {"profit","Двойная чеканка","Монеты на доске приносят вдвое больше."},
+        {"bounty","Премия","За каждого сбитого охранника +3 монеты."},
+        {"cash","Кошель","Взять 5 монет у механика."},
+    }
+
+    -- Absolute distance d is zero-based. Rules uses one-based ranks.
+    local function gate(d)
+        if (d+1)%777==0 then return "boss" end
+        if d%25==15 and d%777<770 and d%777>5 then return "bridge" end
+    end
+
+    local function row(seed,d,unlock)
+        if d==Journey.target then return "GGGGGGG" end
+        if gate(d)=="boss" then return "K.....K" end
+        if gate(d) then return "...K..." end
+        if d>0 and gate(d-1) then return "BBBBBBB" end
+        if d%25==0 or d%777<=3 then return "......." end
+        local r=(seed+d*7919)%2147483647
+        local function pick(n)
+            r=r*48271%2147483647
+            return r%n+1
+        end
+        local cells=table.create(7,".")
+        local theme=(seed+math.floor(d/25))%4
+        local bag=({"__#F..$!.","###...$F_","FF_!.$..#","...$#_!.."})[theme+1]
+        for x=1,7 do
+            local k=pick(#bag)
+            cells[x]=bag:sub(k,k)
+        end
+        -- A pawn/bishop path changes file at most once per rank.
+        local lane=4
+        if d>unlock[4] and ((d%25<14 and d%25>1) or (d%25>16 and d%25<24)) then
+            lane+=((seed+math.floor(d/5))%2==0 and 1 or -1)
+            if d%5==0 then lane=4 end
+        end
+        cells[lane]="."
+        return Encounters.reserve(seed,d,table.concat(cells))
+    end
+
+    function Journey.new(seed,total)
+        local self={total=total or 0,steps=0,coins=0,perks={},changes={},loot={},met={},travellers={}}
+        self.health=Journey.maxHealth
+        -- After the ending, allow a fresh practice run without replaying the finale.
+        self.best=self.total==Journey.target and 0 or self.total
+        self.practice=self.total==Journey.target
+        self.furthest=self.best-self.best%25
+        self.unlock=unlockRanks(self.furthest)
+        local function rebuild(x,d,advance)
+            local offset=math.max(0,self.front-10)
+            local last=math.min(Journey.target,self.front+16)
+            local rows={}
+            local limit=math.min(last,(math.floor(self.front/50)+1)*50,
+                (math.floor(self.front/777)+1)*777)
+            self.lock=nil
+            for i=offset,last do
+                local line=self.changes[i] or row(seed,i,self.unlock)
+                if i<self.front then line=line:gsub("K",".") end
+                if line:find("$",1,true) then
+                    for file=1,7 do
+                        if self.loot[i*7+file] and line:sub(file,file)=="$" then
+                            line=line:sub(1,file-1).."."..line:sub(file+1)
+                        end
+                    end
+                end
+                if line=="BBBBBBB" then
+                    line=if i<=self.front or not rows[#rows] or not rows[#rows]:find("K") then "=======" else line
+                end
+                if i>=self.front and i<=limit and line:find("K") then
+                    limit=i
+                    self.lock=gate(i)
+                end
+                rows[#rows+1]=line
+            end
+            self.state=Rules.new(rows,self.perks,offset,limit+1)
+            self.state.pos=Rules.id(x,d+1)
+            Encounters.populate(self,seed,advance)
+            self.title=({"Литейная","Редуктор","Стекольня","Караул"})[(seed+math.floor(self.front/25))%4+1]
+        end
+        local function reset()
+            local checkpoint=self.best-self.best%25
+            self.changes={}
+            self.travellers={}
+            self.front=checkpoint
+            rebuild(4,checkpoint)
+            return "reset"
+        end
+        function self:act(action,form,dest)
+            if self.done then return end
+            if self.offer then
+                if action~="choose" or not table.find(self.offer,form) then return end
+                local perk=Journey.upgrades[form][1]
+                if perk=="cash" then self.coins+=5
+                elseif perk=="shield" then self.perks.shield=(self.perks.shield or 0)+1
+                else self.perks[perk]=true end
+                self.offer=nil
+                return "chosen"
+            end
+            if action=="reset" then return reset() end
+            if action=="talk" or action=="strike" then
+                return Encounters.resolve(self,form,action=="talk")
+            end
+            if action~="move" or type(form)~="number" or type(dest)~="number" then return end
+            if not self.unlock[form] or self.furthest<self.unlock[form] then return end
+            local s=self.state
+            local attacker=Encounters.threats(s,self.travellers)[dest]
+            local from=s.pos
+            local _,prev=Rules.xy(from)
+            local kind,tile=Rules.move(s,form,dest)
+            if not kind then return end
+            local x,y=Rules.xy(dest)
+            local d=y-1
+            self.changes[prev-1]=s.rows[prev-s.offset]
+            self.changes[d]=s.rows[y-s.offset]
+            self.steps+=1
+            local advanced=d>self.best
+            local checkpoint=math.floor(d/25)>math.floor(self.best/25)
+            local oldFront=self.front
+            self.front=math.max(self.front,d)
+            self.furthest=math.max(self.furthest,d)
+            for i=oldFront-10,self.front-11 do self.changes[i]=nil end
+            self.best=math.max(self.best,d)
+            self.total=math.max(self.total,d)
+            local event="step"
+            if tile=="!" then
+                if not self.perks.shield then self.done=true event="death"
+                else
+                    self.perks.shield-=1
+                    if self.perks.shield==0 then self.perks.shield=nil end
+                    event="saved"
+                end
+            elseif tile=="K" then event="switch"
+            elseif kind=="attack" then
+                Encounters.resolve(self,dest,false,from)
+                event="coin"
+            elseif tile=="$" and not self.loot[dest] then
+                self.loot[dest]=true
+                self.coins+=if self.perks.profit then 2 else 1
+                event="coin"
+            end
+            self.attacker=attacker
+            if attacker and not self.done then
+                for _,npc in self.travellers do
+                    -- populate consumes the first tick on this turn.
+                    if npc.pos==attacker then npc.cooldown=3 break end
+                end
+                if self.perks.shield then
+                    self.perks.shield-=1
+                    if self.perks.shield==0 then self.perks.shield=nil end
+                    event="blocked"
+                else
+                    self.health-=1
+                    if self.health==0 then self.done=true event="death" else event="hit" end
+                end
+            end
+            if checkpoint and not self.done then
+                self.health=math.min(Journey.maxHealth,self.health+1)
+            end
+            rebuild(x,d,true)
+            if self.done then return event end
+            if advanced and d==Journey.target then
+                self.done=true
+                return self.practice and "win" or "heaven"
+            elseif advanced and d%777==0 then
+                self.coins+=10
+                return "boss"
+            elseif advanced and d%50==0 then
+                self.offer={4,7}
+                if d%100==0 then
+                    local pool={}
+                    for i,item in Journey.upgrades do
+                        if i~=4 and i~=7 and not self.perks[item[1]] then table.insert(pool,i) end
+                    end
+                    if #pool>0 then table.insert(self.offer,1,pool[seed%#pool+1]) end
+                end
+                return "offer"
+            end
+            return event
+        end
+        reset()
+        return self
+    end
+    return Journey
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX160"><Properties><string name="Name">Board</string><ProtectedString name="Source"><![CDATA[local shared=game:GetService("ReplicatedStorage")
+local Rules=require(shared.Rules)
+local Art=require(shared.Art)
+local V,CF,R,rgb=Vector3.new,CFrame.new,CFrame.Angles,Color3.fromRGB
+local brass,light,ink=Art.brass,rgb(100,233,193),Art.ink
+
+return function(point)
+    local board=workspace:WaitForChild("Board")
+    for _,p in board:GetChildren() do p.LocalTransparencyModifier=1 end
+    local tiles=Instance.new("Folder",workspace)
+    tiles.Name="Конвейер"
+    local cells={}
+    local function part(parent,pose,size,color,material)
+        local p=Instance.new("Part")
+        p.Anchored,p.CanCollide,p.CanQuery,p.CanTouch=true,false,false,false
+        p.CFrame,p.Size,p.Color=pose,size,color
+        p.Material=material or Enum.Material.Metal
+        p.Parent=parent
+        return p
+    end
+    local function draw(id,ch)
+        local cell=Instance.new("Folder",tiles)
+        cell.Name=ch
+        local base=CF(point(id))
+        if ch=="_" then return cell end
+        if ch=="B" then
+            for _,x in {-2,2} do part(cell,base*CF(x,-1,0),V(.18,.18,5.8),brass) end
+            return cell
+        end
+        part(cell,base*CF(0,-1.65,0),V(5.92,2.4,5.92),rgb(43,38,33),Enum.Material.CorrodedMetal)
+        local color=id%2==0 and rgb(71,85,74) or rgb(223,190,144)
+        part(cell,base*CF(0,-.25,0),V(5.94,.5,5.94),color,Enum.Material.Wood)
+        if ch=="!" then
+            local trap=part(cell,base*CF(0,.09,0)*R(0,0,math.pi/2),V(.18,5,5),Art.signal,Enum.Material.Neon)
+            trap.Shape=Enum.PartType.Cylinder
+            for _,angle in {-1,1} do
+                part(cell,base*CF(0,.23,0)*R(0,angle*.785,0),V(4,.25,.55),ink)
+            end
+        elseif ch=="G" then
+            part(cell,base*CF(0,.08,0),V(5.95,.16,5.95),Art.bone,Enum.Material.Neon)
+        elseif ch=="#" then
+            part(cell,base*CF(0,.84,0),V(5.65,1.68,5.65),rgb(70,62,54),Enum.Material.CorrodedMetal)
+            part(cell,base*CF(0,1.75,0),V(4.75,.2,4.75),ink)
+        elseif ch=="K" then
+            part(cell,base*CF(0,.1,0),V(4,.25,4),ink)
+            part(cell,base*CF(0,.27,0),V(3.4,.15,3.4),light,Enum.Material.Neon)
+            part(cell,base*CF(0,.39,0),V(2.62,.12,2.62),ink)
+            part(cell,base*CF(.45,1.26,0)*R(0,0,-.5),V(.32,2.1,.32),brass)
+            part(cell,base*CF(.94,2.1,0),V(1,.7,.7),light,Enum.Material.Neon)
+        elseif ch=="=" then
+            for i=-2,2 do part(cell,base*CF(0,.07,i*1.14),V(5.9,.15,1),brass,Enum.Material.Wood) end
+        elseif ch=="F" then
+            for i=-2,2 do
+                part(cell,base*CF(i,.08,i%2*.7)*R(0,i%2==0 and -.58 or .58,0),V(1.48,.1,.23),ink)
+            end
+        elseif ch=="$" then
+            local pose=base*CF(0,1.3,0)*R(0,-math.pi/4,0)
+            local coin=part(cell,pose,V(.4,2,2),rgb(245,150,30))
+            coin.Shape=Enum.PartType.Cylinder
+            part(cell,pose*CF(.23,0,0),V(.1,1.18,.27),Art.bone,Enum.Material.Neon)
+        end
+        return cell
+    end
+
+    local makePiece=require(shared.Pieces)
+    local tween=game:GetService("TweenService")
+    local debris=game:GetService("Debris")
+    local rails,gears={},{}
+    local function slide(cell,rise)
+        for _,p in cell:GetChildren() do
+            local home=p.CFrame
+            local low=home-V(0,9,0)
+            if rise then p.CFrame=low end
+            tween:Create(p,TweenInfo.new(.37,Enum.EasingStyle.Quad,
+                rise and Enum.EasingDirection.Out or Enum.EasingDirection.In),
+                {CFrame=rise and home or low}):Play()
+        end
+        if not rise then debris:AddItem(cell,.4) end
+    end
+    local function rail(d)
+        local m=Instance.new("Model",tiles)
+        local base=CF(0,0,-6*d)
+        local accent=brass:Lerp(Art.bone,math.floor(d/777)/10)
+        local lampColor=({brass,Art.signal,light,Art.bone})[math.floor(d/777)%4+1]
+        for _,side in {-1,1} do
+            local edge=base*CF(side*22,-1.7,0)
+            part(m,edge,V(2,3.3,6),ink)
+            part(m,edge*CF(0,1.71,0),V(.22,.15,6),accent)
+            part(m,edge*CF(side*14,-2,0),V(26,1,6),rgb(76,46,31),Enum.Material.Wood)
+            if d%5==0 then
+                part(m,edge*CF(0,1.8,0),V(1.7,.2,.4),d%25==0 and light or accent,Enum.Material.Neon)
+            end
+        end
+        local wall=base*CF(-39,2,0)
+        part(m,wall,V(2,48,6),rgb(48,44,36),Enum.Material.CorrodedMetal)
+        for _,h in {0,3,11} do
+            part(m,wall*CF(1.6,h,0)*R(0,math.pi/2,0),V(6,1,1),brass).Shape=Enum.PartType.Cylinder
+        end
+        if d%5==0 then
+            part(m,wall*CF(3,4,0),V(2,32,1.5),ink)
+            local bulb=part(m,wall*CF(4.2,3,0),V(.5,5,.65),lampColor,Enum.Material.Neon)
+            local glow=Instance.new("PointLight",bulb)
+            glow.Range,glow.Brightness,glow.Color=24,2,lampColor
+            local source=part(m,base*CF(0,18,0),V(1,1,1),ink)
+            source.Transparency=1
+            local key=Instance.new("PointLight",source)
+            key.Brightness,key.Range,key.Color=1.65+d/10500,39,accent:Lerp(Color3.new(1,1,1),.48)
+            local gear=Instance.new("Model",m)
+            local hub=base*CF(28,-.85,0)
+            gear.WorldPivot=hub
+            for i=0,11 do
+                part(gear,hub*R(0,i*math.pi/6,0)*CF(0,0,3.3),V(.92,.8,1.3),brass)
+            end
+            for i,radius in {6.5,4.9,1.8} do
+                part(gear,hub*CF(0,.16*i,0)*R(0,0,math.pi/2),V(.9,radius,radius),i==2 and ink or brass).Shape=Enum.PartType.Cylinder
+            end
+            gears[d]=gear
+        end
+        if d>0 and (d%50==0 or d%777==0) then
+            local boss=d%777==0
+            local npc=makePiece(boss and 3 or 4,boss)
+            npc.Parent=m
+            npc:ScaleTo(boss and 2.4 or 1.35)
+            npc:PivotTo(base*CF(-27,-1,0))
+            part(m,base*CF(-27,-1.3,0),V(8,.6,6),boss and Art.signal or light,Enum.Material.Neon)
+        end
+        if d==7777 then
+            for _,side in {-1,1} do
+                part(m,base*CF(side*20,10,-3),V(2,20,2),Art.bone,Enum.Material.Neon)
+            end
+            part(m,base*CF(0,20,-3),V(42,2,2),Art.bone,Enum.Material.Neon)
+        end
+        return m
+    end
+    game:GetService("RunService").RenderStepped:Connect(function()
+        local angle=os.clock()*.45
+        for d,gear in gears do
+            gear:PivotTo(CF(28,-.85,-6*d)*R(0,angle,0))
+        end
+    end)
+    local previous
+    return function(state)
+        local first,last=state.offset,state.offset+#state.rows-1
+        for d,m in rails do
+            if d<first or d>last then
+                gears[d]=nil
+                m:Destroy()
+                rails[d]=nil
+                for id=d*7+1,d*7+7 do
+                    slide(cells[id],false)
+                    cells[id]=nil
+                end
+            end
+        end
+        for d=first,last do
+            if not rails[d] then rails[d]=rail(d) end
+            for id=d*7+1,d*7+7 do
+                local ch=Rules.at(state,id)
+                local old=cells[id]
+                if not old or old.Name~=ch then
+                    if old then
+                        if ch=="_" then slide(old,false) else old:Destroy() end
+                    end
+                    cells[id]=draw(id,ch)
+                    if previous and d>previous or ch=="=" and old then slide(cells[id],true) end
+                end
+            end
+        end
+        previous=last
+    end
+end
+]]></ProtectedString></Properties></Item>
+</Item>
+<Item class="StarterPlayer" referent="RBX164"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX163"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX162"><Properties><string name="Name">Client</string><ProtectedString name="Source"><![CDATA[local shared = game:GetService("ReplicatedStorage")
+local Rules = require(shared:WaitForChild("Rules"))
+local makePiece = require(shared:WaitForChild("Pieces"))
+local profile = require(shared:WaitForChild("Session")).new()
+local makeHub = require(shared:WaitForChild("Hub"))
+local hub, touch, warned, dangerId
+local input = game:GetService("UserInputService")
+local run = game:GetService("RunService")
+local player = game.Players.LocalPlayer
+while not workspace.CurrentCamera do workspace:GetPropertyChangedSignal("CurrentCamera"):Wait() end
+local camera = workspace.CurrentCamera
+local Art=require(shared:WaitForChild("Art"))
+local V, CF = Vector3.new, CFrame.new
+local selected, red, gold, dark = Art.bone,Art.signal,Art.brass,Art.ink
+local names = {"Пешка","Конь","Ладья","Слон"}
+local hints = {"Шаг вперёд   •   Удар по диагонали", "Прыжок Г через препятствия",
+    "По прямой до упора • До "..Rules.slideRange.." клеток", "По диагонали до "..Rules.slideRange.." клеток"}
+local state, form, hero, moves, busy
+local guards, marks, dots = {}, {}, {}
+local function point(id)
+    local x,y = Rules.xy(id)
+    return V((x-4)*6,0,(1-y)*6)
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Movement"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+-- Keep the solo board free of Roblox's chat and player list overlays.
+local starterGui = game:GetService("StarterGui")
+starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat,false)
+starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,false)
+Art.scenery(gui)
+local UI=require(shared:WaitForChild("Console"))
+local Encounters=require(shared:WaitForChild("Encounters"))(Rules)
+local Journey=require(shared:WaitForChild("Journey"))(Rules,Encounters)
+local draw=require(shared:WaitForChild("Board"))(point)
+local route=UI.route(gui)
+local rpc=shared:WaitForChild("Expedition")
+local status=rpc:InvokeServer("status")
+local console,hint,stage
+local function progress()
+    local room
+    if profile.running then
+        room=(stage.practice and "Тренировка" or stage.title).."  •  Жизнь "..stage.health.."/"..Journey.maxHealth
+        if stage.perks and stage.perks.shield then room..="  •  Щит "..stage.perks.shield end
+    end
+    route(status.total,room,status.offline)
+end
+progress()
+local function returnHome(result)
+    if busy or not profile.running then return end
+    local message=profile:finish(result,stage.steps)
+    progress()
+    if profile.quest=="ready" and result=="win" then message="Финиш! +10 монет   •   Забери награду у коня" end
+    console.show(false)
+    touch=nil
+    for _,p in marks do p:Destroy() end
+    table.clear(marks)
+    for _,z in zones do z:Destroy() end
+    table.clear(zones)
+    local lighting=game:GetService("Lighting")
+    lighting.FogStart,lighting.FogEnd=120,215
+    hub.enter(message)
+end
+
+
+local function mark(size,color)
+    local p = Instance.new("Part")
+    p.Anchored, p.CanCollide, p.CanQuery, p.CastShadow = true,false,false,false
+    p.Material, p.Color, p.Size = if color==red or color==selected then Enum.Material.Neon else Enum.Material.SmoothPlastic,color,size
+    p.Parent = workspace
+    return p
+end
+local function ring(id,color,width)
+    local p = mark(V(.09,width,width),color)
+    p.Shape = Enum.PartType.Cylinder
+    p.CFrame = CF(point(id)+V(0,.08,0))*CFrame.Angles(0,0,math.pi/2)
+    return p
+end
+for i=1,10 do
+    local dot = mark(V(.33,.33,.33),gold)
+    dot.Shape, dot.Transparency = Enum.PartType.Ball,1
+    dots[i] = dot
+end
+local nearby,threats
+local zones={}
+local function refresh()
+    for _,p in marks do p:Destroy() end
+    table.clear(marks)
+    threats=Encounters.threats(state,stage.travellers)
+    for id,zone in zones do
+        if not threats[id] then zone:Destroy() zones[id]=nil end
+    end
+    for id in threats do
+        if zones[id] then continue end
+        local zone=mark(V(5.78,.05,5.78),red)
+        zone.Position=point(id)+V(0,.19,0)
+        zone.Transparency=.58
+        zones[id]=zone
+        for side=0,3 do
+            local edge=mark(V(5.72,.06,.15),red)
+            edge.CFrame=zone.CFrame*CFrame.Angles(0,side*math.pi/2,0)*CF(0,.03,2.78)
+            edge.Parent=zone
+        end
+    end
+    moves = Rules.moves(state,form)
+    for id,kind in moves do
+        local attack = kind == "attack"
+        local danger = Rules.at(state,id)=="!"
+        if attack then continue end
+        marks[id] = ring(id, danger and red or dark,2.35)
+        if threats[id] then marks[id].Position+=V(0,.22,0) end
+        if not danger then
+            local pin=ring(id,selected,1.84)
+            pin.Position+=V(0,.1,0)
+            pin.Parent=marks[id]
+            local center=ring(id,dark,1.02)
+            center.Position+=V(0,.2,0)
+            center.Parent=marks[id]
+        end
+        if Rules.at(state,id)=="!" then marks[id].Position+=V(0,.06,0) end
+    end
+    local text = hints[form]
+    if form==3 and state.perks.brakes then text="По прямой • Выбери от 1 до "..Rules.slideRange.." клеток" end
+    if not next(moves) then text = "Нет ходов • Смени фигуру или нажми сброс" end
+    for id in moves do if Rules.at(state,id)=="!" then text ..= "   •   Крест — ловушка" break end end
+    if stage.lock and stage.limit-math.ceil(state.pos/7)<=5 then
+        text=stage.lock=="boss" and "Смотритель • Включи оба крайних рычага" or "Встань на рычаг, чтобы поднять мост"
+    elseif math.ceil(state.pos/7)==stage.front+1 and stage.front%25==0 then
+        text="Контрольная точка   •   "..text
+    end
+    local x,y=Rules.xy(state.pos)
+    nearby=nil
+    for _,npc in stage.travellers do
+        local close=Encounters.near(state.pos,npc.pos)
+        if close or npc.hostile then
+            if close then nearby=nearby or npc end
+            marks[npc.pos]=ring(npc.pos,npc.hostile and red or gold,4.6)
+            local sign=Instance.new("BillboardGui",marks[npc.pos])
+            sign.Size=UDim2.fromOffset(48,24)
+            sign.StudsOffset=V(0,6,0)
+            sign.AlwaysOnTop=true
+            local label=Instance.new("TextLabel",sign)
+            label.Size=UDim2.fromScale(1,1)
+            label.BorderSizePixel=0
+            label.BackgroundColor3=dark
+            label.TextColor3=selected
+            label.Font=Enum.Font.Code
+            label.TextSize=17
+            label.Text=input.TouchEnabled and "..." or "E ..."
+            if npc.hostile then
+                label.BackgroundColor3=Color3.fromRGB(117,18,12)
+                label.Text=if npc.cooldown>0 then "Z "..npc.cooldown elseif close and not input.TouchEnabled then "E !" else "!"
+            end
+        end
+    end
+    if nearby then text="Нажми на чёрную фигуру   •   Беседа или атака" end
+    for id in moves do
+        if threats[id] then text="Красная клетка   •   Враг ударит после хода" break end
+    end
+    if threats[state.pos] then text="Под прицелом   •   Уйди на безопасную клетку" end
+    if nearby and nearby.hostile then text="Враг рядом   •   Нажми на него, чтобы атаковать" end
+    console.update(form,stage.steps,string.char(64+x)..(y-1),stage.unlock,stage.furthest,Journey.target)
+    hint.Text = text
+end
+
+local function selectForm(index)
+    if busy or not profile.running then return end
+    if stage.furthest<stage.unlock[index] then
+        hint.Text=if stage.unlock[index]>=Journey.target then "До врат Рая можно дойти пешкой"
+            else names[index].."  •  Дойди до ряда "..stage.unlock[index]
+        return
+    end
+    if hero then hero:Destroy() end
+    form = index
+    warned=nil
+    hero = makePiece(form,false,Color3.fromHex(string.format("%06x",profile.skins[profile.skin].color)))
+    hero:PivotTo(CF(point(state.pos)))
+    refresh()
+end
+local walkers={}
+local function sync(data)
+    stage=data
+    status.total=data.total
+    state=Rules.new(data.rows,data.perks,data.offset,data.limit)
+    state.pos=data.pos
+    draw(state)
+    progress()
+    local nextGuards={}
+    for _,npc in data.travellers do
+        state.enemies[npc.pos]=true
+        local entry=walkers[npc.origin]
+        if not entry or data.result=="start" or data.result=="reset" then
+            if entry then entry.model:Destroy() end
+            entry={model=makePiece(npc.kind,true,nil,npc.hostile),id=npc.pos}
+            entry.model:PivotTo(CF(point(npc.pos)))
+            walkers[npc.origin]=entry
+        elseif entry.id~=npc.pos then
+            entry.from=entry.model:GetPivot().Position
+            entry.start=os.clock()
+            entry.id=npc.pos
+        end
+        nextGuards[npc.pos]=entry.model
+    end
+    for origin,entry in walkers do
+        if nextGuards[entry.id]~=entry.model then
+            entry.model:Destroy()
+            walkers[origin]=nil
+        end
+    end
+    guards=nextGuards
+end
+local function loadBoard(data)
+    sync(data)
+    touch=nil
+    console.show(true)
+    busy=false
+    selectForm(1)
+end
+local function reset()
+    if busy or not profile.running then return end
+    busy=true
+    local data=rpc:InvokeServer("reset")
+    if data then loadBoard(data) else busy=false end
+end
+local function startRun()
+    busy=true
+    task.defer(function()
+        local data=rpc:InvokeServer("start")
+        if not data then busy=false hub.enter("Повтори запуск") return end
+        profile:start()
+        loadBoard(data)
+    end)
+end
+console=UI.console(gui,names,selectForm,reset,function() returnHome("leave") end)
+hint=console.hint
+hub=makeHub(gui,profile,startRun)
+hub.enter()
+
+local sound = Instance.new("Sound")
+sound.SoundId = "rbxasset://sounds/action_jump_land.mp3"
+sound.Volume = .45
+sound.Parent = game:GetService("SoundService")
+local function path(a,b,t)
+    local height = ({state.perks.coffee and 3.8 or 1.7,7.6,0,.45})[form]
+    return a:Lerp(b,t)+V(0,4*t*(1-t)*height,0)
+end
+local function enemyAttack(id,target)
+    local enemy=guards[id]
+    if not enemy then return end
+    local origin=point(id)
+    local start=os.clock()
+    local struck=false
+    repeat
+        run.RenderStepped:Wait()
+        local t=math.min(1,(os.clock()-start)/.5)
+        local swing=math.sin(t*math.pi)
+        enemy:PivotTo(CF(origin:Lerp(target,swing*.88)+V(0,swing*2,0))*CFrame.Angles(-swing*.4,0,0))
+        if t>=.5 and not struck then
+            struck=true
+            sound.PlaybackSpeed=.55
+            sound:Play()
+        end
+        if t>.5 then
+            local recoil=math.sin((t-.5)*math.pi*2)
+            hero:PivotTo(CF(target+(target-origin).Unit*recoil*1.1)*CFrame.Angles(0,0,recoil*.42))
+        end
+    until t>=1
+    enemy:PivotTo(CF(origin))
+    hero:PivotTo(CF(target))
+end
+local function move(id)
+    if busy or not profile.running or not moves[id] then return end
+    if Rules.at(state,id)=="!" and (not warned or dangerId~=id or os.clock()>warned) then
+        dangerId=id
+        warned=os.clock()+4
+        hint.Text="Смертельная ловушка! Нажми ещё раз для входа"
+        return
+    end
+    warned=nil
+    local a,b = point(state.pos),point(id)
+    busy = true
+    local data=rpc:InvokeServer("move",form,id)
+    if not data then busy=false return end
+    if form==2 then profile.jumped=true end
+    local gain=data.coins-stage.coins
+    profile.coins+=gain
+    local duration = ({.32,.62,.22+(b-a).Magnitude/56,.36})[form]
+    local start = os.clock()
+    repeat
+        run.RenderStepped:Wait()
+        local t = math.min(1,(os.clock()-start)/duration)
+        local u = if form == 3 then t*t else t*t*(3-2*t)
+        local tilt = math.sin(t*math.pi)
+        local p = path(a,b,u)
+        hero:PivotTo(CF(p)*CFrame.Angles(-tilt*.18,form == 3 and tilt*.44 or 0,-tilt*(b-a).Unit.X*.26))
+        if form == 4 then
+            local spark = mark(V(.6,.11,.6),gold)
+            spark.Position = p+V(0,.24,0)
+            game:GetService("Debris"):AddItem(spark,.23)
+        end
+        if guards[id] then guards[id]:PivotTo(CF(b+V(0,-5*t^5,0))) end
+    until t >= 1
+    sound.PlaybackSpeed = ({1.35,.93,.7,1.75})[form]
+    sound:Play()
+    if data.attacker then
+        hint.Text="Удар противника!"
+        enemyAttack(data.attacker,b)
+    end
+    local result=data.result
+    local previousRank=stage.furthest
+    status.total=data.total
+    if result=="offer" or result=="boss" then
+        profile:milestone(stage.steps+1)
+    end
+    sync(data)
+    refresh()
+    if result=="offer" then
+        local sending=false
+        UI.choose(gui,data.offer,Journey.upgrades,function(index)
+            if sending then return false end
+            sending=true
+            local nextRoom=rpc:InvokeServer("choose",index)
+            if nextRoom then
+                profile.coins+=nextRoom.coins-stage.coins
+                sync(nextRoom)
+                refresh()
+                busy=false
+                return true
+            end
+            sending=false
+            return false
+        end)
+        return
+    elseif result=="heaven" then
+        console.show(false)
+        UI.heaven(gui,function()
+            busy=false
+            returnHome("heaven")
+        end)
+        return
+    elseif result=="death" then
+        hint.Text=data.attacker and "Враг выбил тебя с доски" or "Ловушка! Возвращаемся на площадь"
+        for i=1,20 do
+            hero:PivotTo(CF(b+V(0,-i*i*.034,0))*CFrame.Angles(0,0,i*.16))
+            task.wait(.025)
+        end
+        busy=false
+        returnHome("death")
+        return
+    elseif result=="win" then
+        hint.Text="Забег окончен  •  "..data.steps.." ходов  •  +10 монет"
+        task.wait(1.1)
+        busy=false
+        returnHome("win")
+        return
+    elseif result=="hit" then hint.Text="Удар врага   •   Осталось жизней "..data.health
+    elseif result=="blocked" then hint.Text="Предохранитель поглотил удар"
+    elseif result=="boss" then hint.Text="Смотритель отступил   •   +10 монет"
+    elseif result=="coin" then hint.Text="Монеты +"..gain.."   •   В кошельке "..profile.coins
+    elseif result=="saved" then hint.Text="Предохранитель сгорел. Ты жив!"
+    elseif result=="switch" and not stage.lock then hint.Text="Мост поднят   •   Вперёд"
+    elseif Rules.at(state,id)=="F" and not state.perks.repair then hint.Text="После ухода плита разрушится"
+    end
+    local opened={}
+    for i,rank in data.unlock do
+        if previousRank<rank and data.furthest>=rank then
+            table.insert(opened,names[i].." ["..i.."]")
+        end
+    end
+    if #opened>0 then
+        hint.Text="Новые фигуры   •   "..table.concat(opened,", ").."   •   "..hint.Text
+    end
+    busy = false
+end
+
+-- InputObject.Position excludes the top bar, viewport coordinates include it.
+local function touchPosition(key)
+    local inset = game:GetService("GuiService"):GetGuiInset()
+    return Vector2.new(key.Position.X,key.Position.Y) + inset
+end
+local function pick(pos)
+    for _,npc in stage.travellers do
+        if Encounters.near(state.pos,npc.pos) then
+            for _,height in {2.5,6} do
+                local screen=camera:WorldToViewportPoint(point(npc.pos)+V(0,height,0))
+                if (Vector2.new(screen.X,screen.Y)-pos).Magnitude<21 then return npc.pos end
+            end
+        end
+    end
+    local ray = camera:ViewportPointToRay(pos.X,pos.Y)
+    if ray.Direction.Y >= 0 then return end
+    local p = ray.Origin-ray.Direction*(ray.Origin.Y/ray.Direction.Y)
+    local x,y = math.round(p.X/6)+4,1-math.round(p.Z/6)
+    local id=Rules.id(x,y)
+    if Rules.floor(x,y,state) and (moves[id] or state.enemies[id]) then return id end
+end
+local function meet(npc)
+    if busy then return end
+    local id=npc.pos
+    if not Encounters.near(state.pos,id) then
+        hint.Text="Подойди на соседнюю клетку"
+        return
+    end
+    busy=true
+    warned=nil
+    console.show(false)
+    local person=Encounters.cast[npc.kind]
+    local capture=moves[id]=="attack"
+    UI.meeting(gui,person,npc.kind,state.perks.bounty and 6 or 3,capture,state.perks[person.gift],npc.hostile,function(action)
+        console.show(true)
+        if not action then busy=false return end
+        if capture and action=="strike" then busy=false move(id) return end
+        local data=rpc:InvokeServer(action,id)
+        if not data then busy=false hint.Text="Повтори действие" return end
+        local gain=data.coins-stage.coins
+        profile.coins+=gain
+        local model=guards[id]
+        local origin=point(state.pos)
+        local delta=point(id)-origin
+        local start=os.clock()
+        repeat
+            run.RenderStepped:Wait()
+            local t=math.min(1,(os.clock()-start)/.38)
+            local arc=math.sin(t*math.pi)
+            if action=="strike" then
+                hero:PivotTo(CF(origin+delta*(.48*arc)))
+                model:PivotTo(CF(point(id)+delta*t*t+V(0,arc*2-t*t*6,0))*CFrame.Angles(t*4,0,0))
+            else
+                model:PivotTo(CF(point(id)+V(0,-6*t^4,0))*CFrame.Angles(arc*.6,0,0))
+            end
+        until t>=1
+        hero:PivotTo(CF(origin))
+        sync(data)
+        refresh()
+        hint.Text=if gain>0 then "Добыча   •   +"..gain.." монет"
+            elseif data.result=="shield" then "Получен предохранитель" else person.reply
+        busy=false
+    end)
+end
+local keys = {Enum.KeyCode.One,Enum.KeyCode.Two,Enum.KeyCode.Three,Enum.KeyCode.Four}
+local function click(pos)
+    if busy then return end
+    if not profile.running then hub.click(camera,pos) return end
+    local id=pick(pos)
+    for _,npc in stage.travellers do
+        if npc.pos==id then meet(npc) return end
+    end
+    move(id)
+end
+input.InputBegan:Connect(function(key,processed)
+    if processed or busy then return end
+    local index = table.find(keys,key.KeyCode)
+    if index and profile.running then selectForm(index)
+    elseif key.KeyCode==Enum.KeyCode.E and profile.running and nearby then meet(nearby)
+    elseif key.KeyCode == Enum.KeyCode.R and profile.running then reset()
+    elseif key.UserInputType == Enum.UserInputType.MouseButton1 then click(input:GetMouseLocation())
+    elseif key.UserInputType == Enum.UserInputType.Touch and not touch then touch = key end
+end)
+input.InputEnded:Connect(function(key)
+    if key == touch then
+        touch = nil
+        click(touchPosition(key))
+    end
+end)
+
+run:BindToRenderStep("Odyssey",Enum.RenderPriority.Camera.Value+1,function(dt)
+    camera = workspace.CurrentCamera or camera
+    local size = camera.ViewportSize
+    if size.X < 2 or size.Y < 2 then return end
+    camera.CameraType = Enum.CameraType.Scriptable
+    camera.FieldOfView = 34
+    if not profile.running then hub.update(camera,dt) return end
+    for _,entry in walkers do
+        if entry.start then
+            local t=math.min(1,(os.clock()-entry.start)/.26)
+            entry.model:PivotTo(CF(entry.from:Lerp(point(entry.id),t)+V(0,math.sin(t*math.pi)*1.25,0)))
+            if t>=1 then entry.start=nil end
+        end
+    end
+    if warned and os.clock()>warned then warned=nil refresh() end
+    local available = math.max(100,size.Y-172)
+    local distance = math.max(43*size.Y/size.X,24*size.Y/available+4)/math.tan(math.rad(17))
+    local focus = hero:GetPivot().Position*V(.14,0,1)+V(3,0,-3)
+    local lighting=game:GetService("Lighting")
+    lighting.FogStart,lighting.FogEnd=distance+18,distance+58
+    local base = CFrame.lookAt(focus+Art.cameraOffset*distance,focus)
+    camera.CFrame = base*CF(0,-distance*math.tan(math.rad(17))*64/size.Y,0)
+    camera.Focus = CF(focus)
+    local hover
+    if not busy and (touch or input.MouseEnabled) then
+        hover = pick(touch and touchPosition(touch) or input:GetMouseLocation())
+        if not moves[hover] or state.enemies[hover] then hover=nil end
+    end
+    for id,p in marks do p.Transparency = if id == hover then 0 else .19 end
+    for i,dot in dots do
+        dot.Transparency = hover and 0 or 1
+        if hover then dot.Position = path(point(state.pos),point(hover),i/11)+V(0,.36,0) end
+    end
+end)
+print("Pawn Odyssey ready")
+]]></ProtectedString></Properties></Item>
+</Item>
+</Item>
+<Item class="Chat" referent="RBX165"><Properties><string name="Name">Chat</string><bool name="LoadDefaultChat">false</bool></Properties></Item>
+</roblox>

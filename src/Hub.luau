@@ -5,46 +5,33 @@ local input = game:GetService("UserInputService")
 local V,CF = Vector3.new,CFrame.new
 local origin = V(180,0,0)
 local Art=require(shared:WaitForChild("Art"))
-local navy,gold,mint = Art.ink,Art.brass,Art.bone
+local UI=require(shared:WaitForChild("Console"))
 local stations = {
-    {title="В забег",pos=V(0,1,-9),stop=V(0,0,-9)},
+    {title="В забег",pos=V(0,10,-10),stop=V(0,0,-9)},
     {title="Лавка",pos=V(-13,9,-3),stop=V(-13,0,2),npc=4,base=V(-12,0,-3)},
     {title="Задание",pos=V(12,7,-3),stop=V(12,0,1),npc=2,base=V(12,0,-3)},
-    {title="Рекорды",pos=V(9,8,12),stop=V(8,0,8),npc=3,base=V(8.7,3.2,12)},
+    {title="Рекорды",pos=V(10,1,14),stop=V(8,0,8),npc=3,base=V(8.7,3.2,12)},
 }
 local function color(item)
     return Color3.fromHex(string.format("%06x",item.color))
 end
 
-return function(gui,panel,profile,startRun)
+return function(gui,profile,startRun)
     local _,clock = build(origin)
     local root = Instance.new("Frame")
     root.BackgroundTransparency = 1
     root.Size = UDim2.fromScale(1,1)
     root.Parent = gui
-    local function label(parent,text,x,y,w,h,tint,fn)
-        local b = panel(parent,UDim2.fromOffset(w,h),UDim2.fromOffset(x,y),fn~=nil)
-        b.Text = text
-        b.TextWrapped = true
-        if tint then b.BackgroundColor3,b.TextColor3=tint,navy end
-        if fn then b.Activated:Connect(fn) end
-        return b
-    end
-    local wallet = label(root,"",0,6,142,34,gold)
-    wallet.AnchorPoint = Vector2.new(.5,0)
-    wallet.Position = UDim2.new(.5,0,0,6)
-    local tip = label(root,"",0,0,458,41)
-    tip.AnchorPoint = Vector2.new(.5,1)
-    tip.Position = UDim2.new(.5,0,1,-10)
+    local wallet,tip,strip=UI.lobby(root)
     local avatar,location,dest,pending,dialog,flashUntil
     local function equip()
-        wallet.Text = profile.coins.." монет"
+        wallet.Text = string.format("%04d",profile.coins)
         if avatar then avatar:Destroy() end
         avatar = makePiece(1,false,color(profile.skins[profile.skin]))
     end
     local function close()
         if dialog then dialog:Destroy() dialog=nil end
-        tip.Visible=true
+        strip.Visible=true
         for _,s in stations do s.button.Visible=true end
     end
     local function show(index)
@@ -56,45 +43,73 @@ return function(gui,panel,profile,startRun)
             startRun()
             return
         end
-        tip.Visible=false
+        strip.Visible=false
         for _,s in stations do s.button.Visible=false end
+        if index==3 then
+            local messages={
+                new="Я высоты боюсь. Прыгни конём и дойди до механика за один забег. Вернёшься — дам 15 монет!",
+                active="Задание принято! Сделай ход конём и дойди до механика. Награда — 15 монет.",
+                ready="Ты долетел! Я почти не зажмурился. Забирай свои 15 монет.",
+                done="Спасибо за испытание пружины! Я пока потренируюсь на ковре.",
+            }
+            local inspectLine="Пружина скрипит, коленки дрожат. Боится высоты, но всё равно упорно ходит буквой Г."
+            local function knightOptions()
+                local opts={}
+                if profile.quest=="new" then
+                    table.insert(opts,{label="Принять задание",tone="primary",onSelect=function(c)
+                        profile:talk()
+                        equip()
+                        c.setTag("ЗАДАНИЕ")
+                        c.say(messages[profile.quest])
+                        c.setOptions(knightOptions())
+                    end})
+                elseif profile.quest=="ready" then
+                    table.insert(opts,{label="Получить 15 монет",tone="primary",onSelect=function(c)
+                        profile:talk()
+                        equip()
+                        c.setTag("ГОТОВО")
+                        c.say(messages[profile.quest])
+                        c.setOptions(knightOptions())
+                    end})
+                end
+                table.insert(opts,{label="Осмотреть",tone="muted",onSelect=function(c)
+                    c.say(inspectLine)
+                end})
+                table.insert(opts,{label="На площадь",tone="muted",onSelect=close})
+                return opts
+            end
+            dialog=UI.dialogue(root,{
+                name="Конь на пружине",
+                tag=profile.quest=="ready" and "НАГРАДА +15" or (profile.quest=="done" and "ГОТОВО" or "ЗАДАНИЕ"),
+                hostile=false,
+                piece={form=2,enemy=false},
+                voice=1.65,
+                text=messages[profile.quest],
+                options=knightOptions(),
+                onCancel=close,
+            })
+            return
+        end
         local shop=index==2
-        local height=shop and 330 or 216
-        dialog=label(root,"",0,0,356,height)
-        dialog.AnchorPoint=Vector2.new(.5,.5)
-        dialog.Position=UDim2.fromScale(.5,.5)
-        local scale=Instance.new("UIScale",dialog)
-        scale.Scale=math.min(1,(root.AbsoluteSize.X-12)/356,(root.AbsoluteSize.Y-12)/height)
-        local title=({"","Лавка Слона","Конь на пружине","Ладья-инспектор"})[index]
-        label(dialog,title,12,10,332,32).TextColor3=gold
-        label(dialog,"На площадь",14,height-57,328,44,mint,close)
+        local title=({"","Лавка Слона","","Ладья-инспектор"})[index]
+        local paper
+        dialog,paper=UI.sheet(root,title,shop and 389 or 296,close)
         if shop then
-            label(dialog,"Цвет всех фигур   •   "..profile.coins.." монет",14,44,328,26)
+            UI.note(paper,61,28,"Цвет всех фигур   •   "..profile.coins.." монет")
             for i,item in profile.skins do
                 local owned=profile.owned[i]
                 local text=if profile.skin==i then "Надето" elseif owned then "Надеть"
                     elseif profile.coins<item.price then "Нужно "..item.price.." монет" else "Купить за "..item.price
-                label(dialog,item.name.."   ·   "..text,14,76+(i-1)*47,328,41,color(item),function()
+                local canEquip=profile.skin~=i and (owned or profile.coins>=item.price)
+                UI.swatch(paper,i,color(item),item.name,text,canEquip and function()
                     if profile:equip(i) then equip() show(index) end
-                end)
-            end
-        elseif index==3 then
-            local message=({
-                new="Я высоты боюсь. Прыгни конём и дойди до финиша за один забег. Вернёшься — дам 15 монет!",
-                active="Задание принято! Сделай ход конём и заверши забег. Награда — 15 монет.",
-                ready="Ты долетел! Я почти не зажмурился. Забирай свои 15 монет.",
-                done="Спасибо за испытание пружины! Я пока потренируюсь на ковре.",
-            })[profile.quest]
-            label(dialog,message,19,45,318,76)
-            if profile.quest=="new" or profile.quest=="ready" then
-                label(dialog,profile.quest=="new" and "Принять" or "Получить 15 монет",14,120,328,34,gold,function()
-                    profile:talk()
-                    equip()
-                    show(index)
-                end)
+                end or nil)
             end
         else
-            label(dialog,("За этот сеанс\nПобеды   %d     •     Смерти   %d\nЛучший результат в ходах   %s"):format(profile.wins,profile.deaths,profile.best or "—"),12,45,332,104)
+            UI.note(paper,62,33,"ЖУРНАЛ  /  ТЕКУЩАЯ СМЕНА")
+            UI.note(paper,99,30,("Рубежей ............ %03d"):format(profile.wins))
+            UI.note(paper,133,30,("Смертей ............ %03d"):format(profile.deaths))
+            UI.note(paper,167,30,"Рекорд в ходах ..... "..(profile.best and string.format("%03d",profile.best) or "---"))
         end
     end
     local function go(i)
@@ -102,8 +117,7 @@ return function(gui,panel,profile,startRun)
         dest,pending=stations[i].stop,i
     end
     for i,s in stations do
-        s.button=label(root,s.title,0,0,104,37,i==1 and mint or nil,function() go(i) end)
-        s.button.AnchorPoint=Vector2.new(.5,.5)
+        s.button,s.caption=UI.sign(root,s.title,i==1,function() go(i) end)
         if s.npc then
             s.figure=makePiece(s.npc)
             s.figure:PivotTo(CF(origin+s.base))
@@ -133,29 +147,29 @@ return function(gui,panel,profile,startRun)
     end
     function hub.update(camera,dt)
         local size=camera.ViewportSize
-        local distance=15+math.max(24*size.Y/size.X,20*size.Y/math.max(120,size.Y-90))/math.tan(math.rad(17))
-        local focus=origin+V(0,3,-1)
-        camera.CFrame=CFrame.lookAt(focus+V(0,.61,.792)*distance,focus)
+        local distance=math.max(33*size.Y/size.X,22*size.Y/math.max(120,size.Y-90))/math.tan(math.rad(17))
+        local focus=origin+V(2,3,2)
+        camera.CFrame=CFrame.lookAt(focus+Art.cameraOffset*distance,focus)
         camera.Focus=CF(focus)
         local now=os.clock()
         clock(now)
-        local width=math.clamp(size.X*.22,67,108)
+        local width=math.clamp(size.X*.21,70,118)
         for i,s in stations do
             local pt=camera:WorldToScreenPoint(origin+s.pos)
-            s.button.Size=UDim2.fromOffset(width,36)
+            s.button.Size=UDim2.fromOffset(width,40)
             s.button.Position=UDim2.fromOffset(pt.X,pt.Y)
             if i==3 then
-                s.button.Text=profile.quest=="ready" and "+15 монет" or s.title
+                s.caption.Text=profile.quest=="ready" and "+15 монет" or s.title
                 s.figure:PivotTo(CF(origin+s.base+V(0,.45*math.abs(math.sin(3*now)),0)))
             end
         end
-        tip.Size=UDim2.fromOffset(math.min(460,size.X-18),40)
-        if now>=flashUntil then tip.Text="Выбери место на площади   •   Финиш даёт 10 монет" end
+        if now>=flashUntil then tip.Text="Выбери вывеску   •   Механик каждые 50 рядов" end
         local function axis(a,b)
             return (input:IsKeyDown(a) and 1 or 0)-(input:IsKeyDown(b) and 1 or 0)
         end
         local k=Enum.KeyCode
-        local walk=V(axis(k.D,k.A),0,axis(k.S,k.W))
+        local right,back=axis(k.D,k.A),axis(k.S,k.W)
+        local walk=V(right+back,0,back-right)
         local moving=false
         if not dialog and not input:GetFocusedTextBox() and walk.Magnitude>0 then
             dest,pending=nil,nil

@@ -1,6 +1,6 @@
 -- Local scenery for the floating chess courtyard.
 local V,CF,R = Vector3.new,CFrame.new,CFrame.Angles
-local navy,cream,gold,teal,rose = 0x272d2a,0xe9dfbe,0xb18a54,0x2d6954,0x643a30
+local navy,cream,gold,teal,rose = 0x393631,0xdec399,0xb18a54,0x505c4e,0x672c20
 local function build(origin)
     local model = Instance.new("Model")
     model.Name = "Королевская площадь"
@@ -12,7 +12,7 @@ local function build(origin)
         p.CFrame = CF(origin+V(x,y,z))*(rotation or CF())
         p.Shape = shape or Enum.PartType.Block
         p.Material = if c==gold then Enum.Material.Metal elseif c==navy then Enum.Material.Slate
-            elseif c==rose then Enum.Material.Wood else Enum.Material.Marble
+            elseif c==rose then Enum.Material.WoodPlanks else Enum.Material.Wood
         p.Parent = model
         return p
     end
@@ -60,7 +60,7 @@ local function build(origin)
             disc(x,.48,z,1.45,.95,navy)
             disc(x,2.5,z,.38,4,gold)
             disc(x,4.4,z,1.55,.45,navy)
-            local bulb=part(x,5.3,z,1.02,1.54,1.02,0xffd792,R(0,.785,0))
+            local bulb=part(x,5.3,z,1.02,1.54,1.02,0xff9a47,R(0,.785,0))
             bulb.Material=Enum.Material.Neon
             local light=Instance.new("PointLight",bulb)
             light.Color=bulb.Color
