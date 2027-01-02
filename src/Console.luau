@@ -464,7 +464,12 @@ end
 -- =============================================================================
 -- GAMEPLAY BOTTOM CONSOLE
 -- =============================================================================
-function UI.console(gui,names,selectForm,reset,leave,openBag)
+UI.build=require(script.Parent:WaitForChild("BuildUI"))(box,label,button,shade,UI.plaque,ink,cardBg,paper,gold,emerald,bold)
+function UI.console(gui,names,selectForm,reset,leave,openBag,openBuild)
+    local level,levelText=button(gui,U(1,-132,0,62),P(123,40),"Таланты",openBuild,ink)
+    levelText.Size=U(1,-12,1,-9)
+    levelText.Position=P(6,1)
+    local xpFill=box(box(level,U(0,8,1,-8),U(1,-16,0,3),wellBg),P(0,0),S(0,1),gold)
     local exit=button(gui,U(1,-132,0,8),P(123,48),"На площадь",leave,ink)
     local body=box(gui,U(.5,0,1,-9),U(1,-16,0,128),ink)
     sheen(body,white,rgb(182,180,174))
@@ -528,6 +533,12 @@ function UI.console(gui,names,selectForm,reset,leave,openBag)
     end
 
     local api={hint=hint}
+    function api.level(p,need)
+        local prefix=UserInput.TouchEnabled and "" or "[T] "
+        levelText.Text=prefix..(p.points>0 and "Таланты +"..p.points or "Ур. "..p.level.." • Билд")
+        levelText.TextColor3=p.points>0 and emerald or paper
+        xpFill.Size=S(need and p.xp/need or 1,1)
+    end
     function api.bag(bag)
         local count=0
         for _ in bag.active do count+=1 end
@@ -553,7 +564,7 @@ function UI.console(gui,names,selectForm,reset,leave,openBag)
             end
         end
         local was=body.Visible
-        body.Visible,exit.Visible=on,on
+        body.Visible,exit.Visible,level.Visible=on,on,on
         if on and not was then
             body.Position=U(.5,0,1,20)
             tween:Create(body,TweenInfo.new(.22,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),
@@ -567,7 +578,7 @@ function UI.console(gui,names,selectForm,reset,leave,openBag)
         local cur=math.clamp(stamina or cap,0,cap)
         local need=attackCost or 65
         local ready=cur>=need
-        staminaLabel.Text=(ready and "СИЛЫ  " or "УСТАЛ  ")..cur.."/"..cap
+        staminaLabel.Text=if need==0 then "УДАР БЕСПЛАТНО" else (ready and "СИЛЫ  " or "УСТАЛ  ")..cur.."/"..cap
         staminaLabel.TextColor3=ready and paper or rgb(246,144,108)
         tween:Create(staminaFill,TweenInfo.new(.22,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
             Size=S(cap>0 and cur/cap or 0,1),
@@ -629,7 +640,8 @@ end
 -- =============================================================================
 -- RELIC VAULT / INVENTORY
 -- =============================================================================
-function UI.inventory(gui,bag,stamina,cap,request,close)
+function UI.inventory(gui,bag,stamina,cap,request,close,cost)
+    local need=cost()
     local dim=shade(gui,nil,.44)
     dim.ZIndex=20
     local panel,_,scale=cabinet(dim,792,532,gold)
@@ -732,7 +744,7 @@ function UI.inventory(gui,bag,stamina,cap,request,close)
     edge(stamTrack,rule,1,.35)
     local stamFill=round(box(stamTrack,P(0,0),S(1,1),emerald),5)
     sheen(stamFill,white,rgb(172,172,172))
-    centre(box(stamTrack,S(cap>0 and math.clamp(65/cap,0,1) or .65,.5),P(2,14),paper))
+    local attackMark=centre(box(stamTrack,S(cap>0 and math.clamp(need/cap,0,1) or .65,.5),P(2,14),paper))
 
     local chargeBtn,chargeBtnText=button(energyTray,P(12,62),U(1,-24,0,32),"",function() send("charge") end,"emerald")
     local energyNote=label(energyTray,P(12,62),U(1,-24,0,32),"",cream,13,bodyFont)
@@ -781,7 +793,7 @@ function UI.inventory(gui,bag,stamina,cap,request,close)
         }
     end
 
-    local footerNote=label(panel,U(0,18,1,-24),U(1,-36,0,16),"Повторная реликвия на доске даёт заряд на +"..Relics.charge.." сил   •   Сумка сохраняется до конца забега",mutedText,12,bodyFont)
+    local footerNote=label(panel,U(0,18,1,-24),U(1,-36,0,16),"Дубликат даёт +"..Relics.charge.." сил в запас   •   При "..Relics.reserve.." зарядах дубликаты не появляются",mutedText,12,bodyFont)
 
     local relicById={}
     for _,item in Relics.list do relicById[item.id]=item end
@@ -864,7 +876,9 @@ function UI.inventory(gui,bag,stamina,cap,request,close)
         end
 
         local ratio=cap>0 and math.clamp(stamina/cap,0,1) or 0
-        local ready=stamina>=65
+        need=cost()
+        attackMark.Position=S(math.clamp(need/cap,0,1),.5)
+        local ready=stamina>=need
         stamReadout.Text=(ready and "Силы  " or "Устал  ")..stamina.." / "..cap
         stamReadout.TextColor3=ready and paper or rgb(246,144,108)
         tween:Create(stamFill,TweenInfo.new(.22,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{

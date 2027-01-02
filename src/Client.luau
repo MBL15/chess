@@ -39,12 +39,14 @@ local UI=require(shared:WaitForChild("Console"))
 local Encounters=require(shared:WaitForChild("Encounters"))(Rules)
 local Relics=require(shared:WaitForChild("Relics"))
 local drawDrops,animateDrops=require(shared:WaitForChild("RelicModels")).board(point)
-local Journey=require(shared:WaitForChild("Journey"))(Rules,Encounters,Relics)
+local Progression=require(shared:WaitForChild("Progression"))
+local Journey=require(shared:WaitForChild("Journey"))(Rules,Encounters,Relics,Progression)
 local draw,chargeWatchman=require(shared:WaitForChild("Board"))(point)
 local route=UI.route(gui)
 local rpc=shared:WaitForChild("Expedition")
 local status=rpc:InvokeServer("status")
 local console,hint,stage
+local function attackCost() return Progression.cost(stage) end
 local cover
 local shakeUntil,lastBiomeId,lastBossBridge=0,nil,nil
 local function biomeColor(bId)
@@ -118,6 +120,7 @@ for i=1,10 do
 end
 local nearby,threats
 local function refresh()
+    console.level(stage.progress,Progression.costs[stage.progress.level])
     for _,p in marks do p:Destroy() end
     table.clear(marks)
     clearChaosMarks()
@@ -182,7 +185,11 @@ local function refresh()
         if danger then marks[id].Position+=V(0,.06,0) end
     end
     local text = hints[form]
-    if form==3 and state.perks.brakes then text="По прямой • Выбери от 1 до "..Rules.slideRange.." клеток" end
+    if form>=3 then
+        local range=Rules.range(state)
+        text=(form==3 and "По прямой" or "По диагонали").." до "..range.." клеток • Бей первую фигуру"
+        if form==3 and state.perks.brakes then text="По прямой • Выбери от 1 до "..range.." клеток" end
+    end
     if not next(moves) then text = "Смени фигуру или начни заново" end
     if hasBreak then text = "Преграда — ударь фигурой, чтобы сломать" end
     for id in moves do if Rules.isHazard(Rules.at(state,id)) then text ..= "   •   Ловушка" break end end
@@ -197,7 +204,7 @@ local function refresh()
     local anyCapture=false
     for _,npc in stage.travellers do
         local close=Encounters.near(state.pos,npc.pos)
-        local canCapture=moves[npc.pos]=="attack" and stage.stamina>=Journey.attackCost
+        local canCapture=moves[npc.pos]=="attack" and stage.stamina>=attackCost()
         if canCapture then anyCapture=true end
         if close or npc.hostile or canCapture then
             if close then nearby=nearby or npc end
@@ -239,10 +246,10 @@ local function refresh()
         text=stage.biome.name.." • "..stage.biome.rule
     end
     if anyCapture and not nearby and not threats[state.pos] and not (stage.boss and stage.boss.active) then
-        text="Фигура под ударом ⚔  •  Нажми, чтобы взять (−"..Journey.attackCost.." сил)"
+        text="Фигура под ударом ⚔  •  Нажми, чтобы взять (−"..attackCost().." сил)"
     end
     if nearby and nearby.hostile then
-        text=if stage.stamina<Journey.attackCost then "Мало сил ("..stage.stamina.."/"..Journey.attackCost..") • Обойди врага"
+        text=if stage.stamina<attackCost() then "Мало сил ("..stage.stamina.."/"..attackCost()..") • Обойди врага"
             else "Нажми на врага, чтобы атаковать"
     end
     local chaos=stage.chaos
@@ -297,7 +304,7 @@ local function refresh()
             text="СНАЙПЕР НА РЕЛЬСЕ! Уйди с красной линии"
         end
     end
-    console.update(form,stage.steps,string.char(64+x)..(y-1),stage.unlock,stage.furthest,Journey.target,stage.stamina,Journey.maxStamina,Journey.attackCost)
+    console.update(form,stage.steps,string.char(64+x)..(y-1),stage.unlock,stage.furthest,Journey.target,stage.stamina,Journey.maxStamina,attackCost())
     hint.Text = text
 end
 
@@ -381,6 +388,31 @@ local function startRun()
         loadBoard(data)
     end)
 end
+local closeBuild
+local function openBuild()
+    if busy or not profile.running or stage.offer then return end
+    busy=true
+    touch,warned=nil,nil
+    closeBuild=UI.build(gui,stage,function(action,id)
+        local data=rpc:InvokeServer(action,id)
+        if data then
+            stage=data
+            drawDrops(data.drops)
+            state.perks=data.perks
+            console.bag(data.bag)
+            progress()
+        end
+        return data
+    end,function()
+        closeBuild=nil
+        refresh()
+        busy=false
+    end)
+end
+local function finishTurn(oldLevel)
+    busy=false
+    if stage.progress.level>oldLevel then openBuild() end
+end
 local closeBag
 local function openBag()
     if busy or not profile.running then return end
@@ -389,7 +421,8 @@ local function openBag()
     closeBag=UI.inventory(gui,stage.bag,stage.stamina,Journey.maxStamina,function(action,id)
         local data=rpc:InvokeServer(action,id)
         if data then
-            stage.bag,stage.stamina=data.bag,data.stamina
+            stage.bag,stage.stamina,stage.drops=data.bag,data.stamina,data.drops
+            drawDrops(data.drops)
             console.bag(data.bag)
         end
         return data
@@ -397,9 +430,9 @@ local function openBag()
         closeBag=nil
         refresh()
         busy=false
-    end)
+    end,attackCost)
 end
-console=UI.console(gui,names,selectForm,reset,function() returnHome("leave") end,openBag)
+console=UI.console(gui,names,selectForm,reset,function() returnHome("leave") end,openBag,openBuild)
 hint=console.hint
 hub=makeHub(gui,profile,startRun)
 hub.enter(nil,status.total)
@@ -436,8 +469,8 @@ local function enemyAttack(id,target)
 end
 local function move(id)
     if busy or not profile.running or not moves[id] then return end
-    if moves[id]=="attack" and stage.stamina<Journey.attackCost then
-        hint.Text="Мало сил ("..stage.stamina.."/"..Journey.attackCost..") • Нельзя взять фигуру"
+    if moves[id]=="attack" and stage.stamina<attackCost() then
+        hint.Text="Мало сил ("..stage.stamina.."/"..attackCost()..") • Нельзя взять фигуру"
         return
     end
     if Rules.isHazard(Rules.at(state,id)) and (not warned or dangerId~=id or os.clock()>warned) then
@@ -579,6 +612,8 @@ local function move(id)
         end
     end
     local result=data.result
+    local oldLevel=stage.progress.level
+    local revived=data.progress.revived and not stage.progress.revived
     local previousRank=stage.furthest
     status.total=data.total
     if result=="offer" or result=="boss" then
@@ -597,7 +632,7 @@ local function move(id)
                 profile.coins+=nextRoom.coins-stage.coins
                 sync(nextRoom)
                 refresh()
-                busy=false
+                finishTurn(oldLevel)
                 return true
             end
             sending=false
@@ -638,7 +673,7 @@ local function move(id)
     elseif result=="boss" then hint.Text="Смотритель отступил   •   +10 монет"
     elseif data.boss and data.boss.shutdown then hint.Text="Смотритель отключён! Переходи через мост"
     elseif result=="coin" then hint.Text="Монеты +"..gain.."   •   В кошельке "..profile.coins
-    elseif result=="saved" then hint.Text="Сгорел предохранитель"
+    elseif result=="saved" then hint.Text=revived and "Последний рубеж • Ты выжил!" or "Сгорел предохранитель"
     elseif result=="break" then hint.Text="Преграда разрушена"
     elseif result=="boost" then hint.Text="Импульсная плита   •   +15 сил"
     elseif result=="switch" and not stage.lock then hint.Text="Мост открыт"
@@ -686,7 +721,7 @@ local function move(id)
             hint.Text="Пресс догнал тебя! Беги вперёд"
         end
     end
-    busy = false
+    finishTurn(oldLevel)
 end
 
 -- InputObject.Position excludes the top bar, viewport coordinates include it.
@@ -732,9 +767,9 @@ local function meet(npc)
     local person=Encounters.cast[npc.kind]
     local capture=moves[id]=="attack" and captureNames[form] or false
     local active=stage.bag.active
-    local reward=(state.perks.bounty and 6 or 3)+(active.badge and 2 or 0)
-    local regen=Journey.staminaRegen+(active.spring and 1 or 0)
-    UI.meeting(gui,person,npc.kind,reward,capture,state.perks[person.gift],npc.hostile,stage.stamina,Journey.attackCost,regen,function(action)
+    local reward=(state.perks.bounty and 6 or 3)+(active.badge and 2 or 0)+Progression.bonusCoins(stage)
+    local regen=Progression.regen(stage)
+    UI.meeting(gui,person,npc.kind,reward,capture,state.perks[person.gift],npc.hostile,stage.stamina,attackCost(),regen,function(action)
         console.show(true)
         if not action then busy=false return end
         if capture and action=="strike" then busy=false move(id) return end
@@ -768,11 +803,12 @@ local function meet(npc)
             end
         until t>=1
         hero:PivotTo(CF(origin))
+        local oldLevel=stage.progress.level
         sync(data)
         refresh()
         hint.Text=if gain>0 then "+"..gain.." монет"
             elseif data.result=="shield" then "Получен предохранитель" else person.reply
-        busy=false
+        finishTurn(oldLevel)
     end)
 end
 local keys = {Enum.KeyCode.One,Enum.KeyCode.Two,Enum.KeyCode.Three,Enum.KeyCode.Four}
@@ -802,6 +838,10 @@ local function click(pos)
     move(id)
 end
 input.InputBegan:Connect(function(key,processed)
+    if not processed and profile.running and key.KeyCode==Enum.KeyCode.T then
+        if closeBuild then closeBuild() else openBuild() end
+        return
+    end
     if not processed and profile.running and key.KeyCode==Enum.KeyCode.E then
         if closeBag then closeBag() else openBag() end
         return
@@ -850,7 +890,7 @@ run:BindToRenderStep("Odyssey",Enum.RenderPriority.Camera.Value+1,function(dt)
     local hover
     if not busy and (touch or input.MouseEnabled) then
         hover = pick(touch and touchPosition(touch) or input:GetMouseLocation())
-        if not moves[hover] or (moves[hover]=="attack" and stage.stamina<Journey.attackCost) then hover=nil end
+        if not moves[hover] or (moves[hover]=="attack" and stage.stamina<attackCost()) then hover=nil end
     end
     for id,p in marks do p.Transparency = if id == hover then 0 else .19 end
     for i,dot in dots do

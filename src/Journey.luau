@@ -1,5 +1,5 @@
-return function(Rules,Encounters,Relics)
-    local Journey={target=7777,maxHealth=3,maxStamina=100,attackCost=65,staminaRegen=2,bossRange=4}
+return function(Rules,Encounters,Relics,Progression)
+    local Journey={target=7777,maxHealth=Progression.maxHealth,maxStamina=Progression.maxStamina,attackCost=Progression.attackCost,staminaRegen=Progression.staminaRegen,bossRange=4}
     -- Short Watchman before row 50 (2 switches); full Watchman every 777 rows (3 switches).
     local function bossSpec(d)
         if d>=38 and d<=41 then return {start=39,gate=40,bridge=41,total=2} end
@@ -20,7 +20,7 @@ return function(Rules,Encounters,Relics)
         if nextGate-start<=10 then ranks={start,start,start,start}
         else
             local cap=math.max(start,nextGate-1)
-            ranks={start,math.min(start+3,cap),math.min(start+6,cap),math.min(start+10,cap)}
+            ranks={start,math.min(start+3,cap),math.min(start+8,cap),math.min(start+10,cap)}
         end
         if Rules.biome(start,seed).id=="lightOnly" then ranks[4]=start end
         return ranks
@@ -145,7 +145,7 @@ return function(Rules,Encounters,Relics)
     end
 
     function Journey.new(seed,total)
-        local self={total=total or 0,steps=0,coins=0,perks={},changes={},loot={},met={},travellers={}}
+        local self={progress=Progression.new(),scrapped={},total=total or 0,steps=0,coins=0,perks={},changes={},loot={},met={},travellers={}}
         self.bag=Relics.new()
         self.collected={}
         self.health=Journey.maxHealth
@@ -169,6 +169,7 @@ return function(Rules,Encounters,Relics)
         self.practice=self.total==Journey.target
         self.furthest=self.best-self.best%25
         local start=self.furthest
+        local relicPlan=Relics.schedule(seed,start,Journey.target,Rules.biomeRowSafe)
         self.unlock=unlockRanks(self.furthest,seed)
         local activeSpec,switchesLeft
         local function countSwitches(spec)
@@ -307,6 +308,8 @@ return function(Rules,Encounters,Relics)
                 return "blocked"
             else
                 self.health-=1
+                if self.health<=0 and Progression.revive(self) then return "saved" end
+                if self.progress.owned.riposte then self.progress.counter=true end
                 if self.health<=0 then
                     self.health=0
                     self.done=true
@@ -316,6 +319,21 @@ return function(Rules,Encounters,Relics)
             end
         end
         local mimicCoins={}
+        local function refreshDrops()
+            local offset=self.state.offset
+            local last=offset+#self.state.rows-1
+            self.drops={}
+            for rank=offset,last do
+                local relic=Relics.drop(relicPlan,rank,self.bag)
+                if relic and rank<Journey.target and not bossSpec(rank) and not self.collected[rank] then
+                    local col=safeLane(seed,rank,self.unlock)
+                    local pos=Rules.id(col,rank+1)
+                    if Rules.at(self.state,pos)=="." and not self.state.enemies[pos] and not Rules.forbiddenDark(col,rank+1,self.state) then
+                        table.insert(self.drops,{pos=pos,id=relic})
+                    end
+                end
+            end
+        end
         local function rebuild(x,d,advance)
             local offset=math.max(0,self.front-10)
             local last=math.min(Journey.target,self.front+16)
@@ -369,21 +387,12 @@ return function(Rules,Encounters,Relics)
             self.state.seed=seed
             self.state.pos=Rules.id(x,d+1)
             Encounters.populate(self,seed,advance)
-            self.drops={}
-            for rank=offset,last do
-                local relic=Relics.drop(seed,rank,start)
-                if relic and rank<Journey.target and not bossSpec(rank) and not self.collected[rank] then
-                    local col=safeLane(seed,rank,self.unlock)
-                    local pos=Rules.id(col,rank+1)
-                    if Rules.at(self.state,pos)=="." and not self.state.enemies[pos] and not Rules.forbiddenDark(col,rank+1,self.state) then
-                        table.insert(self.drops,{pos=pos,id=relic})
-                    end
-                end
-            end
+            refreshDrops()
             self.biome=Rules.biome(d,seed)
             self.title=self.biome.name
         end
         local function reset()
+            self.progress.free,self.progress.counter=nil,nil
             local checkpoint=self.best-self.best%25
             self.changes={}
             self.travellers={}
@@ -426,21 +435,29 @@ return function(Rules,Encounters,Relics)
                 return "chosen"
             end
             local active=self.bag.active
+            if action=="talent" or action=="reroll" then
+                local result=Progression.choose(self,action,form)
+                if result=="learned" then refreshDrops() end
+                return result
+            end
+            local cost=Progression.cost(self)
             if action=="equip" then return Relics.toggle(self.bag,form) end
             if action=="charge" then
                 if self.bag.charges<=0 or self.stamina>=Journey.maxStamina then return end
                 self.bag.charges-=1
                 self.stamina=math.min(Journey.maxStamina,self.stamina+Relics.charge)
+                refreshDrops()
                 return "charged"
             end
             if action=="reset" then return reset() end
             if action=="talk" or action=="strike" then
-                if action=="strike" and self.stamina<Journey.attackCost then return end
+                if action=="strike" and self.stamina<cost then return end
                 local outcome=Encounters.resolve(self,form,action=="talk")
                 if outcome and action=="strike" then
-                    self.stamina-=Journey.attackCost
+                    Progression.attack(self,cost)
                     Relics.afterAttack(self)
                 end
+                if outcome and action=="talk" then Progression.award(self,4) end
                 return outcome
             end
             if action~="move" or type(form)~="number" or type(dest)~="number" then return end
@@ -455,7 +472,7 @@ return function(Rules,Encounters,Relics)
             local prevCells=(prevBossActive and prevBossPos and prevSpec) and bossRookCells(s,prevBossPos,prevSpec) or nil
             local preview=Rules.moves(s,form)[dest]
             if not preview then return end
-            if preview=="attack" and self.stamina<Journey.attackCost then return end
+            if preview=="attack" and self.stamina<cost then return end
             local from=s.pos
             local prevX,prev=Rules.xy(from)
             local prevTile=Rules.at(s,from)
@@ -469,6 +486,8 @@ return function(Rules,Encounters,Relics)
             if newPrevTile~=prevTile then saveCell(prev-1,prevX,newPrevTile) end
             if newDestTile~=destTile then saveCell(d,x,newDestTile) end
             self.steps+=1
+            if form==2 then self.progress.jumped=true end
+            self.progress.free,self.progress.counter=nil,nil
             self.wallPhase+=1
             local advanced=d>self.best
             local checkpoint=math.floor(d/25)>math.floor(self.best/25)
@@ -476,8 +495,9 @@ return function(Rules,Encounters,Relics)
             local oldFurthest=self.furthest
             self.front=math.max(self.front,d)
             self.furthest=math.max(self.furthest,d)
+            Progression.award(self,2*(self.furthest-oldFurthest))
             if kind~="attack" and self.furthest>oldFurthest then
-                self.stamina=math.min(Journey.maxStamina,self.stamina+(self.furthest-oldFurthest)*(Journey.staminaRegen+(active.spring and 1 or 0)))
+                Progression.advance(self,self.furthest-oldFurthest,form==2)
             end
             for i=oldFront-10,self.front-11 do self.changes[i]=nil end
             self.best=math.max(self.best,d)
@@ -485,7 +505,8 @@ return function(Rules,Encounters,Relics)
             local event="step"
             local pendingMimicSpawn
             if Rules.isHazard(tile) then
-                if not self.perks.shield then self.done=true event="death"
+                if not self.perks.shield then
+                    if Progression.revive(self) then event="saved" else self.done=true event="death" end
                 else
                     self.perks.shield-=1
                     if self.perks.shield==0 then self.perks.shield=nil end
@@ -493,6 +514,11 @@ return function(Rules,Encounters,Relics)
                 end
             elseif kind=="break" then
                 event="break"
+                if not self.scrapped[dest] then
+                    self.scrapped[dest]=true
+                    if self.progress.owned.scrap then self.bag.charges+=1 end
+                    Progression.award(self,2)
+                end
                 if d>=6 and not bossSpec(d) and (seed+dest)%4==0 then
                     pendingMimicSpawn={from=dest,kind=((seed+dest)%2)+1,source="crate",hit=false}
                 end
@@ -501,12 +527,13 @@ return function(Rules,Encounters,Relics)
                 event="boost"
             elseif tile=="K" then
                 event="switch"
+                if not self.loot[dest] then Progression.switch(self) end
                 if active.key and not self.loot[dest] then
                     self.stamina=math.min(Journey.maxStamina,self.stamina+15)
                 end
                 self.loot[dest]=true
             elseif kind=="attack" then
-                self.stamina-=Journey.attackCost
+                Progression.attack(self,cost)
                 Encounters.resolve(self,dest,false,true)
                 Relics.afterAttack(self)
                 event="coin"
@@ -531,7 +558,8 @@ return function(Rules,Encounters,Relics)
                 tookHit=true
             end
             if checkpoint and not self.done then
-                self.health=math.min(Journey.maxHealth,self.health+(active.heart and 2 or 1))
+                self.health=math.min(Journey.maxHealth,self.health+(active.heart and 2 or 1)+(self.progress.owned.medic and 1 or 0))
+                if self.progress.owned.camp then self.stamina=Journey.maxStamina end
             end
             local flippedLast=prevBossActive and tile=="K" and prevBossLeft<=1
             local bossHit=(not flippedLast) and prevCells~=nil and prevCells[dest]~=nil and not Rules.isHazard(tile) and not attacker and not self.done
@@ -629,6 +657,7 @@ return function(Rules,Encounters,Relics)
                 for _,drop in self.drops do
                     if drop.pos==dest then
                         self.collected[d]=true
+                        Progression.award(self,2)
                         self.pickup=Relics.take(self.bag,drop.id)
                         break
                     end
@@ -768,9 +797,12 @@ return function(Rules,Encounters,Relics)
                 self.done=true
                 return self.practice and "win" or "heaven"
             elseif advanced and (d==41 or (d%777==0 and d<Journey.target)) then
+                Progression.milestone(self)
+                Progression.award(self,25)
                 self.coins+=10
                 return "boss"
             elseif advanced and d%50==0 then
+                Progression.milestone(self)
                 self.offer={4,7}
                 if d%100==0 then
                     local pool={}

@@ -141,10 +141,15 @@ assert(g:act("move",2,id(5,2)) and g.total==3)
 assert(g:act("move",2,id(4,4)) and g.total==3)
 blocked(g,3)
 blocked(g,4)
-for d=4,6 do assert(g:act("move",1,id(4,d+1))) end
-assert(g:act("move",3,id(4,4)) and g.total==6)
-assert(g:act("move",3,id(4,7)) and g.total==6)
-for d=7,10 do assert(g:act("move",1,id(4,d+1))) end
+for d=4,7 do assert(g:act("move",1,id(4,d+1))) end
+blocked(g,3)
+assert(g:act("move",1,id(4,9)))
+assert(g:act("move",3,id(4,6)) and g.total==8)
+assert(g:act("move",3,id(4,9)) and g.total==8)
+assert(g:act("move",1,id(4,10)))
+blocked(g,4)
+if g.state.enemies[id(4,11)] then assert(g:act("strike",id(4,11))) end
+assert(g:act("move",1,id(4,11)))
 assert(g:act("reset") and g.total==10 and g.furthest==10)
 assert(g:act("move",4,id(5,2)) and g.total==10)
 assert(g:act("move",3,id(2,2)) and g.total==10)
@@ -344,7 +349,7 @@ local function walkTo(game,seed,finish,onStep,keepHp,initial)
         local eThreats=if stallTurns>=4 then {} else Encounters.threats(game.state,game.travellers)
         local curMoves=Rules.moves(game.state,moveForm)
         local onBridge=game.lock=="bridge" and curY>=game.state.limit-3
-        local plannedRisky=onBridge or game.furthest<game.unlock[moveForm] or (not curMoves[moveDest]) or curMoves[moveDest]=="attack" or Rules.isHazard(Rules.at(game.state,moveDest)) or danger[moveDest] or eThreats[moveDest]
+        local plannedRisky=stallTurns>=4 or onBridge or game.furthest<game.unlock[moveForm] or (not curMoves[moveDest]) or curMoves[moveDest]=="attack" or Rules.isHazard(Rules.at(game.state,moveDest)) or danger[moveDest] or eThreats[moveDest]
         if plannedRisky then
             if onBridge then
                 local sx,sy=4,game.state.limit
@@ -401,7 +406,9 @@ local function walkTo(game,seed,finish,onStep,keepHp,initial)
             else
                 local bf,bd=bfsFirstStep(game,function(v)
                     local _,vy=Rules.xy(v)
-                    return vy>curY and not danger[v] and not eThreats[v]
+                    -- After a detour, avoid cycling back to the same blocked square.
+                    local goal=stallTurns>=4 and game.front+1 or curY
+                    return vy>goal and not danger[v] and not eThreats[v]
                 end,danger,eThreats)
                 if not bf then
                     local bestScore=math.huge
@@ -888,6 +895,46 @@ do
     assert(Rules.moves(oClear,4)[id(6,od+7)]=="glide")
 end
 
+-- Relic spacing, late checkpoints, protection from repeats and charge reserve.
+do
+    for seed=1,32 do
+        for _,start in {0,25,750,775,1525} do
+            local plan=Relics.schedule(seed,start,7777,Rules.biomeRowSafe)
+            local bag=Relics.new()
+            local count,prev=0,start
+            for d=start+1,start+120 do
+                local item=Relics.drop(plan,d,bag)
+                if item then
+                    count+=1
+                    assert(not Rules.biomeRowSafe(d))
+                    assert(count==1 or d-prev>=6)
+                    prev=d
+                    if count<=6 then
+                        assert(not bag.owned[item])
+                        if count==1 then assert(item=="spring") else Relics.take(bag,item) end
+                    elseif count==7 then
+                        assert(item=="spring")
+                        Relics.take(bag,item)
+                    else
+                        bag.charges=3
+                        assert(not Relics.drop(plan,d,bag))
+                        bag.charges=2
+                        assert(Relics.drop(plan,d,bag)==item)
+                    end
+                end
+            end
+            assert(count==8)
+        end
+    end
+    local game=Journey.new(17,0)
+    local milestones={}
+    walkTo(game,17,120,function(g)
+        while #milestones<g.progress.level-1 do table.insert(milestones,g.furthest) end
+    end,true)
+    assert(#milestones==5 and milestones[1]==6 and milestones[2]>=15 and milestones[3]<38)
+    assert(milestones[4]>50 and milestones[5]>=90)
+end
+
 -- Inventory is run-local. Only successful landings and server-approved actions count.
 do
     local g=Journey.new(17,0)
@@ -1244,5 +1291,99 @@ do
         end
     end
     assert(meltedAny,"Expected molten cataclysm to collapse at least one tile into '_'")
+end
+-- Progression: draft legality, banking, controls, combat and relic combinations.
+do
+    local P=Progression
+    for seed=1,48 do
+        local game=Journey.new(seed,0)
+        local p=game.progress
+        assert(not game:act("talent","armor") and not game:act("reroll"))
+        P.award(game,20000)
+        assert(p.level==13 and p.points==12 and p.xp==0)
+        for pick=1,12 do
+            if pick==1 or pick==12 then
+                local old=table.concat(p.choices)
+                assert(game:act("reroll") and table.concat(p.choices)~=old)
+            end
+            assert(#p.choices==3)
+            for i,key in p.choices do
+                assert(P.byId[key] and not p.owned[key] and table.find(p.choices,key)==i)
+            end
+            local key=p.choices[(seed+pick)%3+1]
+            assert(not game:act("talent",{}) and not game:act("talent","fake"))
+            assert(game:act("talent",key)=="learned" and p.owned[key])
+            assert(not game:act("talent",key) and p.points==12-pick)
+        end
+        assert(#p.choices==0 and p.rerolls==0 and not game:act("reroll"))
+    end
+    local game,npc=approach(1)
+    local p=game.progress
+    assert(game:act("talk",npc.pos) and p.points==0)
+    P.award(game,4)
+    assert(p.points==1)
+    local xp=p.xp
+    assert(game:act("reset") and game:act("move",1,id(4,2)) and p.xp==xp)
+    game.offer={4,7}
+    assert(not game:act("talent",p.choices[1]) and game:act("choose",7))
+    assert(game:act("talent",p.choices[1]) and game:act("reset") and next(p.owned))
+    assert(not next(Journey.new(1,game.total).progress.owned))
+    local function learn(g,keys)
+        for _,key in keys do
+            g.progress.points=1
+            g.progress.choices={key}
+            assert(g:act("talent",key))
+        end
+    end
+    local fight,target=approach(2)
+    learn(fight,{"edge","drain","trophy","pact","fury","scar"})
+    assert(fight.health==2 and fight.bag.charges==3)
+    fight.bag.active.badge=true
+    fight.health=1
+    fight.stamina=28
+    assert(P.cost(fight)==28 and P.regen(fight)==4)
+    assert(fight:act("strike",target.pos) and fight.stamina==18 and fight.coins==9)
+    assert(fight.perks.shield==1)
+    P.attack(fight,0)
+    P.attack(fight,0)
+    assert(fight.health==2 and P.cost(fight)==55)
+    local guard,dest=toFirstThreat(17)
+    learn(guard,{"riposte","armor","medic"})
+    assert(guard.perks.shield==2)
+    guard.perks.shield=nil
+    assert(guard:act("move",1,dest)=="hit" and P.cost(guard)==0)
+    assert(guard:act("reset") and P.cost(guard)==65)
+    assert(P.revive(guard) and guard.health==1 and not P.revive(guard))
+    local road=Journey.new(17,0)
+    learn(road,{"jump","stride","camp","overload","relay","scrap"})
+    assert(Rules.range(road.state)==4)
+    road.bag.active.key=true
+    road.health=1
+    road.stamina=0
+    P.switch(road)
+    assert(road.health==2 and road.stamina==25 and road.perks.shield==1)
+    road.bag.active={spring=true,coil=true}
+    for d=1,3 do assert(road:act("move",1,id(4,d+1))) end
+    road.stamina=0
+    local jumped=false
+    for cell,kind in Rules.moves(road.state,2) do
+        local _,y=Rules.xy(cell)
+        if y>4 and kind=="jump" and Rules.at(road.state,cell)=="." then
+            assert(road:act("move",2,cell))
+            assert(road.stamina==4*(y-4)+11 and P.cost(road)==0)
+            jumped=true
+            break
+        end
+    end
+    assert(jumped)
+    road.bag.active.coil=nil
+    assert(P.cost(road)==65)
+    road.bag.active.coil=true
+    P.attack(road,P.cost(road))
+    assert(P.cost(road)==65)
+    P.milestone(road)
+    local prev=road.progress.xp
+    P.milestone(road)
+    assert(road.progress.delivered and road.progress.xp==prev)
 end
 return table.concat(Rules.rows)

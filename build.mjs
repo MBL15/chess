@@ -4,14 +4,14 @@ import { LuauState } from 'luau-web'
 const read = p => readFileSync(p, 'utf8')
 const vm = await LuauState.createAsync()
 const preview = process.argv.includes('--motion-preview')
-const modules = ['Bench','Cover','Lettering','Rules','SkinModels','SkinMotion','Relics','RelicModels','Pieces','Session','Hub','Plaza','Art','Workshop','Console','Encounters','Journey','BiomeScenery','Board','RunMusic']
+const modules = ['BuildUI','Bench','Cover','Lettering','Rules','SkinModels','SkinMotion','Relics','RelicModels','Pieces','Session','Hub','Plaza','Art','Workshop','Console','Encounters','Progression','Journey','BiomeScenery','Board','RunMusic']
 const scripts = Object.fromEntries([...modules,'Client','Server'].map(name => {
   const src = read(preview && name==='Client' ? 'test-motion.luau' : 'src/'+name+'.luau')
   vm.loadstring(src,name,true)
   return [name,src]
 }))
-const domain = ['Rules','Session','Relics','Encounters','Journey'].map(key=>'local '+key+' = (function()\n'+scripts[key]+'\nend)()\n').join('')
-const [board] = await vm.loadstring(domain+'Encounters=Encounters(Rules)\nJourney=Journey(Rules,Encounters,Relics)\n'+read('test.luau'),'tests',true)()
+const domain = ['Rules','Session','Relics','Encounters','Progression','Journey'].map(key=>'local '+key+' = (function()\n'+scripts[key]+'\nend)()\n').join('')
+const [board] = await vm.loadstring(domain+'Encounters=Encounters(Rules)\nJourney=Journey(Rules,Encounters,Relics,Progression)\n'+read('test.luau'),'tests',true)()
 vm.destroy()
 console.log('Luau compiled, movement tests passed')
 

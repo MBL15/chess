@@ -10,13 +10,50 @@ Relics.list={
 function Relics.new()
     return {owned={},active={},charges=0}
 end
-function Relics.drop(seed,d,start)
-    if d<=start then return end
-    local offset=({[2]=0,[9]=1,[22]=2})[d%25]
-    if not offset then return end
-    local n=math.floor((d-start)/25)*3+offset
-    local index=if n%6==0 then 1 else 2+(seed+n-1)%5
-    return Relics.list[index].id
+-- One shuffled set per run. Keep the introductory spring and avoid arena rows.
+Relics.reserve=3
+function Relics.schedule(seed,start,target,reserved)
+    local order=table.clone(Relics.list)
+    local function random(n)
+        seed=(seed*48271+1)%2147483647
+        return seed%n
+    end
+    for i=#order,3,-1 do
+        local j=2+random(i-1)
+        order[i],order[j]=order[j],order[i]
+    end
+    local plan={order=order,slots={},revealed={}}
+    local previous=start-6
+    local function place(rank,index)
+        rank=math.max(rank,previous+6)
+        while rank<target and reserved(rank) do rank+=1 end
+        if rank<target then plan.slots[rank]=index end
+        previous=rank
+    end
+    for i,offset in {2,13,21,32,46,60} do place(start+offset,i) end
+    for base=start+75,target-1,25 do
+        place(base+6+random(7),#order+1+random(#order))
+    end
+    return plan
+end
+function Relics.drop(plan,rank,bag)
+    local slot=plan.slots[rank]
+    if not slot then return end
+    local order=plan.order
+    local id=plan.revealed[rank]
+    if not id then
+        id=order[(slot-1)%#order+1].id
+        if slot>#order then
+            -- Late finds favour missing items. Never change a visible model.
+            for i=0,#order-1 do
+                local candidate=order[(slot+i-1)%#order+1].id
+                if not bag.owned[candidate] then id=candidate break end
+            end
+        end
+        plan.revealed[rank]=id
+    end
+    if bag.owned[id] and bag.charges>=Relics.reserve then return end
+    return id
 end
 function Relics.take(bag,id)
     if bag.owned[id] then
@@ -40,7 +77,7 @@ function Relics.toggle(bag,id)
 end
 function Relics.afterAttack(game)
     local active=game.bag.active
-    if active.coil then game.stamina+=12 end
+    if active.coil then game.stamina=math.min(100,game.stamina+12) end
     if active.badge then game.coins+=2 end
 end
 return Relics

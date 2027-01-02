@@ -108,6 +108,12 @@ function Rules.set(state,id,c)
     state.rows[y-state.offset]=row:sub(1,x-1)..c..row:sub(x+1)
 end
 
+function Rules.range(state)
+    local _,y=Rules.xy(state.pos)
+    local fast=state.biomeActive and Rules.biome(y-1,state.seed).id=="overdrive" and not Rules.biomeRowSafe(y-1)
+    return (fast and 5 or Rules.slideRange)+(state.perks.longSlide and 1 or 0)
+end
+
 function Rules.moves(state, form)
     local x,y = Rules.xy(state.pos)
     local targets = {}
@@ -145,7 +151,7 @@ function Rules.moves(state, form)
     elseif form == 3 or form == 4 then
         local dirs = if form == 3 then {{1,0},{-1,0},{0,1},{0,-1}}
             else {{1,1},{1,-1},{-1,1},{-1,-1}}
-        local range = overdrive and 5 or Rules.slideRange
+        local range = Rules.range(state)
         for _,dir in dirs do
             local a,b = x,y
             for step=1,range do
