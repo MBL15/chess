@@ -1,19 +1,22 @@
 local V, CF, rot = Vector3.new, CFrame.new, CFrame.Angles
 local ivory = Color3.fromRGB(255,244,206)
-local gold = Color3.fromRGB(180,141,83)
+local gold = Color3.fromRGB(213,154,79)
 local ink = Color3.fromRGB(24,22,19)
 local teal = Color3.fromRGB(48,63,52)
 
-return function(form, enemy, tint, aggressive)
+local sculpt=require(script.Parent:WaitForChild("SkinModels"))
+return function(form, enemy, tint, aggressive, skin, parent)
+    if skin then tint=Color3.fromHex(string.format("%06x",skin.color)) end
     local model = Instance.new("Model")
     model.Name = enemy and "Guard" or "Hero"
     local angry = if aggressive == nil then enemy else aggressive
-    local body = enemy and (angry and Color3.fromRGB(48,26,24) or Color3.fromRGB(39,35,32)) or tint or ivory
+    local body = enemy and (angry and Color3.fromRGB(48,26,24) or Color3.fromRGB(35,56,46)) or tint or ivory
     local function part(size, offset, color, shape)
         local p = Instance.new("Part")
         p.Anchored = true
         p.CanCollide = false
         p.CanQuery = false
+        p.CanTouch = false
         p.Size = size
         p.CFrame = offset
         p.Color = color
@@ -27,6 +30,12 @@ return function(form, enemy, tint, aggressive)
     end
     local function ball(x,y,z,d,color)
         return part(V(d,d,d),CF(x,y,z),color,Enum.PartType.Ball)
+    end
+    if skin and skin.style~="classic" and not enemy then
+        sculpt(skin.style,form,body,part,disc)
+        model.WorldPivot=CF()
+        model.Parent=parent or workspace
+        return model
     end
     disc(.18,3.45,.32,ink)
     disc(.39,3.36,.12,enemy and angry and Color3.fromRGB(204,40,22) or gold)
@@ -86,7 +95,32 @@ return function(form, enemy, tint, aggressive)
             ball(sign*.45-.045,eyeY+.09,eyeZ+.17,.13,ivory)
         end
     end
+    local wine=Color3.fromRGB(142,36,27)
+    if form==1 then
+        disc(2.15,2.34,.35,wine)
+        ball(1.08,2.12,.14,.52,wine)
+        for j=1,5 do
+            part(V(.43,.46,.14),CF(1+j*.24,2.09-j*.14,.12-j*.17)*rot(0,.5,-.4),j==4 and gold or wine)
+        end
+    elseif form==2 then
+        for _,x in {-1,1} do
+            part(V(.16,.46,1.9),CF(x*1.11,3.37,-.3),teal)
+            part(V(.17,.85,.85),CF(x*.5,3.41,.55)*rot(0,math.pi/2,0),gold,Enum.PartType.Cylinder)
+        end
+        part(V(.17,1.2,.17),CF(-.86,4.38,-.45)*rot(0,0,.25),gold)
+        ball(-1,5,-.45,.4,wine)
+    elseif form==3 then
+        disc(1.31,2.88,.43,teal)
+        for j=-2,2 do
+            part(V(.24,.32,.14),rot(0,j*.62,0)*CF(0,1.31,1.47),gold)
+        end
+        part(V(.32,.85,.3),CF(-1.48,1.8,0)*rot(0,0,.25),gold)
+    else
+        disc(1.74,2.36,.27,wine)
+        for i=1,2 do part(V(.1,1.79,.12),CF(-1.2-i*.22,2.1,-.3)*rot(0,0,.14*i),gold) end
+        ball(-1.87,3,-.3,.31,wine)
+    end
     model.WorldPivot = CF()
-    model.Parent = workspace
+    model.Parent = parent or workspace
     return model
 end

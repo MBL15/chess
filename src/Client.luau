@@ -1,11 +1,13 @@
 local shared = game:GetService("ReplicatedStorage")
 local Rules = require(shared:WaitForChild("Rules"))
+local Motion = require(shared:WaitForChild("SkinMotion"))
 local makePiece = require(shared:WaitForChild("Pieces"))
 local profile = require(shared:WaitForChild("Session")).new()
 local makeHub = require(shared:WaitForChild("Hub"))
 local hub, touch, warned, dangerId
 local input = game:GetService("UserInputService")
 local run = game:GetService("RunService")
+local music = require(shared:WaitForChild("RunMusic"))()
 local player = game.Players.LocalPlayer
 while not workspace.CurrentCamera do workspace:GetPropertyChangedSignal("CurrentCamera"):Wait() end
 local camera = workspace.CurrentCamera
@@ -13,8 +15,9 @@ local Art=require(shared:WaitForChild("Art"))
 local V, CF = Vector3.new, CFrame.new
 local selected, red, gold, dark = Art.bone,Art.signal,Art.brass,Art.ink
 local names = {"Пешка","Конь","Ладья","Слон"}
-local hints = {"Шаг вперёд   •   Удар по диагонали", "Прыжок Г через препятствия",
-    "По прямой до упора • До "..Rules.slideRange.." клеток", "По диагонали до "..Rules.slideRange.." клеток"}
+local captureNames = {"Взять пешкой","Взять конём","Взять ладьёй","Взять слоном"}
+local hints = {"Ходи вперёд • Бей по диагонали", "Прыгай буквой Г • Бей в точке посадки",
+    "По прямой до "..Rules.slideRange.." клеток • Бей первую фигуру", "По диагонали до "..Rules.slideRange.." клеток • Бей первую фигуру"}
 local state, form, hero, moves, busy
 local guards, marks, dots = {}, {}, {}
 local function point(id)
@@ -30,30 +33,52 @@ gui.Parent = player:WaitForChild("PlayerGui")
 local starterGui = game:GetService("StarterGui")
 starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat,false)
 starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,false)
-Art.scenery(gui)
+Art.scenery()
 local UI=require(shared:WaitForChild("Console"))
 local Encounters=require(shared:WaitForChild("Encounters"))(Rules)
-local Journey=require(shared:WaitForChild("Journey"))(Rules,Encounters)
-local draw=require(shared:WaitForChild("Board"))(point)
+local Relics=require(shared:WaitForChild("Relics"))
+local drawDrops,animateDrops=require(shared:WaitForChild("RelicModels")).board(point)
+local Journey=require(shared:WaitForChild("Journey"))(Rules,Encounters,Relics)
+local draw,chargeWatchman=require(shared:WaitForChild("Board"))(point)
 local route=UI.route(gui)
 local rpc=shared:WaitForChild("Expedition")
 local status=rpc:InvokeServer("status")
 local console,hint,stage
+local cover
+local shakeUntil,lastBiomeId,lastBossBridge=0,nil,nil
+local function biomeColor(bId)
+    if bId=="shifting" then return Color3.fromRGB(232,174,82)
+    elseif bId=="lightOnly" then return Color3.fromRGB(176,132,244)
+    elseif bId=="molten" then return Color3.fromRGB(246,128,62)
+    elseif bId=="overdrive" then return Color3.fromRGB(100,233,193)
+    else return gold end
+end
 local function progress()
-    local room
+    local room,hp,maxHp,sh,bId,bossOn
     if profile.running then
-        room=(stage.practice and "Тренировка" or stage.title).."  •  Жизнь "..stage.health.."/"..Journey.maxHealth
-        if stage.perks and stage.perks.shield then room..="  •  Щит "..stage.perks.shield end
+        hp,maxHp=stage.health,Journey.maxHealth
+        sh=stage.perks and stage.perks.shield or 0
+        bId=stage.biome and stage.biome.id or nil
+        bossOn=stage.boss and stage.boss.active or false
+        if bossOn then
+            room="Смотритель • "..(stage.boss.total-stage.boss.left).."/"..stage.boss.total
+        else
+            room=stage.practice and "Тренировка" or stage.title
+        end
     end
-    route(status.total,room,status.offline)
+    route(status.total,room,status.offline,hp,maxHp,sh,bId,bossOn)
+    if cover then cover.refresh(status.total,status.offline) end
 end
 progress()
+local zones={}
 local function returnHome(result)
     if busy or not profile.running then return end
     local message=profile:finish(result,stage.steps)
+    music.stop()
     progress()
     if profile.quest=="ready" and result=="win" then message="Финиш! +10 монет   •   Забери награду у коня" end
     console.show(false)
+    drawDrops({})
     touch=nil
     for _,p in marks do p:Destroy() end
     table.clear(marks)
@@ -61,7 +86,7 @@ local function returnHome(result)
     table.clear(zones)
     local lighting=game:GetService("Lighting")
     lighting.FogStart,lighting.FogEnd=120,215
-    hub.enter(message)
+    hub.enter(message,status.total)
 end
 
 
@@ -84,11 +109,23 @@ for i=1,10 do
     dots[i] = dot
 end
 local nearby,threats
-local zones={}
 local function refresh()
     for _,p in marks do p:Destroy() end
     table.clear(marks)
     threats=Encounters.threats(state,stage.travellers)
+    if stage.boss and stage.boss.active and stage.boss.pos then
+        local bx,by=Rules.xy(stage.boss.pos)
+        local y1=math.max(state.offset+1,stage.boss.start-2)
+        local y2=math.min(state.limit,stage.boss.gate+1)
+        for _,dir in {{1,0},{-1,0},{0,1},{0,-1}} do
+            for step=1,Journey.bossRange do
+                local fx,fy=bx+dir[1]*step,by+dir[2]*step
+                if fy<y1 or fy>y2 or not Rules.floor(fx,fy,state) then break end
+                local cid=Rules.id(fx,fy)
+                if Rules.at(state,cid)~="!" then threats[cid]=threats[cid] or "boss" end
+            end
+        end
+    end
     for id,zone in zones do
         if not threats[id] then zone:Destroy() zones[id]=nil end
     end
@@ -123,45 +160,67 @@ local function refresh()
     end
     local text = hints[form]
     if form==3 and state.perks.brakes then text="По прямой • Выбери от 1 до "..Rules.slideRange.." клеток" end
-    if not next(moves) then text = "Нет ходов • Смени фигуру или нажми сброс" end
+    if not next(moves) then text = "Смени фигуру или начни заново" end
     for id in moves do if Rules.at(state,id)=="!" then text ..= "   •   Крест — ловушка" break end end
     if stage.lock and stage.limit-math.ceil(state.pos/7)<=5 then
-        text=stage.lock=="boss" and "Смотритель • Включи оба крайних рычага" or "Встань на рычаг, чтобы поднять мост"
+        text=stage.lock=="boss" and "Включи оба крайних рычага" or "Встань на рычаг, чтобы поднять мост"
     elseif math.ceil(state.pos/7)==stage.front+1 and stage.front%25==0 then
         text="Контрольная точка   •   "..text
     end
     local x,y=Rules.xy(state.pos)
     nearby=nil
+    local anyCapture=false
     for _,npc in stage.travellers do
         local close=Encounters.near(state.pos,npc.pos)
-        if close or npc.hostile then
+        local canCapture=moves[npc.pos]=="attack" and stage.stamina>=Journey.attackCost
+        if canCapture then anyCapture=true end
+        if close or npc.hostile or canCapture then
             if close then nearby=nearby or npc end
-            marks[npc.pos]=ring(npc.pos,npc.hostile and red or gold,4.6)
+            marks[npc.pos]=ring(npc.pos,(npc.hostile or canCapture) and red or gold,4.6)
             local sign=Instance.new("BillboardGui",marks[npc.pos])
-            sign.Size=UDim2.fromOffset(48,24)
+            sign.Size=UDim2.fromOffset(58,26)
             sign.StudsOffset=V(0,6,0)
             sign.AlwaysOnTop=true
             local label=Instance.new("TextLabel",sign)
             label.Size=UDim2.fromScale(1,1)
             label.BorderSizePixel=0
-            label.BackgroundColor3=dark
+            label.BackgroundColor3=(npc.hostile or canCapture) and Color3.fromRGB(117,18,12) or dark
             label.TextColor3=selected
-            label.Font=Enum.Font.Code
+            label.Font=Enum.Font.SourceSansBold
+            UI.plaque(label,true)
             label.TextSize=17
-            label.Text=input.TouchEnabled and "..." or "E ..."
-            if npc.hostile then
-                label.BackgroundColor3=Color3.fromRGB(117,18,12)
-                label.Text=if npc.cooldown>0 then "Z "..npc.cooldown elseif close and not input.TouchEnabled then "E !" else "!"
+            if canCapture then
+                label.Text=if npc.hostile and npc.cooldown>0 then "⚔ Z "..npc.cooldown elseif close and not input.TouchEnabled then "F ⚔" else "⚔"
+            elseif npc.hostile then
+                label.Text=if npc.cooldown>0 then "Z "..npc.cooldown elseif close and not input.TouchEnabled then "F !" else "!"
+            else
+                label.Text=input.TouchEnabled and "..." or "F ..."
             end
         end
     end
-    if nearby then text="Нажми на чёрную фигуру   •   Беседа или атака" end
+    if nearby then text="Нажми на фигуру рядом, чтобы заговорить" end
     for id in moves do
-        if threats[id] then text="Красная клетка   •   Враг ударит после хода" break end
+        if threats[id] then text="На красной клетке тебя ударят" break end
     end
-    if threats[state.pos] then text="Под прицелом   •   Уйди на безопасную клетку" end
-    if nearby and nearby.hostile then text="Враг рядом   •   Нажми на него, чтобы атаковать" end
-    console.update(form,stage.steps,string.char(64+x)..(y-1),stage.unlock,stage.furthest,Journey.target)
+    if threats[state.pos] then text="Уходи с красной клетки" end
+    if stage.boss and stage.boss.active then
+        if threats[state.pos]=="boss" then
+            text="Смотритель на линии атаки! Уйди с его ряда или колонки"
+        else
+            text="Смотритель патрулирует доску • Отключи рубильники ("..stage.boss.left.."/"..stage.boss.total.." ост.)"
+        end
+    end
+    if stage.biome and math.ceil(state.pos/7)==stage.front+1 and stage.front%25==0 then
+        text=stage.biome.name.." • "..stage.biome.rule
+    end
+    if anyCapture and not nearby and not threats[state.pos] and not (stage.boss and stage.boss.active) then
+        text="Фигура под ударом ⚔  •  Нажми, чтобы взять (−"..Journey.attackCost.." сил)"
+    end
+    if nearby and nearby.hostile then
+        text=if stage.stamina<Journey.attackCost then "Мало сил ("..stage.stamina.."/"..Journey.attackCost..") • Обойди врага"
+            else "Нажми на врага, чтобы атаковать"
+    end
+    console.update(form,stage.steps,string.char(64+x)..(y-1),stage.unlock,stage.furthest,Journey.target,stage.stamina,Journey.maxStamina,Journey.attackCost)
     hint.Text = text
 end
 
@@ -175,7 +234,7 @@ local function selectForm(index)
     if hero then hero:Destroy() end
     form = index
     warned=nil
-    hero = makePiece(form,false,Color3.fromHex(string.format("%06x",profile.skins[profile.skin].color)))
+    hero = makePiece(form,false,nil,nil,profile.skins[profile.skin])
     hero:PivotTo(CF(point(state.pos)))
     refresh()
 end
@@ -184,8 +243,13 @@ local function sync(data)
     stage=data
     status.total=data.total
     state=Rules.new(data.rows,data.perks,data.offset,data.limit)
+    state.biomeActive=true
+    state.seed=data.seed
     state.pos=data.pos
-    draw(state)
+    state.bossPos=(data.boss and data.boss.active) and data.boss.pos or nil
+    draw(state,data.boss)
+    drawDrops(data.drops)
+    console.bag(data.bag)
     progress()
     local nextGuards={}
     for _,npc in data.travellers do
@@ -212,11 +276,17 @@ local function sync(data)
     guards=nextGuards
 end
 local function loadBoard(data)
+    lastBiomeId=data.biome and data.biome.id or nil
+    lastBossBridge=data.boss and data.boss.active and data.boss.bridge or nil
     sync(data)
     touch=nil
-    console.show(true)
+    console.show(true,profile.skins[profile.skin])
     busy=false
     selectForm(1)
+    if data.biome then
+        hint.Text=data.biome.name.." • "..data.biome.rule
+        UI.banner(gui,data.biome.name,data.biome.rule,biomeColor(data.biome.id))
+    end
 end
 local function reset()
     if busy or not profile.running then return end
@@ -230,22 +300,39 @@ local function startRun()
         local data=rpc:InvokeServer("start")
         if not data then busy=false hub.enter("Повтори запуск") return end
         profile:start()
+        music.start()
         loadBoard(data)
     end)
 end
-console=UI.console(gui,names,selectForm,reset,function() returnHome("leave") end)
+local closeBag
+local function openBag()
+    if busy or not profile.running then return end
+    busy=true
+    touch,warned=nil,nil
+    closeBag=UI.inventory(gui,stage.bag,stage.stamina,Journey.maxStamina,function(action,id)
+        local data=rpc:InvokeServer(action,id)
+        if data then
+            stage.bag,stage.stamina=data.bag,data.stamina
+            console.bag(data.bag)
+        end
+        return data
+    end,function()
+        closeBag=nil
+        refresh()
+        busy=false
+    end)
+end
+console=UI.console(gui,names,selectForm,reset,function() returnHome("leave") end,openBag)
 hint=console.hint
 hub=makeHub(gui,profile,startRun)
-hub.enter()
+hub.enter(nil,status.total)
+cover=require(shared:WaitForChild("Cover"))(gui,profile,hub)
+progress()
 
 local sound = Instance.new("Sound")
 sound.SoundId = "rbxasset://sounds/action_jump_land.mp3"
 sound.Volume = .45
 sound.Parent = game:GetService("SoundService")
-local function path(a,b,t)
-    local height = ({state.perks.coffee and 3.8 or 1.7,7.6,0,.45})[form]
-    return a:Lerp(b,t)+V(0,4*t*(1-t)*height,0)
-end
 local function enemyAttack(id,target)
     local enemy=guards[id]
     if not enemy then return end
@@ -272,14 +359,21 @@ local function enemyAttack(id,target)
 end
 local function move(id)
     if busy or not profile.running or not moves[id] then return end
+    if moves[id]=="attack" and stage.stamina<Journey.attackCost then
+        hint.Text="Мало сил ("..stage.stamina.."/"..Journey.attackCost..") • Нельзя взять фигуру"
+        return
+    end
     if Rules.at(state,id)=="!" and (not warned or dangerId~=id or os.clock()>warned) then
         dangerId=id
         warned=os.clock()+4
-        hint.Text="Смертельная ловушка! Нажми ещё раз для входа"
+        hint.Text="Ловушка! Нажми ещё раз, чтобы рискнуть"
         return
     end
     warned=nil
     local a,b = point(state.pos),point(id)
+    local capture=moves[id]=="attack"
+    local style=profile.skins[profile.skin].style
+    local trailIndex,hit=0,false
     busy = true
     local data=rpc:InvokeServer("move",form,id)
     if not data then busy=false return end
@@ -291,22 +385,44 @@ local function move(id)
     repeat
         run.RenderStepped:Wait()
         local t = math.min(1,(os.clock()-start)/duration)
-        local u = if form == 3 then t*t else t*t*(3-2*t)
-        local tilt = math.sin(t*math.pi)
-        local p = path(a,b,u)
-        hero:PivotTo(CF(p)*CFrame.Angles(-tilt*.18,form == 3 and tilt*.44 or 0,-tilt*(b-a).Unit.X*.26))
-        if form == 4 then
-            local spark = mark(V(.6,.11,.6),gold)
-            spark.Position = p+V(0,.24,0)
-            game:GetService("Debris"):AddItem(spark,.23)
+        local pose=Motion.move(style,form,state.perks.coffee,a,b,t)
+        hero:PivotTo(pose)
+        local sample=math.floor(t*duration/.055)
+        if sample>trailIndex and t<.94 then
+            trailIndex=sample
+            Motion.trail(style,pose.Position,sample)
         end
-        if guards[id] then guards[id]:PivotTo(CF(b+V(0,-5*t^5,0))) end
+        if capture and not hit and t>=.84 then
+            hit=true
+            Motion.impact(style,b)
+        end
+        if capture and guards[id] then guards[id]:PivotTo(CF(b+V(0,-5*t^5,0))) end
     until t >= 1
+    local settle=os.clock()
+    repeat
+        run.RenderStepped:Wait()
+        local t=math.min(1,(os.clock()-settle)/.095)
+        hero:PivotTo(Motion.settle(style,b,t))
+    until t>=1
+    if gain>0 then UI.reward(gui,gain) end
     sound.PlaybackSpeed = ({1.35,.93,.7,1.75})[form]
     sound:Play()
     if data.attacker then
         hint.Text="Удар противника!"
         enemyAttack(data.attacker,b)
+    end
+    if data.boss and data.boss.strike then
+        shakeUntil=os.clock()+.3
+        sound.PlaybackSpeed=.42
+        sound:Play()
+        chargeWatchman(data.boss.bridge,data.boss.strike,hero)
+    elseif data.boss and data.boss.active and data.boss.from and data.boss.pos and data.boss.from~=data.boss.pos then
+        sound.PlaybackSpeed=.62
+        sound:Play()
+    end
+    if data.boss and data.boss.shutdown then
+        sound.PlaybackSpeed=1.6
+        sound:Play()
     end
     local result=data.result
     local previousRank=stage.furthest
@@ -323,6 +439,7 @@ local function move(id)
             sending=true
             local nextRoom=rpc:InvokeServer("choose",index)
             if nextRoom then
+                if nextRoom.coins>stage.coins then UI.reward(gui,nextRoom.coins-stage.coins) end
                 profile.coins+=nextRoom.coins-stage.coins
                 sync(nextRoom)
                 refresh()
@@ -334,20 +451,27 @@ local function move(id)
         end)
         return
     elseif result=="heaven" then
+        music.stop()
         console.show(false)
-        UI.heaven(gui,function()
+        UI.heaven(gui,data.steps,function()
             busy=false
             returnHome("heaven")
         end)
         return
     elseif result=="death" then
-        hint.Text=data.attacker and "Враг выбил тебя с доски" or "Ловушка! Возвращаемся на площадь"
+        music.stop()
+        local byBoss=data.boss and data.boss.hit
+        hint.Text=if byBoss then "Смотритель выбил тебя с доски" elseif data.attacker then "Враг выбил тебя с доски" else "Пешка попала в ловушку"
         for i=1,20 do
-            hero:PivotTo(CF(b+V(0,-i*i*.034,0))*CFrame.Angles(0,0,i*.16))
+            local drop=if data.attacker or byBoss then V(i*.18,.5*i-.064*i*i,0) else V(0,-i*i*.034,0)
+            hero:PivotTo(CF(b+drop)*CFrame.Angles(0,0,i*.16))
             task.wait(.025)
         end
-        busy=false
-        returnHome("death")
+        console.show(false)
+        UI.death(gui,data.steps,data.attacker or byBoss,function()
+            busy=false
+            returnHome("death")
+        end)
         return
     elseif result=="win" then
         hint.Text="Забег окончен  •  "..data.steps.." ходов  •  +10 монет"
@@ -355,12 +479,13 @@ local function move(id)
         busy=false
         returnHome("win")
         return
-    elseif result=="hit" then hint.Text="Удар врага   •   Осталось жизней "..data.health
+    elseif result=="hit" then hint.Text=(data.boss and data.boss.hit and "Удар Смотрителя" or "Удар врага").."   •   Осталось жизней "..data.health
     elseif result=="blocked" then hint.Text="Предохранитель поглотил удар"
     elseif result=="boss" then hint.Text="Смотритель отступил   •   +10 монет"
+    elseif data.boss and data.boss.shutdown then hint.Text="Смотритель отключён! Переходи через мост"
     elseif result=="coin" then hint.Text="Монеты +"..gain.."   •   В кошельке "..profile.coins
-    elseif result=="saved" then hint.Text="Предохранитель сгорел. Ты жив!"
-    elseif result=="switch" and not stage.lock then hint.Text="Мост поднят   •   Вперёд"
+    elseif result=="saved" then hint.Text="Сгорел предохранитель"
+    elseif result=="switch" and not stage.lock then hint.Text="Мост открыт"
     elseif Rules.at(state,id)=="F" and not state.perks.repair then hint.Text="После ухода плита разрушится"
     end
     local opened={}
@@ -369,8 +494,30 @@ local function move(id)
             table.insert(opened,names[i].." ["..i.."]")
         end
     end
-    if #opened>0 then
+    if data.boss and data.boss.active then
+        if data.boss.bridge~=lastBossBridge then
+            lastBossBridge=data.boss.bridge
+            UI.banner(gui,"Смотритель","Отключи рубильники ("..data.boss.total.."), чтобы открыть мост",Art.signal)
+        end
+    else
+        lastBossBridge=nil
+    end
+    if data.biome and data.biome.id~=lastBiomeId then
+        lastBiomeId=data.biome.id
+        hint.Text=data.biome.name.." • "..data.biome.rule
+        UI.banner(gui,data.biome.name,data.biome.rule,biomeColor(data.biome.id))
+    elseif #opened>0 then
         hint.Text="Новые фигуры   •   "..table.concat(opened,", ").."   •   "..hint.Text
+    end
+    if data.pickup=="charge" then
+        UI.banner(gui,"+1 заряд","Сумка [E]   •   Восстанови до "..Relics.charge.." сил")
+    elseif data.pickup then
+        for _,item in Relics.list do
+            if item.id==data.pickup then
+                UI.banner(gui,item.name,"Надень в сумке [E]   •   "..item.text)
+                break
+            end
+        end
     end
     busy = false
 end
@@ -381,8 +528,14 @@ local function touchPosition(key)
     return Vector2.new(key.Position.X,key.Position.Y) + inset
 end
 local function pick(pos)
+    for _,drop in stage.drops do
+        if moves[drop.pos] then
+            local screen,visible=camera:WorldToViewportPoint(point(drop.pos)+V(0,2,0))
+            if visible and (Vector2.new(screen.X,screen.Y)-pos).Magnitude<13 then return drop.pos end
+        end
+    end
     for _,npc in stage.travellers do
-        if Encounters.near(state.pos,npc.pos) then
+        if Encounters.near(state.pos,npc.pos) or moves[npc.pos]=="attack" then
             for _,height in {2.5,6} do
                 local screen=camera:WorldToViewportPoint(point(npc.pos)+V(0,height,0))
                 if (Vector2.new(screen.X,screen.Y)-pos).Magnitude<21 then return npc.pos end
@@ -394,7 +547,9 @@ local function pick(pos)
     local p = ray.Origin-ray.Direction*(ray.Origin.Y/ray.Direction.Y)
     local x,y = math.round(p.X/6)+4,1-math.round(p.Z/6)
     local id=Rules.id(x,y)
+    if Rules.forbiddenDark(x,y,state) then return id end
     if Rules.floor(x,y,state) and (moves[id] or state.enemies[id]) then return id end
+    if state.bossPos and id==state.bossPos then return id end
 end
 local function meet(npc)
     if busy then return end
@@ -407,8 +562,11 @@ local function meet(npc)
     warned=nil
     console.show(false)
     local person=Encounters.cast[npc.kind]
-    local capture=moves[id]=="attack"
-    UI.meeting(gui,person,npc.kind,state.perks.bounty and 6 or 3,capture,state.perks[person.gift],npc.hostile,function(action)
+    local capture=moves[id]=="attack" and captureNames[form] or false
+    local active=stage.bag.active
+    local reward=(state.perks.bounty and 6 or 3)+(active.badge and 2 or 0)
+    local regen=Journey.staminaRegen+(active.spring and 1 or 0)
+    UI.meeting(gui,person,npc.kind,reward,capture,state.perks[person.gift],npc.hostile,stage.stamina,Journey.attackCost,regen,function(action)
         console.show(true)
         if not action then busy=false return end
         if capture and action=="strike" then busy=false move(id) return end
@@ -416,17 +574,27 @@ local function meet(npc)
         if not data then busy=false hint.Text="Повтори действие" return end
         local gain=data.coins-stage.coins
         profile.coins+=gain
+        if gain>0 then UI.reward(gui,gain) end
         local model=guards[id]
         local origin=point(state.pos)
         local delta=point(id)-origin
+        local style=profile.skins[profile.skin].style
+        local hit=false
         local start=os.clock()
         repeat
             run.RenderStepped:Wait()
             local t=math.min(1,(os.clock()-start)/.38)
             local arc=math.sin(t*math.pi)
             if action=="strike" then
-                hero:PivotTo(CF(origin+delta*(.48*arc)))
-                model:PivotTo(CF(point(id)+delta*t*t+V(0,arc*2-t*t*6,0))*CFrame.Angles(t*4,0,0))
+                hero:PivotTo(Motion.strike(style,origin,delta,t))
+                if t>=.5 then
+                    if not hit then
+                        hit=true
+                        Motion.impact(style,point(id))
+                    end
+                    local fall=2*t-1
+                    model:PivotTo(CF(point(id)+delta*fall+V(0,8*fall*(1-fall)-6*fall*fall,0))*CFrame.Angles(fall*4,0,0))
+                end
             else
                 model:PivotTo(CF(point(id)+V(0,-6*t^4,0))*CFrame.Angles(arc*.6,0,0))
             end
@@ -434,7 +602,7 @@ local function meet(npc)
         hero:PivotTo(CF(origin))
         sync(data)
         refresh()
-        hint.Text=if gain>0 then "Добыча   •   +"..gain.." монет"
+        hint.Text=if gain>0 then "+"..gain.." монет"
             elseif data.result=="shield" then "Получен предохранитель" else person.reply
         busy=false
     end)
@@ -442,18 +610,38 @@ end
 local keys = {Enum.KeyCode.One,Enum.KeyCode.Two,Enum.KeyCode.Three,Enum.KeyCode.Four}
 local function click(pos)
     if busy then return end
-    if not profile.running then hub.click(camera,pos) return end
+    if not profile.running then if not cover.active() then hub.click(camera,pos) end return end
     local id=pick(pos)
+    if id then
+        local px,py=Rules.xy(id)
+        if Rules.forbiddenDark(px,py,state) then
+            hint.Text="Стекольня • На тёмные клетки нельзя наступать!"
+            return
+        end
+    end
+    if state.bossPos and id==state.bossPos then
+        hint.Text="Смотритель бронирован! Отключи рубильники ("..(stage.boss and stage.boss.left or 0).." ост.)"
+        return
+    end
     for _,npc in stage.travellers do
-        if npc.pos==id then meet(npc) return end
+        if npc.pos==id then
+            if Encounters.near(state.pos,id) then meet(npc)
+            elseif moves[id]=="attack" then move(id)
+            else hint.Text="Подойди ближе или выбери фигуру, которая бьёт эту клетку" end
+            return
+        end
     end
     move(id)
 end
 input.InputBegan:Connect(function(key,processed)
+    if not processed and profile.running and key.KeyCode==Enum.KeyCode.E then
+        if closeBag then closeBag() else openBag() end
+        return
+    end
     if processed or busy then return end
     local index = table.find(keys,key.KeyCode)
     if index and profile.running then selectForm(index)
-    elseif key.KeyCode==Enum.KeyCode.E and profile.running and nearby then meet(nearby)
+    elseif key.KeyCode==Enum.KeyCode.F and profile.running and nearby then meet(nearby)
     elseif key.KeyCode == Enum.KeyCode.R and profile.running then reset()
     elseif key.UserInputType == Enum.UserInputType.MouseButton1 then click(input:GetMouseLocation())
     elseif key.UserInputType == Enum.UserInputType.Touch and not touch then touch = key end
@@ -471,7 +659,8 @@ run:BindToRenderStep("Odyssey",Enum.RenderPriority.Camera.Value+1,function(dt)
     if size.X < 2 or size.Y < 2 then return end
     camera.CameraType = Enum.CameraType.Scriptable
     camera.FieldOfView = 34
-    if not profile.running then hub.update(camera,dt) return end
+    if not profile.running then if not cover.update(camera,dt) then hub.update(camera,dt) end return end
+    animateDrops(os.clock())
     for _,entry in walkers do
         if entry.start then
             local t=math.min(1,(os.clock()-entry.start)/.26)
@@ -480,23 +669,25 @@ run:BindToRenderStep("Odyssey",Enum.RenderPriority.Camera.Value+1,function(dt)
         end
     end
     if warned and os.clock()>warned then warned=nil refresh() end
-    local available = math.max(100,size.Y-172)
+    local available = math.max(100,size.Y-196)
     local distance = math.max(43*size.Y/size.X,24*size.Y/available+4)/math.tan(math.rad(17))
+    if stage and stage.boss and stage.boss.active then distance*=1.12 end
     local focus = hero:GetPivot().Position*V(.14,0,1)+V(3,0,-3)
     local lighting=game:GetService("Lighting")
     lighting.FogStart,lighting.FogEnd=distance+18,distance+58
     local base = CFrame.lookAt(focus+Art.cameraOffset*distance,focus)
-    camera.CFrame = base*CF(0,-distance*math.tan(math.rad(17))*64/size.Y,0)
+    local shake=if os.clock()<shakeUntil then V(math.sin(os.clock()*71)*.6,math.cos(os.clock()*63)*.4,0) else V()
+    camera.CFrame = base*CF(shake.X,-distance*math.tan(math.rad(17))*64/size.Y+shake.Y,0)
     camera.Focus = CF(focus)
     local hover
     if not busy and (touch or input.MouseEnabled) then
         hover = pick(touch and touchPosition(touch) or input:GetMouseLocation())
-        if not moves[hover] or state.enemies[hover] then hover=nil end
+        if not moves[hover] or (moves[hover]=="attack" and stage.stamina<Journey.attackCost) then hover=nil end
     end
     for id,p in marks do p.Transparency = if id == hover then 0 else .19 end
     for i,dot in dots do
         dot.Transparency = hover and 0 or 1
-        if hover then dot.Position = path(point(state.pos),point(hover),i/11)+V(0,.36,0) end
+        if hover then dot.Position = Motion.path(profile.skins[profile.skin].style,form,state.perks.coffee,point(state.pos),point(hover),i/11)+V(0,.36,0) end
     end
 end)
 print("Pawn Odyssey ready")

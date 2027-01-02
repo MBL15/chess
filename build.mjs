@@ -3,14 +3,15 @@ import { LuauState } from 'luau-web'
 
 const read = p => readFileSync(p, 'utf8')
 const vm = await LuauState.createAsync()
-const modules = ['Rules','Pieces','Session','Hub','Plaza','Art','Workshop','Console','Encounters','Journey','Board']
+const preview = process.argv.includes('--motion-preview')
+const modules = ['Bench','Cover','Lettering','Rules','SkinModels','SkinMotion','Relics','RelicModels','Pieces','Session','Hub','Plaza','Art','Workshop','Console','Encounters','Journey','BiomeScenery','Board','RunMusic']
 const scripts = Object.fromEntries([...modules,'Client','Server'].map(name => {
-  const src = read('src/'+name+'.luau')
+  const src = read(preview && name==='Client' ? 'test-motion.luau' : 'src/'+name+'.luau')
   vm.loadstring(src,name,true)
   return [name,src]
 }))
-const domain = ['Rules','Session','Encounters','Journey'].map(key=>'local '+key+' = (function()\n'+scripts[key]+'\nend)()\n').join('')
-const [board] = await vm.loadstring(domain+'Encounters=Encounters(Rules)\nJourney=Journey(Rules,Encounters)\n'+read('test.luau'),'tests',true)()
+const domain = ['Rules','Session','Relics','Encounters','Journey'].map(key=>'local '+key+' = (function()\n'+scripts[key]+'\nend)()\n').join('')
+const [board] = await vm.loadstring(domain+'Encounters=Encounters(Rules)\nJourney=Journey(Rules,Encounters,Relics)\n'+read('test.luau'),'tests',true)()
 vm.destroy()
 console.log('Luau compiled, movement tests passed')
 
@@ -54,7 +55,8 @@ const server = item('ServerScriptService','ServerScriptService','',script('Scrip
 const shared = item('ReplicatedStorage','ReplicatedStorage','',modules.map(name=>script('ModuleScript',name)).join(''))
 const client = item('StarterPlayer','StarterPlayer','',item('StarterPlayerScripts','StarterPlayerScripts','',script('LocalScript','Client')))
 if (!process.argv.includes('--test')) {
+  const lighting = item('Lighting','Lighting','<token name="Technology">3</token>')
   const chat = item('Chat','Chat','<bool name="LoadDefaultChat">false</bool>')
-  writeFileSync('PawnOdyssey-7777.rbxlx','<roblox version="4"><External>null</External><External>nil</External>'+world+server+shared+client+chat+'</roblox>')
+  writeFileSync(preview ? 'Motion-Preview.rbxlx' : 'PawnOdyssey-7777.rbxlx','<roblox version="4"><External>null</External><External>nil</External>'+lighting+world+server+shared+client+chat+'</roblox>')
 }
 

@@ -18,7 +18,7 @@ return function(point)
         p.Parent=parent
         return p
     end
-    local function draw(id,ch)
+    local function draw(id,ch,seed)
         local cell=Instance.new("Folder",tiles)
         cell.Name=ch
         local base=CF(point(id))
@@ -27,9 +27,27 @@ return function(point)
             for _,x in {-2,2} do part(cell,base*CF(x,-1,0),V(.18,.18,5.8),brass) end
             return cell
         end
+        local d=math.floor((id-1)/7)
+        local bId=Rules.biome(d,seed).id
+        local safe=Rules.biomeRowSafe(d)
+        local darkGlass=bId=="lightOnly" and not safe and Rules.isDark(id) and ch~="_" and ch~="#" and ch~="B" and ch~="=" and ch~="K" and ch~="G"
+        if darkGlass then
+            local plate=part(cell,base*CF(0,-.2,0),V(5.86,.4,5.86),rgb(22,18,28),Enum.Material.Glass)
+            plate.Transparency=.22
+            for _,angle in {-1,1} do
+                part(cell,base*CF(0,.05,0)*R(0,angle*.785,0),V(4.2,.08,.24),rgb(168,72,196),Enum.Material.Neon)
+            end
+            return cell
+        end
         part(cell,base*CF(0,-1.65,0),V(5.92,2.4,5.92),rgb(43,38,33),Enum.Material.CorrodedMetal)
-        local color=id%2==0 and rgb(71,85,74) or rgb(223,190,144)
-        part(cell,base*CF(0,-.25,0),V(5.94,.5,5.94),color,Enum.Material.Wood)
+        local color=id%2==0 and rgb(51,88,63) or rgb(220,181,124)
+        part(cell,base*CF(0,-.32,0),V(5.94,.37,5.94),color:Lerp(brass,.28),Enum.Material.Wood)
+        part(cell,base*CF(0,-.08,0),V(5.77,.16,5.77),color,Enum.Material.Wood)
+        if bId=="molten" and not safe and ch=="." then
+            for _,side in {-1,1} do
+                part(cell,base*CF(0,.02,side*2.72),V(5.7,.06,.24),rgb(226,108,42),Enum.Material.Neon)
+            end
+        end
         if ch=="!" then
             local trap=part(cell,base*CF(0,.09,0)*R(0,0,math.pi/2),V(.18,5,5),Art.signal,Enum.Material.Neon)
             trap.Shape=Enum.PartType.Cylinder
@@ -39,8 +57,12 @@ return function(point)
         elseif ch=="G" then
             part(cell,base*CF(0,.08,0),V(5.95,.16,5.95),Art.bone,Enum.Material.Neon)
         elseif ch=="#" then
-            part(cell,base*CF(0,.84,0),V(5.65,1.68,5.65),rgb(70,62,54),Enum.Material.CorrodedMetal)
-            part(cell,base*CF(0,1.75,0),V(4.75,.2,4.75),ink)
+            part(cell,base*CF(0,.84,0),V(5.65,1.68,5.65),rgb(81,47,29),Enum.Material.Wood)
+            part(cell,base*CF(0,1.75,0),V(4.75,.2,4.75),brass)
+            part(cell,base*CF(0,1.90,0),V(4.45,.14,4.45),ink)
+            if bId=="shifting" and not safe then
+                part(cell,base*CF(0,.85,0),V(5.82,.26,5.82),rgb(245,172,72),Enum.Material.Neon)
+            end
         elseif ch=="K" then
             part(cell,base*CF(0,.1,0),V(4,.25,4),ink)
             part(cell,base*CF(0,.27,0),V(3.4,.15,3.4),light,Enum.Material.Neon)
@@ -65,64 +87,59 @@ return function(point)
     local makePiece=require(shared.Pieces)
     local tween=game:GetService("TweenService")
     local debris=game:GetService("Debris")
-    local rails,gears={},{}
+    local rails,watchers={},{}
+    local updateScenery,animateScenery=require(shared:WaitForChild("BiomeScenery"))(tiles,Rules)
     local function slide(cell,rise)
         for _,p in cell:GetChildren() do
             local home=p.CFrame
             local low=home-V(0,9,0)
             if rise then p.CFrame=low end
-            tween:Create(p,TweenInfo.new(.37,Enum.EasingStyle.Quad,
+            tween:Create(p,TweenInfo.new(.37,Enum.EasingStyle.Cubic,
                 rise and Enum.EasingDirection.Out or Enum.EasingDirection.In),
                 {CFrame=rise and home or low}):Play()
         end
         if not rise then debris:AddItem(cell,.4) end
     end
-    local function rail(d)
+    local function rail(d,seed)
         local m=Instance.new("Model",tiles)
         local base=CF(0,0,-6*d)
+        part(m,base*CF(0,-9,0),V(120,1,6),rgb(42,27,20),Enum.Material.Wood)
         local accent=brass:Lerp(Art.bone,math.floor(d/777)/10)
-        local lampColor=({brass,Art.signal,light,Art.bone})[math.floor(d/777)%4+1]
+        local bId=Rules.biome(d,seed).id
         for _,side in {-1,1} do
             local edge=base*CF(side*22,-1.7,0)
             part(m,edge,V(2,3.3,6),ink)
-            part(m,edge*CF(0,1.71,0),V(.22,.15,6),accent)
-            part(m,edge*CF(side*14,-2,0),V(26,1,6),rgb(76,46,31),Enum.Material.Wood)
+            part(m,edge*CF(0,1.71,0),V(.22,.15,6),bId=="overdrive" and light or accent,bId=="overdrive" and Enum.Material.Neon or nil)
+
             if d%5==0 then
                 part(m,edge*CF(0,1.8,0),V(1.7,.2,.4),d%25==0 and light or accent,Enum.Material.Neon)
             end
         end
-        local wall=base*CF(-39,2,0)
-        part(m,wall,V(2,48,6),rgb(48,44,36),Enum.Material.CorrodedMetal)
-        for _,h in {0,3,11} do
-            part(m,wall*CF(1.6,h,0)*R(0,math.pi/2,0),V(6,1,1),brass).Shape=Enum.PartType.Cylinder
-        end
         if d%5==0 then
-            part(m,wall*CF(3,4,0),V(2,32,1.5),ink)
-            local bulb=part(m,wall*CF(4.2,3,0),V(.5,5,.65),lampColor,Enum.Material.Neon)
-            local glow=Instance.new("PointLight",bulb)
-            glow.Range,glow.Brightness,glow.Color=24,2,lampColor
             local source=part(m,base*CF(0,18,0),V(1,1,1),ink)
             source.Transparency=1
             local key=Instance.new("PointLight",source)
-            key.Brightness,key.Range,key.Color=1.65+d/10500,39,accent:Lerp(Color3.new(1,1,1),.48)
-            local gear=Instance.new("Model",m)
-            local hub=base*CF(28,-.85,0)
-            gear.WorldPivot=hub
-            for i=0,11 do
-                part(gear,hub*R(0,i*math.pi/6,0)*CF(0,0,3.3),V(.92,.8,1.3),brass)
-            end
-            for i,radius in {6.5,4.9,1.8} do
-                part(gear,hub*CF(0,.16*i,0)*R(0,0,math.pi/2),V(.9,radius,radius),i==2 and ink or brass).Shape=Enum.PartType.Cylinder
-            end
-            gears[d]=gear
+            key.Brightness,key.Range,key.Color=1.04,36,accent:Lerp(Color3.new(1,1,1),.48)
         end
-        if d>0 and (d%50==0 or d%777==0) then
-            local boss=d%777==0
-            local npc=makePiece(boss and 3 or 4,boss)
+        local isWatchman=d==41 or (d%777==0 and d<7777)
+        if d>0 and (isWatchman or d%50==0) then
+            local boss=isWatchman
+            local npc=makePiece(boss and 3 or 4,boss,nil,boss)
             npc.Parent=m
-            npc:ScaleTo(boss and 2.4 or 1.35)
-            npc:PivotTo(base*CF(-27,-1,0))
+            npc:ScaleTo(boss and 1.55 or 1.35)
+            local home=base*CF(-27,-1,0)
+            npc:PivotTo(home)
             part(m,base*CF(-27,-1.3,0),V(8,.6,6),boss and Art.signal or light,Enum.Material.Neon)
+            if boss then
+                local total=d==41 and 2 or 3
+                local lamps={}
+                for i=1,total do
+                    local lamp=part(m,base*CF(-22.8,1.2+(i-1)*1.4,0),V(.55,.9,.9),Art.signal,Enum.Material.Neon)
+                    lamp.Shape=Enum.PartType.Ball
+                    lamps[i]=lamp
+                end
+                watchers[d]={model=npc,lamps=lamps,home=home,currentCF=home,targetCF=home,total=total,charging=false}
+            end
         end
         if d==7777 then
             for _,side in {-1,1} do
@@ -132,18 +149,66 @@ return function(point)
         end
         return m
     end
-    game:GetService("RunService").RenderStepped:Connect(function()
-        local angle=os.clock()*.45
-        for d,gear in gears do
-            gear:PivotTo(CF(28,-.85,-6*d)*R(0,angle,0))
+    local runService=game:GetService("RunService")
+    local function chargeWatchman(bridge,strike,heroModel)
+        local w=watchers[bridge]
+        if not w or not strike then return end
+        local origin=point(strike.from)
+        local target=point(strike.to)
+        local delta=target-origin
+        local flat=V(delta.X,0,delta.Z)
+        local unit=flat.Magnitude>.01 and flat.Unit or V(0,0,1)
+        local face=CFrame.lookAt(origin,origin+unit)*R(0,math.pi,0)
+        local len=math.max(1,flat.Magnitude)
+        local flash=part(tiles,CFrame.lookAt((origin+target)*.5+V(0,1.2,0),target+V(0,1.2,0)),V(2.2,1.2,len),rgb(255,118,92),Enum.Material.Neon)
+        flash.Transparency=.2
+        tween:Create(flash,TweenInfo.new(.36,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),
+            {Transparency=1,Size=V(.15,.15,len)}):Play()
+        debris:AddItem(flash,.4)
+        w.charging=true
+        local start=os.clock()
+        repeat
+            runService.RenderStepped:Wait()
+            local t=math.min(1,(os.clock()-start)/.42)
+            local swing=math.sin(t*math.pi)
+            local pos=origin:Lerp(target,swing*.9)+V(0,swing*.9,0)
+            w.model:PivotTo(CFrame.lookAt(pos,pos+unit)*R(0,math.pi,0)*R(-swing*.22,0,0))
+            if t>.5 and heroModel then
+                local recoil=math.sin((t-.5)*math.pi*2)
+                heroModel:PivotTo(CF(target+unit*recoil*1.3)*CFrame.Angles(0,0,recoil*.42))
+            end
+        until t>=1
+        if heroModel then heroModel:PivotTo(CF(target)) end
+        w.currentCF=face
+        w.charging=false
+    end
+    runService.RenderStepped:Connect(function(dt)
+        animateScenery(os.clock())
+        local alpha=math.min(1,dt*8)
+        for _,w in watchers do
+            if w.charging then continue end
+            local dist=(w.currentCF.Position-w.targetCF.Position).Magnitude
+            w.currentCF=w.currentCF:Lerp(w.targetCF,alpha)
+            local hop=dist>.15 and math.abs(math.sin(os.clock()*16))*math.min(.45,dist*.08) or 0
+            w.model:PivotTo(w.currentCF+V(0,hop,0))
         end
     end)
-    local previous
-    return function(state)
+    local previous,lastSeed
+    local floor=part(tiles,CF(0,-11,0),V(220,1,450),rgb(39,26,20),Enum.Material.Wood)
+    return function(state,boss)
+        floor.Position=point(state.pos)-V(0,11,0)
+        if state.seed~=lastSeed then
+            for d,m in rails do m:Destroy() rails[d]=nil end
+            table.clear(watchers)
+            for id,c in cells do c:Destroy() cells[id]=nil end
+            previous=nil
+            lastSeed=state.seed
+        end
         local first,last=state.offset,state.offset+#state.rows-1
+        updateScenery(first,last,state.seed)
         for d,m in rails do
             if d<first or d>last then
-                gears[d]=nil
+                watchers[d]=nil
                 m:Destroy()
                 rails[d]=nil
                 for id=d*7+1,d*7+7 do
@@ -153,7 +218,7 @@ return function(point)
             end
         end
         for d=first,last do
-            if not rails[d] then rails[d]=rail(d) end
+            if not rails[d] then rails[d]=rail(d,state.seed) end
             for id=d*7+1,d*7+7 do
                 local ch=Rules.at(state,id)
                 local old=cells[id]
@@ -161,11 +226,31 @@ return function(point)
                     if old then
                         if ch=="_" then slide(old,false) else old:Destroy() end
                     end
-                    cells[id]=draw(id,ch)
+                    cells[id]=draw(id,ch,state.seed)
                     if previous and d>previous or ch=="=" and old then slide(cells[id],true) end
                 end
             end
         end
+        local activeBridge=boss and boss.bridge
+        local heroPos=point(state.pos)
+        for d,w in watchers do
+            if d==activeBridge and boss then
+                local done=math.max(0,(boss.total or w.total)-(boss.left or 0))
+                for i,lamp in w.lamps do lamp.Color=i<=done and light or Art.signal end
+                if boss.active and boss.pos then
+                    local bPos=point(boss.pos)
+                    local look=V(heroPos.X,0,heroPos.Z)
+                    w.targetCF=if (look-bPos).Magnitude>.01 then CFrame.lookAt(bPos,look)*R(0,math.pi,0) else CF(bPos)
+                elseif boss.shutdown then
+                    for _,lamp in w.lamps do lamp.Color=light end
+                    w.targetCF=w.home*CF(0,-1.2,0)*R(.32,.2,0)
+                else
+                    w.targetCF=w.home
+                end
+            else
+                w.targetCF=w.home
+            end
+        end
         previous=last
-    end
+    end,chargeWatchman
 end

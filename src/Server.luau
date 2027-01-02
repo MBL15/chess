@@ -2,7 +2,7 @@ local players=game:GetService("Players")
 players.CharacterAutoLoads=false
 local shared=game:GetService("ReplicatedStorage")
 local Rules=require(shared.Rules)
-local Journey=require(shared.Journey)(Rules,require(shared.Encounters)(Rules))
+local Journey=require(shared.Journey)(Rules,require(shared.Encounters)(Rules),require(shared.Relics))
 local store
 if not game:GetService("RunService"):IsStudio() then
     store=game:GetService("DataStoreService"):GetDataStore("OdysseySteps_v1")
@@ -74,10 +74,10 @@ rpc.OnServerInvoke=function(player,action,a,b)
     local g=data.game
     data.total=g.total
     if g.done then task.spawn(save,player,data) end
-    return {result=result,rows=g.state.rows,pos=g.state.pos,steps=g.steps,perks=g.perks,
+    return {bag=g.bag,drops=g.drops,pickup=g.pickup,result=result,rows=g.state.rows,pos=g.state.pos,steps=g.steps,perks=g.perks,
         total=g.total,coins=g.coins,offset=g.state.offset,limit=g.state.limit,
         unlock=g.unlock,furthest=g.furthest,travellers=g.travellers,
-        health=g.health,attacker=action=="move" and g.attacker or nil,
-        lock=g.lock,title=g.title,offer=g.offer,front=g.front,best=g.best,practice=g.practice}
+        health=g.health,stamina=g.stamina,boss=g.boss,attacker=action=="move" and g.attacker or nil,
+        lock=g.lock,title=g.title,biome=g.biome,seed=g.seed,offer=g.offer,front=g.front,best=g.best,practice=g.practice}
 end
 rpc.Parent=shared

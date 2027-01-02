@@ -1,10 +1,10 @@
 local Session = {}
 Session.__index = Session
 Session.skins = {
-    {name="Фарфор", price=0, color=0xfff4ce},
-    {name="Мята", price=10, color=0x95bda5},
-    {name="Коралл", price=20, color=0xce9277},
-    {name="Сирень", price=30, color=0xb3a5bd},
+    {name="Фарфор", style="classic", price=0, color=0xfff4ce},
+    {name="Мята", style="garden", price=10, color=0x95bda5},
+    {name="Коралл", style="diver", price=20, color=0xce9277},
+    {name="Сирень", style="astral", price=30, color=0xb3a5bd},
 }
 
 function Session.new()
@@ -55,7 +55,7 @@ function Session:finish(result,steps)
         return "7777 шагов пройдено. Ты достиг Рая!"
     elseif result == "death" then
         self.deaths += 1
-        return "Пешка выбыла. Добро пожаловать обратно!"
+        return "Забег окончен. Ходов — "..steps
     end
     return "Забег прерван"
 end

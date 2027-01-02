@@ -3,7 +3,7 @@ local V,CF,R,rgb=Vector3.new,CFrame.new,CFrame.Angles,Color3.fromRGB
 local metal,wood,rust=Enum.Material.Metal,Enum.Material.Wood,Enum.Material.CorrodedMetal
 local neon=Enum.Material.Neon
 local iron,black,copper=rgb(64,63,54),rgb(23,23,20),rgb(139,84,48)
-local red,amber=rgb(203,30,12),rgb(255,176,90)
+local red,amber=rgb(199,130,57),rgb(255,176,90)
 local barrel=R(0,0,math.pi/2)
 local toward=R(0,math.pi/2,0)
 
@@ -67,7 +67,7 @@ local function room(origin,w,d)
         end
     end
     -- Machinery behind the workbench, grazing red light on the pipes.
-    part(CF(0,5,-39),V(200,100,2),rgb(58,62,54),Enum.Material.Concrete)
+    part(CF(0,5,-39),V(200,100,2),rgb(27,53,44),Enum.Material.Concrete)
     for i=-9,9 do
         part(CF(i*7,8,-37.4),V(.46,45,.8),iron,rust)
     end
@@ -87,7 +87,7 @@ local function room(origin,w,d)
             part(panel*CF(i,-1.44,1.77),V(.5,.44,.28),i%3==0 and red or copper,i%3==0 and neon or metal)
         end
         local strip=part(CF(17*s,1.8,-29),V(8,.42,.42),red,neon)
-        lamp(strip,red,2.2,14)
+        lamp(strip,red,.65,14)
         wire(V(0,17,-37),V(x,12,-30),6,.22)
         wire(V(x,14,-30),V(43*s,21,-24),11,.37)
         -- Suspended enamel lamps flanking the table.
@@ -98,7 +98,7 @@ local function room(origin,w,d)
             disc(light*CF(0,1.06-j*.36,0)*barrel,.4,2.5+j*.87,iron)
         end
         local bulb=disc(light*CF(0,-.55,0)*barrel,.32,5.48,amber,neon)
-        lamp(bulb,amber,2,21)
+        lamp(bulb,amber,1,21)
         -- Spare cogs and cable loops on the table.
         for n=1,3 do
             local hub=CF((24+n*2)*s,-2.85,5+n*3)
@@ -118,7 +118,7 @@ local function room(origin,w,d)
     local key=Instance.new("SpotLight")
     key.Face=Enum.NormalId.Bottom
     key.Color=rgb(255,218,162)
-    key.Range,key.Angle,key.Brightness=52,107,3.6
+    key.Range,key.Angle,key.Brightness=52,107,1.6
     key.Shadows=true
     key.Parent=fixture
     local bounce=part(CF(7,11,14),V(1,1,1),black)

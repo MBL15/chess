@@ -1,6 +1,6 @@
 -- Local scenery for the floating chess courtyard.
 local V,CF,R = Vector3.new,CFrame.new,CFrame.Angles
-local navy,cream,gold,teal,rose = 0x393631,0xdec399,0xb18a54,0x505c4e,0x672c20
+local navy,cream,gold,teal,rose = 0x462c21,0xe6c58c,0xd39849,0x365947,0x762923
 local function build(origin)
     local model = Instance.new("Model")
     model.Name = "Королевская площадь"
@@ -11,7 +11,7 @@ local function build(origin)
         p.Size = V(w,h,d)
         p.CFrame = CF(origin+V(x,y,z))*(rotation or CF())
         p.Shape = shape or Enum.PartType.Block
-        p.Material = if c==gold then Enum.Material.Metal elseif c==navy then Enum.Material.Slate
+        p.Material = if c==gold then Enum.Material.Metal elseif c==navy then Enum.Material.Wood
             elseif c==rose then Enum.Material.WoodPlanks else Enum.Material.Wood
         p.Parent = model
         return p
@@ -91,7 +91,34 @@ local function build(origin)
         part(5.1*math.sin(a),5+5.1*math.cos(a),-11.2,1.26,.85,.85,i%2==0 and gold or navy,R(0,0,-a))
         part(3.96*math.sin(a),5+3.96*math.cos(a),-10.9,.2,i%2==0 and .86 or .35,.12,navy,R(0,0,-a))
     end
-    part(-1,5.78,-10.65,.42,3,.2,navy,R(0,0,.91))
+    -- Ten brass studs for the guards, plus a separate mark at the final gate.
+    local studs={}
+    for i=1,11 do
+        local a=math.rad(-150+(i-1)*30)
+        local x,y=2.98*math.sin(a),5+2.98*math.cos(a)
+        ball(x,y,-10.8,i==11 and .72 or .55,navy)
+        studs[i]=ball(x,y,-10.66,i==11 and .56 or .39,gold)
+    end
+    local function setRecord(total)
+        for i,stud in studs do
+            local passed=total>=math.min(i*777,7777)
+            stud.Material=passed and Enum.Material.Neon or Enum.Material.Metal
+            stud.Color=Color3.fromHex(passed and "ffb348" or "735335")
+        end
+    end
+    -- The knight's spring sits on a bolted wooden test stand.
+    disc(12,.22,-3,5,.44,navy)
+    disc(12,.51,-3,4.45,.18,gold)
+    for i=0,3 do
+        local a=i*math.pi/2
+        disc(12+1.96*math.cos(a),.67,-3+1.96*math.sin(a),.28,.16,navy)
+    end
+    local coils={}
+    for i=1,24 do
+        local a=(i-.5)*math.pi/4
+        coils[i]=part(12+math.cos(a),1,-3+math.sin(a),.19,.19,.84,gold,R(0,-a,0))
+    end
+    local pad=disc(12,2,-3,3.55,.22,rose)
     local hand=part(0,6.6,-10.5,.23,3.9,.15,rose)
     ball(0,5,-10.25,.84,gold)
     -- Striped market stand and counter
@@ -118,8 +145,18 @@ local function build(origin)
         part(2.9*math.sin(a),.21,6+2.9*math.cos(a),.47,.07,.47,gold,R(0,a+.785,0))
     end
     model.Parent=workspace
-    return model,function(now)
+    local function tick(now)
+        local height=1.15-.38*math.cos(now*3)
+        for i,coil in coils do
+            local a=(i-.5)*math.pi/4
+            coil.CFrame=CF(origin+V(12+math.cos(a),.6+height*(i-.5)/24,-3+math.sin(a)))
+                *R(0,-a,0)*R(-math.atan(height/(24*.765)),0,0)
+        end
+        pad.Position=origin+V(12,.6+height,-3)
+
         hand.CFrame=CF(origin+V(0,5,-10.5))*R(0,0,-math.floor(now)*math.pi/30)*CF(0,1.53,0)
+        return .71+height
     end
+    return model,tick,setRecord
 end
 return build

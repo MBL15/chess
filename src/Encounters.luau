@@ -2,29 +2,29 @@
 return function(Rules)
     local Encounters={}
     Encounters.cast={
-        {name="Пешка-почтальон",line="Письмо из Рая. Адресовано пешке, которая ещё жива. Подходишь.",
-            reply="В конверте предохранитель. Один раз спасёт от ловушки.",
-            inspect="Сумка набита уведомлениями о просроченных ходах. Выглядит уставшей, но опасной не кажется.",
-            hostileLine="Почту отменили. Теперь разношу только диагональные удары.",
-            hostileInspect="Атакует на 1 клетку по диагонали вперёд (к тебе). После выпада отдыхает 2 хода (Z 2 → Z 1).",
+        {name="Пешка-почтальон",line="Тебе письмо. Тут на обороте карандашом написано «Вскрыть до первой ловушки».",
+            reply="Внутри предохранитель. Сгорит вместо тебя.",
+            inspect="На сумке четыре раза зачёркнут один и тот же адрес. Последняя строчка — D0.",
+            hostileLine="Стой. У меня приказ никого не пускать за этот ряд.",
+            hostileInspect="Бьёт наискосок на клетку в твою сторону. Потом два хода отдыхает.",
             voice=2.1,gift="shield"},
-        {name="Конь-ревизор",line="Меня послали проверить пропасти. Уже две проверил. Обе глубокие.",
-            reply="Держи кофе. Теперь пешка перепрыгнет один провал.",
-            inspect="В руках линейка с одним делением: «буква Г». В пропасть не смотрит, боится свалиться.",
-            hostileLine="Акт о твоём нарушении подписан. Захожу с фланга буквой Г.",
-            hostileInspect="Прыгает буквой Г через любые преграды. После выпада отдыхает 2 хода (Z 2 → Z 1).",
+        {name="Конь-ревизор",line="Подержи кружку. Я с ней уже второй раз мимо клетки приземляюсь.",
+            reply="Допивай. Теперь пешкой можно перескочить через дыру в одну клетку.",
+            inspect="Кружка привязана к седлу шнурком. Кофе остался на самом дне.",
+            hostileLine="Отойди, я уже оттолкнулся!",
+            hostileInspect="Прыгает буквой Г через препятствия. Между прыжками у тебя два хода.",
             voice=1.65,gift="coffee"},
-        {name="Ладья-механик",line="Слышишь скрип? Это мои тормоза. Вчера я их изобрела. Сегодня попробую.",
-            reply="Поставлю комплект и тебе. Ладью можно остановить раньше.",
-            inspect="Пахнет машинным маслом и сомнительной гарантией. Колёса прикручены на честное слово.",
-            hostileLine="Тормоза отказали. Перехожу в режим тарана по прямой.",
-            hostileInspect="Бьёт по прямой до 3 клеток в любую сторону. После выпада отдыхает 2 хода (Z 2 → Z 1).",
+        {name="Ладья-механик",line="Далеко тебя в прошлый раз унесло? Покажи колёса.",
+            reply="Подтянула трос. Теперь ладью можно остановить на любой клетке по пути.",
+            inspect="На боку мелом нарисована ладья. Рядом — стена. Между ними нет зазора.",
+            hostileLine="С дороги! Трос лопнул!",
+            hostileInspect="Бьёт по прямой на три клетки. Два хода уходит на разгон.",
             voice=1.05,gift="brakes"},
-        {name="Слон-реставратор",line="Вчера склеил трещину на полу. Сегодня она привела семью.",
-            reply="Возьми заклёпки. Хрупкие плиты под тобой больше не рухнут.",
-            inspect="Весь в эпоксидном клее и обломках плитки. Бормочет про несанкционированные диагонали.",
-            hostileLine="Ты пошёл не по той диагонали. Сейчас всё переклею обратно.",
-            hostileInspect="Бьёт по диагонали до 3 клеток. После выпада отдыхает 2 хода (Z 2 → Z 1).",
+        {name="Слон-реставратор",line="Осторожно, я эту плитку только положил. Обойди по краю, ладно?",
+            reply="Вот, вбей по углам. С этими заклёпками плиты под тобой больше не крошатся.",
+            inspect="Под мышкой у него осколок с половиной буквы D.",
+            hostileLine="Я же просил по краю.",
+            hostileInspect="Бьёт по диагонали на три клетки. После удара два хода отдыхает.",
             voice=1.85,gift="repair"},
     }
 
@@ -62,8 +62,9 @@ return function(Rules)
             else
                 local dirs=if npc.kind==3 then {{1,0},{-1,0},{0,1},{0,-1}}
                     else {{1,1},{1,-1},{-1,1},{-1,-1}}
+                local range=(state.biomeActive and Rules.biome(y-1,state.seed).id=="overdrive" and not Rules.biomeRowSafe(y-1)) and 5 or Rules.slideRange
                 for _,dir in dirs do
-                    for step=1,Rules.slideRange do
+                    for step=1,range do
                         if not aim(x+step*dir[1],y+step*dir[2]) then break end
                     end
                 end
@@ -72,17 +73,32 @@ return function(Rules)
         return cells
     end
 
-    -- Three short lanes per checkpoint, always outside the guaranteed path.
+    -- Opening stretch keeps two encounters; later checkpoints spawn one per 25 rows.
     local function lane(seed,d)
         local n=d%25
         local stop=if n>=2 and n<=5 then 5 elseif n>=10 and n<=13 then 13
             elseif n>=17 and n<=20 then 20 else nil
         if not stop then return end
+        local seg=math.floor(d/25)
+        if seg==0 then
+            if stop==20 then return end
+        elseif seg==1 then
+            local picked=({5,20})[(seed+seg)%2+1]
+            if stop~=picked then return end
+        else
+            local picked=({5,13,20})[(seed+seg)%3+1]
+            if stop~=picked then return end
+        end
         local origin=d-n+stop
-        if origin%777<=3 or origin%777==776 then return end
+        if origin%777>=773 or origin%777<=3 then return end
         local side=(seed+math.floor((origin-1)/5))%2==0 and -1 or 1
-        return 4+side,origin
+        local file=4+side
+        if Rules.biome(origin,seed).id=="lightOnly" and (origin*7+file)%2==0 then
+            file=side==-1 and 2 or 6
+        end
+        return file,origin
     end
+    Encounters.lane=lane
 
     function Encounters.reserve(seed,d,line)
         local file=lane(seed,d)
@@ -100,7 +116,7 @@ return function(Rules)
                     npc.cooldown-=1
                 elseif advance and y>s.offset+1 and y-1>npc.origin-3 and not Encounters.near(s.pos,npc.pos) then
                     local nextId=Rules.id(x,y-1)
-                    if nextId~=s.pos and Rules.at(s,nextId)=="." then npc.pos=nextId end
+                    if nextId~=s.pos and Rules.at(s,nextId)=="." and Rules.floor(x,y-1,s) then npc.pos=nextId end
                 end
                 active[npc.origin]=npc
             end
@@ -112,7 +128,7 @@ return function(Rules)
             local npc=active[d]
             if not npc and d>game.front then
                 local kind=1+(seed+math.floor(d/25)*3+(d%25==5 and 0 or d%25==13 and 1 or 2))%4
-                local hostile=d%25==13 or (d%25==20 and (seed+math.floor(d/25))%3==0)
+                local hostile=d%25==13 or (d%25==20 and (seed+math.floor(d/25))%2==0)
                 npc={origin=d,pos=Rules.id(file,d+1),kind=kind,hostile=hostile,cooldown=0}
             end
             if npc then
@@ -122,9 +138,9 @@ return function(Rules)
         end
     end
 
-    function Encounters.resolve(game,id,talk,from)
+    function Encounters.resolve(game,id,talk,capture)
         for i,npc in game.travellers do
-            if npc.pos~=id or not Encounters.near(from or game.state.pos,id) then continue end
+            if npc.pos~=id or (not capture and not Encounters.near(game.state.pos,id)) then continue end
             if talk and npc.hostile then return end
             game.met[npc.origin]=true
             game.state.enemies[id]=nil

@@ -1,4 +1,5 @@
 local shared = game:GetService("ReplicatedStorage")
+local Motion = require(shared:WaitForChild("SkinMotion"))
 local makePiece = require(shared:WaitForChild("Pieces"))
 local build = require(shared:WaitForChild("Plaza"))
 local input = game:GetService("UserInputService")
@@ -7,9 +8,9 @@ local origin = V(180,0,0)
 local Art=require(shared:WaitForChild("Art"))
 local UI=require(shared:WaitForChild("Console"))
 local stations = {
-    {title="В забег",pos=V(0,10,-10),stop=V(0,0,-9)},
+    {title="Играть",pos=V(0,10,-10),stop=V(0,0,-9)},
     {title="Лавка",pos=V(-13,9,-3),stop=V(-13,0,2),npc=4,base=V(-12,0,-3)},
-    {title="Задание",pos=V(12,7,-3),stop=V(12,0,1),npc=2,base=V(12,0,-3)},
+    {title="Задание",pos=V(12,8.5,-3),stop=V(12,0,1),npc=2,base=V(12,0,-3)},
     {title="Рекорды",pos=V(10,1,14),stop=V(8,0,8),npc=3,base=V(8.7,3.2,12)},
 }
 local function color(item)
@@ -17,20 +18,22 @@ local function color(item)
 end
 
 return function(gui,profile,startRun)
-    local _,clock = build(origin)
+    local _,clock,setRecord = build(origin)
     local root = Instance.new("Frame")
     root.BackgroundTransparency = 1
     root.Size = UDim2.fromScale(1,1)
     root.Parent = gui
     local wallet,tip,strip=UI.lobby(root)
     local avatar,location,dest,pending,dialog,flashUntil
+    local fromMenu=false
     local function equip()
-        wallet.Text = string.format("%04d",profile.coins)
+        wallet.Text = tostring(profile.coins)
         if avatar then avatar:Destroy() end
-        avatar = makePiece(1,false,color(profile.skins[profile.skin]))
+        avatar = makePiece(1,false,nil,nil,profile.skins[profile.skin])
     end
     local function close()
         if dialog then dialog:Destroy() dialog=nil end
+        wallet.Parent.Visible=true
         strip.Visible=true
         for _,s in stations do s.button.Visible=true end
     end
@@ -45,18 +48,19 @@ return function(gui,profile,startRun)
         end
         strip.Visible=false
         for _,s in stations do s.button.Visible=false end
+        local backText=fromMenu and "К меню" or "На площадь"
         if index==3 then
             local messages={
-                new="Я высоты боюсь. Прыгни конём и дойди до механика за один забег. Вернёшься — дам 15 монет!",
+                new="Я с этой пружиной уже влетел в часы. Прыгни конём и дойди до механика за один забег. Дам 15 монет.",
                 active="Задание принято! Сделай ход конём и дойди до механика. Награда — 15 монет.",
-                ready="Ты долетел! Я почти не зажмурился. Забирай свои 15 монет.",
-                done="Спасибо за испытание пружины! Я пока потренируюсь на ковре.",
+                ready="Ну как, в сторону не тянет? Вот твои 15 монет.",
+                done="Теперь моя очередь. Только отойди на пару клеток.",
             }
-            local inspectLine="Пружина скрипит, коленки дрожат. Боится высоты, но всё равно упорно ходит буквой Г."
+            local inspectLine="На последнем витке пружины застряла щепка с циферблата."
             local function knightOptions()
                 local opts={}
                 if profile.quest=="new" then
-                    table.insert(opts,{label="Принять задание",tone="primary",onSelect=function(c)
+                    table.insert(opts,{label="Испытать пружину",tone="primary",onSelect=function(c)
                         profile:talk()
                         equip()
                         c.setTag("ЗАДАНИЕ")
@@ -75,7 +79,7 @@ return function(gui,profile,startRun)
                 table.insert(opts,{label="Осмотреть",tone="muted",onSelect=function(c)
                     c.say(inspectLine)
                 end})
-                table.insert(opts,{label="На площадь",tone="muted",onSelect=close})
+                table.insert(opts,{label=backText,tone="muted",onSelect=close})
                 return opts
             end
             dialog=UI.dialogue(root,{
@@ -90,41 +94,36 @@ return function(gui,profile,startRun)
             })
             return
         end
-        local shop=index==2
-        local title=({"","Лавка Слона","","Ладья-инспектор"})[index]
-        local paper
-        dialog,paper=UI.sheet(root,title,shop and 389 or 296,close)
-        if shop then
-            UI.note(paper,61,28,"Цвет всех фигур   •   "..profile.coins.." монет")
-            for i,item in profile.skins do
-                local owned=profile.owned[i]
-                local text=if profile.skin==i then "Надето" elseif owned then "Надеть"
-                    elseif profile.coins<item.price then "Нужно "..item.price.." монет" else "Купить за "..item.price
-                local canEquip=profile.skin~=i and (owned or profile.coins>=item.price)
-                UI.swatch(paper,i,color(item),item.name,text,canEquip and function()
-                    if profile:equip(i) then equip() show(index) end
-                end or nil)
-            end
-        else
-            UI.note(paper,62,33,"ЖУРНАЛ  /  ТЕКУЩАЯ СМЕНА")
-            UI.note(paper,99,30,("Рубежей ............ %03d"):format(profile.wins))
-            UI.note(paper,133,30,("Смертей ............ %03d"):format(profile.deaths))
-            UI.note(paper,167,30,"Рекорд в ходах ..... "..(profile.best and string.format("%03d",profile.best) or "---"))
+        if index==2 then
+            wallet.Parent.Visible=false
+            dialog=UI.shop(root,profile,color,function(i)
+                if profile:equip(i) then equip() end
+            end,close,backText)
+            return
         end
+        local paper
+        dialog,paper=UI.sheet(root,"Журнал Ладьи",296,close,backText)
+        UI.note(paper,62,33,"За эту смену")
+        UI.stat(paper,1,"Пройдено рубежей",profile.wins)
+        UI.stat(paper,2,"Поражений",profile.deaths)
+        UI.stat(paper,3,"Лучший результат в ходах",profile.best or "—")
     end
     local function go(i)
         if dialog or not root.Visible then return end
         dest,pending=stations[i].stop,i
     end
     for i,s in stations do
-        s.button,s.caption=UI.sign(root,s.title,i==1,function() go(i) end)
+        s.button,s.caption=UI.sign(root,s.title,i,function() go(i) end)
         if s.npc then
             s.figure=makePiece(s.npc)
             s.figure:PivotTo(CF(origin+s.base))
         end
     end
     local hub={}
-    function hub.enter(message)
+    local aim=V(2,3,2)
+    function hub.enter(message,total)
+        fromMenu=false
+        if total then setRecord(total) end
         root.Visible=true
         close()
         location,dest,pending=V(0,0,6),nil,nil
@@ -148,22 +147,32 @@ return function(gui,profile,startRun)
     function hub.update(camera,dt)
         local size=camera.ViewportSize
         local distance=math.max(33*size.Y/size.X,22*size.Y/math.max(120,size.Y-90))/math.tan(math.rad(17))
-        local focus=origin+V(2,3,2)
+        local target=if pending then stations[pending].stop*.44+V(0,3,0) else V(2,3,2)
+        aim=aim:Lerp(target,1-math.exp(-5*dt))
+        local focus=origin+aim
+        local lighting=game:GetService("Lighting")
+        lighting.FogStart,lighting.FogEnd=distance+14,distance+72
         camera.CFrame=CFrame.lookAt(focus+Art.cameraOffset*distance,focus)
         camera.Focus=CF(focus)
         local now=os.clock()
-        clock(now)
-        local width=math.clamp(size.X*.21,70,118)
+        local springHeight=clock(now)
+
         for i,s in stations do
-            local pt=camera:WorldToScreenPoint(origin+s.pos)
-            s.button.Size=UDim2.fromOffset(width,40)
-            s.button.Position=UDim2.fromOffset(pt.X,pt.Y)
+
             if i==3 then
-                s.caption.Text=profile.quest=="ready" and "+15 монет" or s.title
-                s.figure:PivotTo(CF(origin+s.base+V(0,.45*math.abs(math.sin(3*now)),0)))
+                s.caption.Text=profile.quest=="ready" and "Награда +15" or s.title
+                s.figure:PivotTo(CF(origin+s.base+V(0,springHeight,0)))
             end
         end
-        if now>=flashUntil then tip.Text="Выбери вывеску   •   Механик каждые 50 рядов" end
+        for _,i in {2,4} do
+            local s=stations[i]
+            s.figure:PivotTo(CF(origin+s.base)*CFrame.Angles(0,.4+.18*math.sin(now+i),0))
+        end
+        if now>=flashUntil then
+            tip.Text=if profile.quest=="ready" then "Конь ждёт тебя с наградой"
+                elseif profile.quest=="active" then "Прыгни конём и дойди до механика"
+                else "Нажми на часы, чтобы начать"
+        end
         local function axis(a,b)
             return (input:IsKeyDown(a) and 1 or 0)-(input:IsKeyDown(b) and 1 or 0)
         end
@@ -197,9 +206,19 @@ return function(gui,profile,startRun)
             end
         end
         if avatar then
-            local hop=moving and .82*math.abs(math.sin(now*12)) or 0
-            avatar:PivotTo(CF(origin+location+V(0,.19+hop,0))*CFrame.Angles(0,0,hop*.18))
+            local gait=moving and Motion.walk(profile.skins[profile.skin].style,now) or CF()
+            avatar:PivotTo(CF(origin+location+V(0,.19,0))*gait)
         end
     end
+    -- Only expose the existing local navigation. Economy and expedition stay untouched.
+    function hub.open(i)
+        fromMenu=i~=1
+        show(i)
+    end
+    function hub.visible(on)
+        root.Visible=on
+        if not on then fromMenu=false end
+    end
+    function hub.inDialog() return dialog~=nil end
     return hub
 end
