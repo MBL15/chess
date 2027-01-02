@@ -47,7 +47,7 @@ return function(Rules)
                 local id=Rules.id(a,b)
                 if state.enemies[id] then return false end
                 -- A trap already resolves the landing. Never charge twice.
-                if Rules.at(state,id)~="!" then cells[id]=cells[id] or npc.pos end
+                if not Rules.isHazard(Rules.at(state,id)) then cells[id]=cells[id] or npc.pos end
                 return true
             end
             if npc.kind==1 then
@@ -106,17 +106,63 @@ return function(Rules)
         return line:sub(1,file-1).."."..line:sub(file+1)
     end
 
+    function Encounters.spawnAmbush(game,pos,kind)
+        game.ambushSeq=(game.ambushSeq or 0)-1
+        local npc={origin=game.ambushSeq,pos=pos,kind=kind,hostile=true,cooldown=1}
+        table.insert(game.travellers,npc)
+        game.state.enemies[pos]=true
+        return npc
+    end
+
     function Encounters.populate(game,seed,advance)
         local s=game.state
         local active={}
+        local px,py=Rules.xy(s.pos)
+        for _,npc in game.travellers do
+            local _,ny=Rules.xy(npc.pos)
+            if ny>s.offset and ny<=s.offset+#s.rows and not game.met[npc.origin] and not (npc.origin<0 and ny<game.front-5) then
+                s.enemies[npc.pos]=true
+            end
+        end
         for _,npc in game.travellers do
             local x,y=Rules.xy(npc.pos)
-            if y>s.offset and y<=s.offset+#s.rows and not game.met[npc.origin] then
+            if y>s.offset and y<=s.offset+#s.rows and not game.met[npc.origin] and not (npc.origin<0 and y<game.front-5) then
+                if Encounters.near(s.pos,npc.pos) then npc.wasNear=true end
                 if advance and npc.cooldown>0 then
                     npc.cooldown-=1
-                elseif advance and y>s.offset+1 and y-1>npc.origin-3 and not Encounters.near(s.pos,npc.pos) then
+                elseif advance and not npc.hostile and npc.wasNear and npc.origin>=15 and py>y and (seed+npc.origin)%2==1 then
+                    npc.hostile=true
+                    npc.cooldown=1
+                    game.betrayal={pos=npc.pos,name=Encounters.cast[npc.kind].name,kind=npc.kind}
+                elseif advance and npc.hostile and npc.cooldown==0 and not Encounters.near(s.pos,npc.pos) and math.abs(y-py)<=6 then
+                    local curDist=math.abs(x-px)+math.abs(y-py)
+                    local bestDist,bestPos=curDist,nil
+                    for dx=-1,1 do
+                        for dy=-1,1 do
+                            if dx==0 and dy==0 then continue end
+                            local nx,ny=x+dx,y+dy
+                            if ny<=s.offset or ny>s.offset+#s.rows then continue end
+                            if nx==px and ny==py+1 then continue end
+                            if Rules.biome(ny-1,seed).id=="lightOnly" and ny==py+1 and math.abs(nx-px)<=1 then continue end
+                            local nid=Rules.id(nx,ny)
+                            if nid~=s.pos and nid~=s.bossPos and not s.enemies[nid] and Rules.floor(nx,ny,s) and Rules.at(s,nid)=="." then
+                                local dist=math.abs(nx-px)+math.abs(ny-py)
+                                if dist<bestDist then bestDist,bestPos=dist,nid end
+                            end
+                        end
+                    end
+                    if bestPos then
+                        s.enemies[npc.pos]=nil
+                        npc.pos=bestPos
+                        s.enemies[bestPos]=true
+                    end
+                elseif advance and not npc.hostile and y>s.offset+1 and y-1>npc.origin-3 and not Encounters.near(s.pos,npc.pos) then
                     local nextId=Rules.id(x,y-1)
-                    if nextId~=s.pos and Rules.at(s,nextId)=="." and Rules.floor(x,y-1,s) then npc.pos=nextId end
+                    if nextId~=s.pos and not s.enemies[nextId] and Rules.at(s,nextId)=="." and Rules.floor(x,y-1,s) then
+                        s.enemies[npc.pos]=nil
+                        npc.pos=nextId
+                        s.enemies[nextId]=true
+                    end
                 end
                 active[npc.origin]=npc
             end
@@ -132,6 +178,12 @@ return function(Rules)
                 npc={origin=d,pos=Rules.id(file,d+1),kind=kind,hostile=hostile,cooldown=0}
             end
             if npc then
+                table.insert(game.travellers,npc)
+                s.enemies[npc.pos]=true
+            end
+        end
+        for origin,npc in active do
+            if origin<0 then
                 table.insert(game.travellers,npc)
                 s.enemies[npc.pos]=true
             end

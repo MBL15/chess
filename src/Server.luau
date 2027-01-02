@@ -77,7 +77,7 @@ rpc.OnServerInvoke=function(player,action,a,b)
     return {bag=g.bag,drops=g.drops,pickup=g.pickup,result=result,rows=g.state.rows,pos=g.state.pos,steps=g.steps,perks=g.perks,
         total=g.total,coins=g.coins,offset=g.state.offset,limit=g.state.limit,
         unlock=g.unlock,furthest=g.furthest,travellers=g.travellers,
-        health=g.health,stamina=g.stamina,boss=g.boss,attacker=action=="move" and g.attacker or nil,
+        health=g.health,stamina=g.stamina,boss=g.boss,chaos=g.chaos,attacker=action=="move" and g.attacker or nil,
         lock=g.lock,title=g.title,biome=g.biome,seed=g.seed,offer=g.offer,front=g.front,best=g.best,practice=g.practice}
 end
 rpc.Parent=shared

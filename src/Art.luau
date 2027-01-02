@@ -13,9 +13,9 @@ function Art.scenery()
     local lighting=game:GetService("Lighting")
     lighting.ClockTime=0
     lighting.Brightness=.57
-    lighting.ExposureCompensation=-.38
-    lighting.Ambient=rgb(94,85,77)
-    lighting.OutdoorAmbient=rgb(116,108,96)
+    lighting.ExposureCompensation=-.22
+    lighting.Ambient=rgb(112,104,96)
+    lighting.OutdoorAmbient=rgb(134,126,114)
     lighting.GlobalShadows=true
     lighting.FogColor=rgb(24,22,18)
     lighting.FogStart=120
@@ -26,7 +26,7 @@ function Art.scenery()
     grade.TintColor=rgb(255,246,233)
     grade.Parent=lighting
     local bloom=Instance.new("BloomEffect")
-    bloom.Intensity,bloom.Threshold,bloom.Size=.18,1.22,14
+    bloom.Intensity,bloom.Threshold,bloom.Size=.09,1.35,10
     bloom.Parent=lighting
     require(script.Parent:WaitForChild("Workshop"))()
     for _,p in workspace:WaitForChild("Board"):GetChildren() do

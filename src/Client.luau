@@ -28,6 +28,7 @@ end
 local gui = Instance.new("ScreenGui")
 gui.Name = "Movement"
 gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = player:WaitForChild("PlayerGui")
 -- Keep the solo board free of Roblox's chat and player list overlays.
 local starterGui = game:GetService("StarterGui")
@@ -70,7 +71,13 @@ local function progress()
     if cover then cover.refresh(status.total,status.offline) end
 end
 progress()
-local zones={}
+local zones,chaosMarks={},{}
+local tweenService=game:GetService("TweenService")
+local debris=game:GetService("Debris")
+local function clearChaosMarks()
+    for _,m in chaosMarks do m:Destroy() end
+    table.clear(chaosMarks)
+end
 local function returnHome(result)
     if busy or not profile.running then return end
     local message=profile:finish(result,stage.steps)
@@ -84,6 +91,7 @@ local function returnHome(result)
     table.clear(marks)
     for _,z in zones do z:Destroy() end
     table.clear(zones)
+    clearChaosMarks()
     local lighting=game:GetService("Lighting")
     lighting.FogStart,lighting.FogEnd=120,215
     hub.enter(message,status.total)
@@ -112,6 +120,7 @@ local nearby,threats
 local function refresh()
     for _,p in marks do p:Destroy() end
     table.clear(marks)
+    clearChaosMarks()
     threats=Encounters.threats(state,stage.travellers)
     if stage.boss and stage.boss.active and stage.boss.pos then
         local bx,by=Rules.xy(stage.boss.pos)
@@ -122,7 +131,7 @@ local function refresh()
                 local fx,fy=bx+dir[1]*step,by+dir[2]*step
                 if fy<y1 or fy>y2 or not Rules.floor(fx,fy,state) then break end
                 local cid=Rules.id(fx,fy)
-                if Rules.at(state,cid)~="!" then threats[cid]=threats[cid] or "boss" end
+                if not Rules.isHazard(Rules.at(state,cid)) then threats[cid]=threats[cid] or "boss" end
             end
         end
     end
@@ -133,19 +142,33 @@ local function refresh()
         if zones[id] then continue end
         local zone=mark(V(5.78,.05,5.78),red)
         zone.Position=point(id)+V(0,.19,0)
-        zone.Transparency=.58
+        zone.Transparency=.72
         zones[id]=zone
         for side=0,3 do
-            local edge=mark(V(5.72,.06,.15),red)
+            local edge=mark(V(5.72,.06,.16),red)
+            edge.Transparency=.18
             edge.CFrame=zone.CFrame*CFrame.Angles(0,side*math.pi/2,0)*CF(0,.03,2.78)
             edge.Parent=zone
         end
     end
     moves = Rules.moves(state,form)
+    local hasBreak,hasTimed=false,false
     for id,kind in moves do
         local attack = kind == "attack"
-        local danger = Rules.at(state,id)=="!"
+        local breaking = kind == "break"
+        local tile = Rules.at(state,id)
+        local danger = Rules.isHazard(tile)
+        if tile=="P" or tile=="p" then hasTimed=true end
         if attack then continue end
+        if breaking then
+            hasBreak=true
+            marks[id]=ring(id,gold,4.6)
+            marks[id].Position+=V(0,.12,0)
+            local inner=ring(id,dark,3.6)
+            inner.Position+=V(0,.16,0)
+            inner.Parent=marks[id]
+            continue
+        end
         marks[id] = ring(id, danger and red or dark,2.35)
         if threats[id] then marks[id].Position+=V(0,.22,0) end
         if not danger then
@@ -156,12 +179,14 @@ local function refresh()
             center.Position+=V(0,.2,0)
             center.Parent=marks[id]
         end
-        if Rules.at(state,id)=="!" then marks[id].Position+=V(0,.06,0) end
+        if danger then marks[id].Position+=V(0,.06,0) end
     end
     local text = hints[form]
     if form==3 and state.perks.brakes then text="По прямой • Выбери от 1 до "..Rules.slideRange.." клеток" end
     if not next(moves) then text = "Смени фигуру или начни заново" end
-    for id in moves do if Rules.at(state,id)=="!" then text ..= "   •   Крест — ловушка" break end end
+    if hasBreak then text = "Преграда — ударь фигурой, чтобы сломать" end
+    for id in moves do if Rules.isHazard(Rules.at(state,id)) then text ..= "   •   Ловушка" break end end
+    if hasTimed and not (stage.boss and stage.boss.active) then text = "Цикличная ловушка — бьёт через ход" end
     if stage.lock and stage.limit-math.ceil(state.pos/7)<=5 then
         text=stage.lock=="boss" and "Включи оба крайних рычага" or "Встань на рычаг, чтобы поднять мост"
     elseif math.ceil(state.pos/7)==stage.front+1 and stage.front%25==0 then
@@ -220,6 +245,58 @@ local function refresh()
         text=if stage.stamina<Journey.attackCost then "Мало сил ("..stage.stamina.."/"..Journey.attackCost..") • Обойди врага"
             else "Нажми на врага, чтобы атаковать"
     end
+    local chaos=stage.chaos
+    if chaos then
+        if chaos.press and chaos.press.active and chaos.press.row>=y-2 then
+            text="ПРЕСС НА ПЯТКАХ! Беги вперёд!"
+        end
+        if chaos.cataclysm and not chaos.cataclysm.fired then
+            local catColor=biomeColor(chaos.cataclysm.biome)
+            for _,cid in chaos.cataclysm.cells do
+                local plate=mark(V(5.6,.14,5.6),catColor)
+                plate.Position=point(cid)+V(0,.22,0)
+                plate.Transparency=.36
+                table.insert(chaosMarks,plate)
+                for _,sx in {-2.3,2.3} do
+                    local sp=mark(V(.22,2.4,.22),catColor)
+                    sp.Position=point(cid)+V(sx,1.2,sx)
+                    sp.Transparency=.35
+                    table.insert(chaosMarks,sp)
+                end
+            end
+            text=chaos.cataclysm.name.." • Уйди с подсвеченных клеток!"
+        end
+        if chaos.drop and not chaos.drop.landed then
+            local pos=point(chaos.drop.pos)
+            local beam=mark(V(24,2.8,2.8),red)
+            beam.Shape=Enum.PartType.Cylinder
+            beam.CFrame=CF(pos+V(0,12,0))*CFrame.Angles(0,0,math.pi/2)
+            beam.Transparency=.58
+            table.insert(chaosMarks,beam)
+            local target=ring(chaos.drop.pos,red,5.2)
+            target.Position+=V(0,.2,0)
+            table.insert(chaosMarks,target)
+            text="ДЕСАНТ КОНЯ! Отойди от красной мишени"
+        end
+        if chaos.sniper and not chaos.sniper.fired then
+            local cells=chaos.sniper.cells
+            for _,cid in cells do
+                local bar=mark(V(5.7,.16,5.7),red)
+                bar.Position=point(cid)+V(0,.24,0)
+                bar.Transparency=.42
+                table.insert(chaosMarks,bar)
+            end
+            if #cells>=1 then
+                local p0=point(cells[1])
+                local edgePos=p0+(if chaos.sniper.mode=="row" then V(-5,0,0) else V(0,0,4))
+                local sniperModel=makePiece(chaos.sniper.kind,true,nil,true)
+                sniperModel.Parent=workspace
+                sniperModel:PivotTo(CF(edgePos+V(0,.35,0)))
+                table.insert(chaosMarks,sniperModel)
+            end
+            text="СНАЙПЕР НА РЕЛЬСЕ! Уйди с красной линии"
+        end
+    end
     console.update(form,stage.steps,string.char(64+x)..(y-1),stage.unlock,stage.furthest,Journey.target,stage.stamina,Journey.maxStamina,Journey.attackCost)
     hint.Text = text
 end
@@ -247,7 +324,7 @@ local function sync(data)
     state.seed=data.seed
     state.pos=data.pos
     state.bossPos=(data.boss and data.boss.active) and data.boss.pos or nil
-    draw(state,data.boss)
+    draw(state,data.boss,data.chaos)
     drawDrops(data.drops)
     console.bag(data.bag)
     progress()
@@ -363,7 +440,7 @@ local function move(id)
         hint.Text="Мало сил ("..stage.stamina.."/"..Journey.attackCost..") • Нельзя взять фигуру"
         return
     end
-    if Rules.at(state,id)=="!" and (not warned or dangerId~=id or os.clock()>warned) then
+    if Rules.isHazard(Rules.at(state,id)) and (not warned or dangerId~=id or os.clock()>warned) then
         dangerId=id
         warned=os.clock()+4
         hint.Text="Ловушка! Нажми ещё раз, чтобы рискнуть"
@@ -372,6 +449,7 @@ local function move(id)
     warned=nil
     local a,b = point(state.pos),point(id)
     local capture=moves[id]=="attack"
+    local breaking=moves[id]=="break"
     local style=profile.skins[profile.skin].style
     local trailIndex,hit=0,false
     busy = true
@@ -392,7 +470,7 @@ local function move(id)
             trailIndex=sample
             Motion.trail(style,pose.Position,sample)
         end
-        if capture and not hit and t>=.84 then
+        if (capture or breaking) and not hit and t>=.84 then
             hit=true
             Motion.impact(style,b)
         end
@@ -405,8 +483,16 @@ local function move(id)
         hero:PivotTo(Motion.settle(style,b,t))
     until t>=1
     if gain>0 then UI.reward(gui,gain) end
-    sound.PlaybackSpeed = ({1.35,.93,.7,1.75})[form]
-    sound:Play()
+    if result=="break" then
+        sound.PlaybackSpeed=.82
+        sound:Play()
+    elseif result=="boost" then
+        sound.PlaybackSpeed=1.95
+        sound:Play()
+    else
+        sound.PlaybackSpeed = ({1.35,.93,.7,1.75})[form]
+        sound:Play()
+    end
     if data.attacker then
         hint.Text="Удар противника!"
         enemyAttack(data.attacker,b)
@@ -423,6 +509,74 @@ local function move(id)
     if data.boss and data.boss.shutdown then
         sound.PlaybackSpeed=1.6
         sound:Play()
+    end
+    -- Dramatic animations for fired Chaos Director events.
+    if data.chaos then
+        local c=data.chaos
+        if c.sniper and c.sniper.fired and #c.sniper.cells>=2 then
+            shakeUntil=os.clock()+.3
+            sound.PlaybackSpeed=.45
+            sound:Play()
+            local p1=point(c.sniper.cells[1])
+            local p2=point(c.sniper.cells[#c.sniper.cells])
+            local proj=makePiece(c.sniper.kind,true,nil,true)
+            proj.Parent=workspace
+            local streak=mark(V(1.8,.6,(p2-p1).Magnitude),red)
+            streak.CFrame=CFrame.lookAt((p1+p2)*.5+V(0,1.2,0),p2+V(0,1.2,0))
+            tweenService:Create(streak,TweenInfo.new(.34,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Transparency=1}):Play()
+            debris:AddItem(streak,.38)
+            local st=os.clock()
+            repeat
+                run.RenderStepped:Wait()
+                local u=math.min(1,(os.clock()-st)/.3)
+                proj:PivotTo(CF(p1:Lerp(p2,u)+V(0,.5,0)))
+            until u>=1
+            proj:Destroy()
+        end
+        if c.drop and c.drop.landed then
+            shakeUntil=os.clock()+.28
+            sound.PlaybackSpeed=.52
+            sound:Play()
+            local dp=point(c.drop.pos)
+            local dk=makePiece(2,true,nil,true)
+            dk.Parent=workspace
+            local st=os.clock()
+            repeat
+                run.RenderStepped:Wait()
+                local u=math.min(1,(os.clock()-st)/.24)
+                dk:PivotTo(CF(dp+V(0,(1-u*u)*26,0)))
+            until u>=1
+            dk:Destroy()
+            local wave=mark(V(.2,2,2),red)
+            wave.Shape=Enum.PartType.Cylinder
+            wave.CFrame=CF(dp+V(0,.25,0))*CFrame.Angles(0,0,math.pi/2)
+            tweenService:Create(wave,TweenInfo.new(.34,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Size=V(.1,10,10),Transparency=1}):Play()
+            debris:AddItem(wave,.38)
+        end
+        if c.cataclysm and c.cataclysm.fired then
+            shakeUntil=os.clock()+.28
+            sound.PlaybackSpeed=.48
+            sound:Play()
+            local cc=biomeColor(c.cataclysm.biome)
+            for _,cid in c.cataclysm.cells do
+                local col=mark(V(4.2,10,4.2),cc)
+                col.Position=point(cid)+V(0,5,0)
+                col.Transparency=.22
+                tweenService:Create(col,TweenInfo.new(.38,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Transparency=1,Size=V(.6,14,.6)}):Play()
+                debris:AddItem(col,.42)
+            end
+        end
+        if c.mimic then
+            shakeUntil=os.clock()+.28
+            sound.PlaybackSpeed=.65
+            sound:Play()
+            Motion.impact(style,point(c.mimic.from))
+        end
+        if c.press and c.press.hit then
+            shakeUntil=os.clock()+.32
+            sound.PlaybackSpeed=.4
+            sound:Play()
+        end
     end
     local result=data.result
     local previousRank=stage.furthest
@@ -485,6 +639,8 @@ local function move(id)
     elseif data.boss and data.boss.shutdown then hint.Text="Смотритель отключён! Переходи через мост"
     elseif result=="coin" then hint.Text="Монеты +"..gain.."   •   В кошельке "..profile.coins
     elseif result=="saved" then hint.Text="Сгорел предохранитель"
+    elseif result=="break" then hint.Text="Преграда разрушена"
+    elseif result=="boost" then hint.Text="Импульсная плита   •   +15 сил"
     elseif result=="switch" and not stage.lock then hint.Text="Мост открыт"
     elseif Rules.at(state,id)=="F" and not state.perks.repair then hint.Text="После ухода плита разрушится"
     end
@@ -519,6 +675,17 @@ local function move(id)
             end
         end
     end
+    if data.chaos then
+        if data.chaos.mimic then
+            local src=data.chaos.mimic.source
+            UI.banner(gui,src=="coin" and "МИМИК!" or "ЗАСАДА!",
+                src=="coin" and "Монета оказалась зубастой!" or "Из преграды выскочил враг!",Art.signal)
+        elseif data.chaos.betrayal then
+            UI.banner(gui,"ОБИДЕЛСЯ!",data.chaos.betrayal.name.." переходит в атаку!",Art.signal)
+        elseif data.chaos.press and data.chaos.press.hit then
+            hint.Text="Пресс догнал тебя! Беги вперёд"
+        end
+    end
     busy = false
 end
 
@@ -548,7 +715,8 @@ local function pick(pos)
     local x,y = math.round(p.X/6)+4,1-math.round(p.Z/6)
     local id=Rules.id(x,y)
     if Rules.forbiddenDark(x,y,state) then return id end
-    if Rules.floor(x,y,state) and (moves[id] or state.enemies[id]) then return id end
+    if moves[id] then return id end
+    if Rules.floor(x,y,state) and state.enemies[id] then return id end
     if state.bossPos and id==state.bossPos then return id end
 end
 local function meet(npc)

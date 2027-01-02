@@ -28,8 +28,19 @@ function Rules.biomeRowSafe(d)
     if b > 0 and b < 7777 and d >= b - 3 and d <= b then return true end
     return false
 end
+function Rules.isHazard(c)
+    return c == "!" or c == "P"
+end
 function Rules.isDark(id)
     return id % 2 == 0
+end
+function Rules.breakable(x, y, state)
+    if x < 1 or x > 7 then return false end
+    if state and state.limit and (y > state.limit or y <= state.offset) then return false end
+    if state and state.bossPos and Rules.id(x, y) == state.bossPos then return false end
+    local row = (state and state.rows or Rules.rows)[y - (state and state.offset or 0)]
+    if not row or x > #row then return false end
+    return row:sub(x, x) == "D"
 end
 function Rules.forbiddenDark(x, y, state)
     if not state or not state.biomeActive then return false end
@@ -38,7 +49,7 @@ function Rules.forbiddenDark(x, y, state)
     local row = state.rows[y - state.offset]
     if not row or x > #row then return false end
     local c = row:sub(x, x)
-    if c == "_" or c == "#" or c == "B" or c == "K" or c == "=" or c == "G" then return false end
+    if c == "_" or c == "#" or c == "D" or c == "B" or c == "K" or c == "=" or c == "G" then return false end
     return Rules.isDark(Rules.id(x, y))
 end
 Rules.rows = {
@@ -81,7 +92,7 @@ function Rules.floor(x,y,state)
     local row = (state and state.rows or Rules.rows)[y-(state and state.offset or 0)]
     if not row or x < 1 or x > #row then return false end
     local c = row:sub(x,x)
-    if c == "_" or c == "#" or c == "B" or (c == "G" and state and state.switches > 0) then return false end
+    if c == "_" or c == "#" or c == "D" or c == "B" or (c == "G" and state and state.switches > 0) then return false end
     if Rules.forbiddenDark(x, y, state) then return false end
     return true
 end
@@ -105,7 +116,8 @@ function Rules.moves(state, form)
         return Rules.floor(a,b,state) and not state.enemies[Rules.id(a,b)]
     end
     if form == 1 then
-        if free(x,y+1) then targets[Rules.id(x,y+1)] = "step" end
+        if free(x,y+1) then targets[Rules.id(x,y+1)] = "step"
+        elseif Rules.breakable(x,y+1,state) then targets[Rules.id(x,y+1)] = "break" end
         if overdrive and free(x,y+1) and free(x,y+2) then
             targets[Rules.id(x,y+2)] = "step"
         end
@@ -114,14 +126,19 @@ function Rules.moves(state, form)
         end
         for _,dx in {-1,1} do
             local id = Rules.id(x+dx,y+1)
-            if Rules.floor(x+dx,y+1,state) and state.enemies[id] then targets[id] = "attack" end
+            if Rules.floor(x+dx,y+1,state) and state.enemies[id] then targets[id] = "attack"
+            elseif Rules.breakable(x+dx,y+1,state) then targets[id] = "break" end
         end
     elseif form == 2 then
         for dx = -2,2 do
             for dy = -2,2 do
                 local id = Rules.id(x+dx,y+dy)
-                if math.abs(dx*dy) == 2 and Rules.floor(x+dx,y+dy,state) then
-                    targets[id] = if state.enemies[id] then "attack" else "jump"
+                if math.abs(dx*dy) == 2 then
+                    if Rules.floor(x+dx,y+dy,state) then
+                        targets[id] = if state.enemies[id] then "attack" else "jump"
+                    elseif Rules.breakable(x+dx,y+dy,state) then
+                        targets[id] = "break"
+                    end
                 end
             end
         end
@@ -133,7 +150,10 @@ function Rules.moves(state, form)
             local a,b = x,y
             for step=1,range do
                 local nx,ny = a+dir[1],b+dir[2]
-                if not Rules.floor(nx,ny,state) then break end
+                if not Rules.floor(nx,ny,state) then
+                    if Rules.breakable(nx,ny,state) then targets[Rules.id(nx,ny)] = "break" end
+                    break
+                end
                 local nid = Rules.id(nx,ny)
                 if state.enemies[nid] then
                     targets[nid] = "attack"
@@ -163,7 +183,8 @@ function Rules.move(state, form, dest)
                 for y,row in state.rows do state.rows[y]=row:gsub("B","=") end
             end
         end
-        if tile=="K" or tile=="E" or tile=="$" then Rules.set(state,dest,".") end
+        if tile=="K" or tile=="E" or tile=="$" or tile=="D" then Rules.set(state,dest,".")
+        elseif tile=="J" then Rules.set(state,dest,"j") end
         state.enemies[dest] = nil
         state.pos = dest
         state.steps += 1

@@ -53,6 +53,51 @@ return function(Rules,Encounters,Relics)
         return lane
     end
 
+    -- Multi-row architectural structures per biome (D=breakable, P=timed hazard, J=relay pad).
+    local structures={
+        default={
+            {"##...##","#D.$.D#","#..J..#","##...##"},
+            {"#..#..#",".F.$.F.","#..#..#","D.....D"},
+            {"..D.D..",".D$#$D.","#..J..#",".D...D."},
+        },
+        shifting={
+            {"#.#.#..","P..J..P","..#.#.#","D.$#$.D"},
+            {"##...##",".#D$D#.","P.....P","#..#..#"},
+            {"P.#.#.P","D..$..D","P.#J#.P","..#.#.."},
+        },
+        lightOnly={
+            {"#.D.D.#",".$...$.","#.P.P.#","..D$D.."},
+            {"#..#..#",".P.J.P.","D.$#$.D","#.....#"},
+            {"_#...#_",".D.$.D.","_P...P_","#..J..#"},
+        },
+        molten={
+            {"__...__","_F$J$F_","__.P.__","_D...D_"},
+            {"P.#.#.P",".D.$.D.","#..J..#","P.___.P"},
+            {"$._._.$","F_..._F","D_.P._D","._..._."},
+        },
+        overdrive={
+            {"##...##",".D.$.D.","#P...P#",".$.J.$."},
+            {"#D...D#","..P.P..","D..$..D","#..J..#"},
+            {"P#...#P",".$.D.$.","P#...#P","..J.$.."},
+        },
+    }
+    local function structureRow(seed,d,bId)
+        if Rules.biomeRowSafe(d) or bossSpec(d) or gate(d) or (d>0 and gate(d-1)) or d>=Journey.target then return end
+        local list=structures[bId]
+        if not list then return end
+        local seg=math.floor(d/25)
+        local n=d%25
+        local window,idx
+        if n>=6 and n<=9 then window,idx=1,n-5
+        elseif n>=18 and n<=21 then window,idx=2,n-17
+        else return end
+        local pick=((seed+seg*13+window*7)%#list)+1
+        local line=list[pick][idx]
+        if not line then return end
+        if (seed+seg+window)%2==1 then line=string.reverse(line) end
+        return line
+    end
+
     local function row(seed,d,unlock)
         if d==Journey.target then return "GGGGGGG" end
         local b=bossSpec(d)
@@ -72,17 +117,26 @@ return function(Rules,Encounters,Relics)
         end
         local cells=table.create(7,".")
         local bId=Rules.biome(d,seed).id
-        local bag=if bId=="shifting" then "###...$F_"
-            elseif bId=="lightOnly" then "...$#_!.."
-            elseif bId=="molten" then "FF_!.$..#"
-            else "__#F..$!."
-        for x=1,7 do
-            local k=pick(#bag)
-            cells[x]=bag:sub(k,k)
+        local template=structureRow(seed,d,bId)
+        if template then
+            for x=1,7 do cells[x]=template:sub(x,x) end
+        else
+            local bag=if bId=="shifting" then "......##D$F_P"
+                elseif bId=="lightOnly" then ".......$#D_!P"
+                elseif bId=="molten" then "......FF_!D$P#"
+                elseif bId=="overdrive" then "......__#D$!P"
+                else "......__#FD$!"
+            for x=1,7 do
+                local k=pick(#bag)
+                cells[x]=bag:sub(k,k)
+            end
         end
         if bId=="lightOnly" and not Rules.biomeRowSafe(d) then
             for x=1,7 do
-                if cells[x]=="$" and Rules.isDark(d*7+x) then cells[x]="." end
+                local ch=cells[x]
+                if Rules.isDark(d*7+x) and (ch=="D" or ch=="P" or ch=="J" or ch=="$" or ch=="F" or ch=="!") then
+                    cells[x]="."
+                end
             end
         end
         -- A pawn/bishop path changes file at most once per rank.
@@ -101,6 +155,14 @@ return function(Rules,Encounters,Relics)
         self.boss=nil
         self.seed=seed
         self.wallPhase=0
+        self.ambushSeq=0
+        self.stall=0
+        self.pressRow=nil
+        self.pendingSniper=nil
+        self.pendingDrop=nil
+        self.pendingCataclysm=nil
+        self.betrayal=nil
+        self.chaos=nil
         self.biome=Rules.biome(0,seed)
         -- After the ending, allow a fresh practice run without replaying the finale.
         self.best=self.total==Journey.target and 0 or self.total
@@ -128,7 +190,7 @@ return function(Rules,Encounters,Relics)
                     local fx,fy=bx+dir[1]*step,by+dir[2]*step
                     if fy<y1 or fy>y2 or not Rules.floor(fx,fy,state) then break end
                     local cid=Rules.id(fx,fy)
-                    if Rules.at(state,cid)~="!" then cells[cid]=true end
+                    if not Rules.isHazard(Rules.at(state,cid)) then cells[cid]=true end
                 end
             end
             return cells
@@ -198,10 +260,67 @@ return function(Rules,Encounters,Relics)
             end
             return table.concat(out)
         end
+        local function isMimicCoin(rank,file)
+            if rank<10 or Rules.biomeRowSafe(rank) or bossSpec(rank) then return false end
+            if file==safeLane(seed,rank,self.unlock) then return false end
+            return (seed+rank*31+file*17)%5==0
+        end
+        local function hasSafeEscape(state,blockedSet,unlock,furthest)
+            for f=1,4 do
+                if not unlock[f] or furthest<unlock[f] then continue end
+                for dest,kind in Rules.moves(state,f) do
+                    if kind~="attack" and kind~="break" and not Rules.isHazard(Rules.at(state,dest)) and not blockedSet[dest] then
+                        return true
+                    end
+                end
+            end
+            return false
+        end
+        local function findAdjacentOpen(state,centerPos,avoidPos)
+            local cx,cy=Rules.xy(centerPos)
+            for radius=1,2 do
+                for dy=-radius,radius do
+                    for dx=-radius,radius do
+                        if math.max(math.abs(dx),math.abs(dy))~=radius then continue end
+                        local nx,ny=cx+dx,cy+dy
+                        if nx<1 or nx>7 or ny<=state.offset or ny>(state.limit or state.offset+#state.rows) then continue end
+                        local nid=Rules.id(nx,ny)
+                        if nid==avoidPos or nid==state.pos or nid==state.bossPos then continue end
+                        if not state.enemies[nid] and Rules.floor(nx,ny,state) and Rules.at(state,nid)=="." then
+                            return nid
+                        end
+                    end
+                end
+            end
+        end
+        local function activeAmbushCount()
+            local count=0
+            for _,npc in self.travellers do
+                if npc.origin<0 then count+=1 end
+            end
+            return count
+        end
+        local function takeHit()
+            if self.perks.shield then
+                self.perks.shield-=1
+                if self.perks.shield==0 then self.perks.shield=nil end
+                return "blocked"
+            else
+                self.health-=1
+                if self.health<=0 then
+                    self.health=0
+                    self.done=true
+                    return "death"
+                end
+                return "hit"
+            end
+        end
+        local mimicCoins={}
         local function rebuild(x,d,advance)
             local offset=math.max(0,self.front-10)
             local last=math.min(Journey.target,self.front+16)
             local rows={}
+            mimicCoins={}
             local limit=math.min(last,(math.floor(self.front/50)+1)*50,
                 (math.floor(self.front/777)+1)*777)
             self.lock=nil
@@ -215,6 +334,8 @@ return function(Rules,Encounters,Relics)
                     for file=1,7 do
                         if self.loot[i*7+file] and line:sub(file,file)=="$" then
                             line=line:sub(1,file-1).."."..line:sub(file+1)
+                        elseif line:sub(file,file)=="$" and isMimicCoin(i,file) then
+                            table.insert(mimicCoins,i*7+file)
                         end
                     end
                 end
@@ -237,7 +358,11 @@ return function(Rules,Encounters,Relics)
                     limit=i
                     self.lock=gate(i)
                 end
-                rows[#rows+1]=shiftWalls(line,i,x,d)
+                local resolved=shiftWalls(line,i,x,d)
+                if resolved:find("P",1,true) and (self.wallPhase+i)%2==1 then
+                    resolved=resolved:gsub("P","p")
+                end
+                rows[#rows+1]=resolved
             end
             self.state=Rules.new(rows,self.perks,offset,limit+1)
             self.state.biomeActive=true
@@ -264,10 +389,17 @@ return function(Rules,Encounters,Relics)
             self.travellers={}
             self.front=checkpoint
             self.wallPhase=0
+            self.stall=0
+            self.pressRow=nil
+            self.pendingSniper=nil
+            self.pendingDrop=nil
+            self.pendingCataclysm=nil
+            self.betrayal=nil
             self.bossTurn=0
             self.bossPos=nil
             self.boss=nil
             rebuild(4,checkpoint)
+            self.chaos={mimicCoins=mimicCoins}
             if activeSpec and checkpoint>=activeSpec.start-3 and switchesLeft>0 then
                 self.bossTurn=1
                 local spawnPos=Rules.id(4,activeSpec.gate+1)
@@ -283,6 +415,7 @@ return function(Rules,Encounters,Relics)
         function self:act(action,form,dest)
             if self.done then return end
             self.pickup=nil
+            self.betrayal=nil
             if self.offer then
                 if action~="choose" or not table.find(self.offer,form) then return end
                 local perk=Journey.upgrades[form][1]
@@ -350,13 +483,22 @@ return function(Rules,Encounters,Relics)
             self.best=math.max(self.best,d)
             self.total=math.max(self.total,d)
             local event="step"
-            if tile=="!" then
+            local pendingMimicSpawn
+            if Rules.isHazard(tile) then
                 if not self.perks.shield then self.done=true event="death"
                 else
                     self.perks.shield-=1
                     if self.perks.shield==0 then self.perks.shield=nil end
                     event="saved"
                 end
+            elseif kind=="break" then
+                event="break"
+                if d>=6 and not bossSpec(d) and (seed+dest)%4==0 then
+                    pendingMimicSpawn={from=dest,kind=((seed+dest)%2)+1,source="crate",hit=false}
+                end
+            elseif tile=="J" then
+                self.stamina=math.min(Journey.maxStamina,self.stamina+15)
+                event="boost"
             elseif tile=="K" then
                 event="switch"
                 if active.key and not self.loot[dest] then
@@ -370,38 +512,117 @@ return function(Rules,Encounters,Relics)
                 event="coin"
             elseif tile=="$" and not self.loot[dest] then
                 self.loot[dest]=true
-                self.coins+=(if self.perks.profit then 2 else 1)+(active.die and 1 or 0)
-                event="coin"
+                if isMimicCoin(d,x) then
+                    event=takeHit()
+                    pendingMimicSpawn={from=dest,kind=1,source="coin",hit=true}
+                else
+                    self.coins+=(if self.perks.profit then 2 else 1)+(active.die and 1 or 0)
+                    event="coin"
+                end
             end
             self.attacker=attacker
+            local tookHit=event=="death" or event=="hit" or event=="blocked" or event=="saved"
             if attacker and not self.done then
                 for _,npc in self.travellers do
                     -- populate consumes the first tick on this turn.
                     if npc.pos==attacker then npc.cooldown=3 break end
                 end
-                if self.perks.shield then
-                    self.perks.shield-=1
-                    if self.perks.shield==0 then self.perks.shield=nil end
-                    event="blocked"
-                else
-                    self.health-=1
-                    if self.health==0 then self.done=true event="death" else event="hit" end
-                end
+                event=takeHit()
+                tookHit=true
             end
             if checkpoint and not self.done then
                 self.health=math.min(Journey.maxHealth,self.health+(active.heart and 2 or 1))
             end
             local flippedLast=prevBossActive and tile=="K" and prevBossLeft<=1
-            local bossHit=(not flippedLast) and prevCells~=nil and prevCells[dest]~=nil and tile~="!" and not attacker and not self.done
+            local bossHit=(not flippedLast) and prevCells~=nil and prevCells[dest]~=nil and not Rules.isHazard(tile) and not attacker and not self.done
             local strike=bossHit and {from=prevBossPos,to=dest} or nil
             if bossHit then
-                if self.perks.shield then
-                    self.perks.shield-=1
-                    if self.perks.shield==0 then self.perks.shield=nil end
-                    event="blocked"
+                event=takeHit()
+                tookHit=true
+            end
+            -- Resolve active Chaos Director telegraphs (sniper, sky-drop, biome cataclysm).
+            local firedSniper,firedDrop,firedCataclysm,pendingDropSpawn
+            if self.pendingSniper then
+                local sn=self.pendingSniper
+                sn.fired=true
+                for _,cid in sn.cells do
+                    local sx,sy=Rules.xy(cid)
+                    if sy>self.state.offset and sy<=self.state.limit and Rules.at(self.state,cid)=="D" then
+                        saveCell(sy-1,sx,".")
+                    end
+                end
+                if not self.done and not tookHit and table.find(sn.cells,dest) then
+                    event=takeHit()
+                    tookHit=true
+                    sn.hit=true
+                end
+                firedSniper=sn
+                self.pendingSniper=nil
+            end
+            if self.pendingDrop then
+                local dr=self.pendingDrop
+                dr.landed=true
+                if not self.done and dest==dr.pos then
+                    if not tookHit then
+                        event=takeHit()
+                        tookHit=true
+                        dr.hit=true
+                    end
+                    pendingDropSpawn={at=dr.pos,bounce=true}
                 else
-                    self.health-=1
-                    if self.health==0 then self.done=true event="death" else event="hit" end
+                    pendingDropSpawn={at=dr.pos,bounce=false}
+                end
+                firedDrop=dr
+                self.pendingDrop=nil
+            end
+            if self.pendingCataclysm then
+                local cat=self.pendingCataclysm
+                cat.fired=true
+                if cat.biome=="molten" then
+                    for _,cid in cat.cells do
+                        local cx,cy=Rules.xy(cid)
+                        if cy>self.state.offset and cy<=self.state.limit and Rules.at(self.state,cid)=="." then
+                            if cid==dest or cx~=safeLane(seed,cy-1,self.unlock) then
+                                saveCell(cy-1,cx,"_")
+                            end
+                        end
+                    end
+                elseif cat.biome=="shifting" then
+                    self.wallPhase+=1
+                end
+                if not self.done and not tookHit and table.find(cat.cells,dest) then
+                    event=takeHit()
+                    tookHit=true
+                    cat.hit=true
+                end
+                firedCataclysm=cat
+                self.pendingCataclysm=nil
+            end
+            -- Rear Press Wave wakes up after 3 turns without advancing front.
+            local pressHit=false
+            if prevBossActive or d==0 then
+                self.stall=0
+                self.pressRow=nil
+            elseif self.front>oldFront then
+                self.stall=0
+                if self.pressRow and self.front-self.pressRow>=5 then
+                    self.pressRow=nil
+                end
+            else
+                self.stall+=1
+                if self.stall==3 then
+                    self.pressRow=math.max(0,d-2)
+                elseif self.stall>3 then
+                    self.pressRow=(self.pressRow or math.max(0,d-2))+1
+                end
+                if self.pressRow and self.pressRow>=d and not self.done then
+                    if not tookHit then
+                        event=takeHit()
+                        tookHit=true
+                        pressHit=true
+                    end
+                    self.pressRow=math.max(0,d-2)
+                    self.stall=2
                 end
             end
             if not self.done then
@@ -414,6 +635,106 @@ return function(Rules,Encounters,Relics)
                 end
             end
             rebuild(x,d,true)
+            local chaosMimic
+            if pendingMimicSpawn and not self.done then
+                local sp
+                if activeAmbushCount()<3 then
+                    sp=findAdjacentOpen(self.state,pendingMimicSpawn.from,dest)
+                    if sp then Encounters.spawnAmbush(self,sp,pendingMimicSpawn.kind) end
+                end
+                chaosMimic={pos=sp or pendingMimicSpawn.from,from=pendingMimicSpawn.from,
+                    kind=pendingMimicSpawn.kind,source=pendingMimicSpawn.source,hit=pendingMimicSpawn.hit}
+            end
+            if pendingDropSpawn and not self.done then
+                local dp=pendingDropSpawn.at
+                local dx,dy=Rules.xy(dp)
+                local target=if pendingDropSpawn.bounce or dp==self.state.pos or self.state.enemies[dp] or not Rules.floor(dx,dy,self.state) or Rules.at(self.state,dp)~="." then
+                    findAdjacentOpen(self.state,dp,self.state.pos) else dp
+                if target then Encounters.spawnAmbush(self,target,2) end
+            end
+            -- Schedule next telegraphed chaos event (always verified dodgeable).
+            local inBoss=activeSpec~=nil and d>=activeSpec.start-3 and switchesLeft>0
+            if not self.done and not inBoss and d>=10 and not Rules.biomeRowSafe(d) and not self.pendingSniper and not self.pendingDrop and not self.pendingCataclysm then
+                if self.steps%7==0 then
+                    local mode=(math.floor(self.steps/7)%2==0) and "row" or "diag"
+                    local targetY=d+2
+                    if targetY<=self.state.limit and not Rules.biomeRowSafe(targetY-1) then
+                        local cells,cellSet={},{}
+                        if mode=="row" then
+                            for fx=1,7 do
+                                local cid=Rules.id(fx,targetY)
+                                table.insert(cells,cid)
+                                cellSet[cid]=true
+                            end
+                        else
+                            local stepX=(x<=4) and 1 or -1
+                            for offset=-3,3 do
+                                local fx,fy=x+stepX*offset,targetY+offset
+                                if fx>=1 and fx<=7 and fy>self.state.offset and fy<=self.state.limit and not Rules.biomeRowSafe(fy-1) then
+                                    local cid=Rules.id(fx,fy)
+                                    table.insert(cells,cid)
+                                    cellSet[cid]=true
+                                end
+                            end
+                        end
+                        if #cells>=2 and hasSafeEscape(self.state,cellSet,self.unlock,self.furthest) then
+                            self.pendingSniper={mode=mode,kind=mode=="row" and 3 or 4,cells=cells,fired=false,hit=false}
+                        end
+                    end
+                elseif self.steps%9==0 and activeAmbushCount()<2 and self.biome.id~="lightOnly" then
+                    local candidates={{x,d+2},{x-1,d+2},{x+1,d+2},{x,d+3}}
+                    for _,c in candidates do
+                        local fx,fy=c[1],c[2]
+                        if fx>=1 and fx<=7 and fy>self.state.offset and fy<=self.state.limit and not Rules.biomeRowSafe(fy-1) then
+                            local cid=Rules.id(fx,fy)
+                            if not self.state.enemies[cid] and Rules.floor(fx,fy,self.state) and Rules.at(self.state,cid)=="." then
+                                if hasSafeEscape(self.state,{[cid]=true},self.unlock,self.furthest) then
+                                    self.pendingDrop={pos=cid,landed=false,hit=false}
+                                    break
+                                end
+                            end
+                        end
+                    end
+                elseif self.steps%11==0 and self.biome.id~="default" then
+                    local bId=self.biome.id
+                    local name,raw
+                    if bId=="molten" then
+                        name="Выброс лавы"
+                        raw={{x,d+2},{x-1,d+2},{x+1,d+2},{x,d+1}}
+                    elseif bId=="overdrive" then
+                        name="Прожектор Караула"
+                        local sx=x>=7 and -1 or 1
+                        raw={{x,d+2},{x+sx,d+2},{x,d+3},{x+sx,d+3}}
+                    elseif bId=="lightOnly" then
+                        name="Резонанс стекла"
+                        raw={{x,d+2},{x-1,d+1},{x+1,d+1},{x-1,d+3}}
+                    else
+                        name="Сбой редуктора"
+                        raw={{x-1,d+2},{x,d+2},{x+1,d+2},{x,d+1}}
+                    end
+                    local cells,cellSet={},{}
+                    for _,c in raw do
+                        local fx,fy=c[1],c[2]
+                        if fx>=1 and fx<=7 and fy>self.state.offset and fy<=self.state.limit and not Rules.biomeRowSafe(fy-1) and not Rules.forbiddenDark(fx,fy,self.state) then
+                            local cid=Rules.id(fx,fy)
+                            table.insert(cells,cid)
+                            cellSet[cid]=true
+                        end
+                    end
+                    if #cells>=2 and hasSafeEscape(self.state,cellSet,self.unlock,self.furthest) then
+                        self.pendingCataclysm={biome=bId,name=name,cells=cells,fired=false,hit=false}
+                    end
+                end
+            end
+            self.chaos={
+                sniper=firedSniper or self.pendingSniper,
+                drop=firedDrop or self.pendingDrop,
+                cataclysm=firedCataclysm or self.pendingCataclysm,
+                mimic=chaosMimic,
+                betrayal=self.betrayal,
+                press=self.pressRow and {active=true,row=self.pressRow,stall=self.stall,hit=pressHit} or nil,
+                mimicCoins=mimicCoins,
+            }
             if activeSpec and d>=activeSpec.start-3 and switchesLeft>0 and not self.done then
                 self.bossTurn+=1
                 local fromPos,newPos

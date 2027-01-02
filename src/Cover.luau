@@ -93,7 +93,13 @@ return function(gui,profile,hub)
     local logoScale=Instance.new("UIScale",logo)
     local list=panel(root,180,385,340,258)
     local listScale=Instance.new("UIScale",list)
-    local balance=text(root,180,520,350,22,"",amber,16,Enum.Font.RobotoCondensed)
+    local balancePill=panel(root,180,520,336,30,hex("101614"))
+    Instance.new("UICorner",balancePill).CornerRadius=UDim.new(0,15)
+    local balanceStroke=Instance.new("UIStroke",balancePill)
+    balanceStroke.Color=hex("8e693a")
+    balanceStroke.Thickness=1
+    balanceStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+    local balance=text(balancePill,168,15,320,26,"",amber,15,Enum.Font.RobotoCondensed)
     local buttons={}
     local selected,hover=1,nil
     local state="menu"
@@ -124,11 +130,25 @@ return function(gui,profile,hub)
         local pill=panel(b,158,29,282,48,amber)
         pill.BackgroundTransparency=1
         Instance.new("UICorner",pill).CornerRadius=UDim.new(0,6)
+        local pillStroke=Instance.new("UIStroke",pill)
+        pillStroke.Color=amber
+        pillStroke.Thickness=1
+        pillStroke.Transparency=1
+        pillStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
         local name=text(b,158,29,300,52,title,ivory,29,Enum.Font.RobotoCondensed)
         local pointer=panel(b,158,30,1,1)
         for _,s in {-1,1} do
             panel(pointer,s*112,0,10,10,amber).Rotation=45
             panel(pointer,s*135,0,31,1,amber)
+        end
+        local beacon
+        if i==3 then
+            beacon=panel(b,258,29,9,9,hex("ffda7a"))
+            beacon.Rotation=45
+            beacon.Visible=false
+            local bStroke=Instance.new("UIStroke",beacon)
+            bStroke.Color=umber
+            bStroke.Thickness=1
         end
         b.MouseEnter:Connect(function() hover=i tick(2.6,.03) end)
         b.MouseLeave:Connect(function() if hover==i then hover=nil end end)
@@ -136,7 +156,7 @@ return function(gui,profile,hub)
         b.MouseButton1Up:Connect(function() name.Position=P(158,29) end)
         b.MouseLeave:Connect(function() name.Position=P(158,29) end)
         b.Activated:Connect(function() tick(1.8,.08) choose(i) end)
-        buttons[i]={label=name,indicator=pointer,pill=pill,weight=0}
+        buttons[i]={label=name,indicator=pointer,pill=pill,pillStroke=pillStroke,beacon=beacon,weight=0}
     end
     local stage,animate,origin=build(profile.skins[profile.skin])
     local saved={}
@@ -163,6 +183,7 @@ return function(gui,profile,hub)
         local word=total==0 and "Играть" or (total==7777 and "Тренировка" or "Продолжить")
         buttons[1].label.Text=word
         buttons[3].label.Text=profile.quest=="ready" and "Награда" or "Задание"
+        if buttons[3].beacon then buttons[3].beacon.Visible=profile.quest=="ready" end
         local n=profile.coins
         local wordCoins=if n%100>=11 and n%100<=14 then "монет" elseif n%10==1 then "монета"
             elseif n%10>=2 and n%10<=4 then "монеты" else "монет"
@@ -212,7 +233,7 @@ return function(gui,profile,hub)
             listScale.Scale=.82
             logo.Position=P(180,270+(-h*.5+52)/s+73)
             list.Position=P(180,270+h*.5/s-135)
-            balance.Position=P(180,270+h*.5/s-24)
+            balancePill.Position=P(180,270+h*.5/s-24)
         else
             local small=h<494
             scale.Scale=math.min(w*.399/360,small and (h-52)/453 or (h-66)/555,1.75)
@@ -221,7 +242,7 @@ return function(gui,profile,hub)
             root.Position=U(.246,0,.5,15)
             logo.Position=P(180,small and 123 or 124)
             list.Position=P(180,small and 345 or 385)
-            balance.Position=P(180,small and 487 or 520)
+            balancePill.Position=P(180,small and 487 or 520)
         end
     end
     local function cameraPose(camera,t,zoom)
@@ -291,8 +312,13 @@ return function(gui,profile,hub)
             item.weight+=(target-item.weight)*math.min(1,dt*15)
             item.label.TextColor3=ivory:Lerp(amber,item.weight)
             item.label.TextSize=27+item.weight*4
-            item.pill.BackgroundTransparency=1-item.weight*.13
+            item.pill.BackgroundTransparency=1-item.weight*.16
+            item.pillStroke.Transparency=1-item.weight*.58
             item.indicator.Visible=item.weight>.45
+            if item.beacon and item.beacon.Visible then
+                local pulse=.5+.5*math.sin(time*4.5)
+                item.beacon.Size=P(8+pulse*3,8+pulse*3)
+            end
         end
         if transition==1 and state=="leaving" then
             if pending==1 or pending==5 then

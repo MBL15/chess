@@ -160,7 +160,16 @@ return function(gui,profile,startRun)
         for i,s in stations do
 
             if i==3 then
-                s.caption.Text=profile.quest=="ready" and "Награда +15" or s.title
+                local ready=profile.quest=="ready"
+                s.caption.Text=ready and "Награда +15" or s.title
+                local targetColor=ready and Color3.fromRGB(168,118,34) or Color3.fromRGB(16,22,20)
+                if s.button:GetAttribute("BaseColor")~=targetColor then
+                    s.button:SetAttribute("BaseColor",targetColor)
+                    s.button.BackgroundColor3=targetColor
+                    local inlay=s.button:FindFirstChild("Inlay")
+                    local rim=inlay and inlay:FindFirstChildOfClass("UIStroke")
+                    if rim then rim.Color=ready and Color3.fromRGB(250,234,198) or Color3.fromRGB(142,105,58) end
+                end
                 s.figure:PivotTo(CF(origin+s.base+V(0,springHeight,0)))
             end
         end

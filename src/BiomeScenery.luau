@@ -30,7 +30,7 @@ local function build(parent,base,id,index)
     end
     local function lamp(part)
         local l=Instance.new("PointLight")
-        l.Color,l.Range,l.Brightness=glow,21,1.65
+        l.Color,l.Range,l.Brightness=glow,21,1.1
         l.Parent=part
     end
     local function rotor(p)
@@ -117,25 +117,26 @@ local function build(parent,base,id,index)
         lamp(disk(center,1.5,1.4,glow,lit,prism))
         for k=-2,2 do
             local p=F(k*5.5,-2,72)*R(0,0,-.32)
-            block(p,3.8,.7,15,rgb(89,106,155),Enum.Material.Glass).Transparency=.25
-            block(p*F(1.9,0,0),.14,.75,15,glow,lit)
+            block(p,3.8,.7,15,rgb(68,78,112),Enum.Material.Glass).Transparency=.35
+            block(p*F(1.9,0,0),.12,.55,15,rgb(112,92,158),Enum.Material.SmoothPlastic)
         end
         animate=function(t) prism:PivotTo(base*center*R(0,t*.46,0)) end
     elseif id=="molten" then
         local mouth=F(0,6,2)
         disk(mouth,9,3,iron)
         disk(mouth*F(0,0,1.6),7.8,.6,ink)
-        local fire=disk(mouth*F(0,0,2),6.8,.4,glow,lit)
+        local fire=disk(mouth*F(0,0,2),6.8,.4,rgb(212,92,32),lit)
         lamp(fire)
         for k=-3,3 do block(mouth*F(k*2,0,2.65),.9,14,1,ink) end
         for _,y in {2,10} do block(F(0,y,5),15,.8,.9,iron) end
-        block(F(0,-1.7,6),5,3.5,8,glow,lit)
+        block(F(0,-1.7,6),5,3.5,8,rgb(176,68,22),Enum.Material.SmoothPlastic)
         for _,z in {69,78} do
-            block(F(0,-2.8,z),30,1,5,glow,lit)
+            block(F(0,-2.8,z),30,1,5,rgb(42,30,26),Enum.Material.Slate)
+            block(F(0,-2.72,z),30,.9,1.8,rgb(176,68,22),Enum.Material.SmoothPlastic)
             for _,s in {-1,1} do block(F(0,-2.3,z+s*2.7),30,2,1,iron) end
         end
         for k=-1,1 do block(F(k*10,-1,74),2,.5,20,ink) end
-        animate=function(t) fire.Color=glow:Lerp(rgb(255,189,72),.42+.2*math.sin(4*t)+.18*math.sin(7*t)) end
+        animate=function(t) fire.Color=rgb(196,82,28):Lerp(rgb(232,138,54),.32+.14*math.sin(4*t)+.1*math.sin(7*t)) end
     elseif id=="overdrive" then
         -- Castellated sentry tower with a tracking search lens.
         block(F(0,6,2),14,20,4,rgb(49,71,64),stone)
@@ -154,7 +155,7 @@ local function build(parent,base,id,index)
         for k=-2,2 do
             local p=F(k*6,-2,73)
             block(p,5.5,2.5,12,iron)
-            for _,s in {-1,1} do block(p*F(0,1.28,s*1.4)*R(0,s*.65,0),.5,.16,3.6,glow,lit) end
+            for _,s in {-1,1} do block(p*F(0,1.28,s*1.4)*R(0,s*.65,0),.35,.14,3.4,rgb(64,132,116),Enum.Material.SmoothPlastic) end
         end
         animate=function(t) lens:PivotTo(base*socket*R(0,.52*math.sin(t),0)) end
     end

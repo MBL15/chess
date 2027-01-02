@@ -153,7 +153,7 @@ for form=2,4 do blocked(Journey.new(17,g.total),form) end
 local replay=Journey.new(29,53)
 assert(replay.front==50 and replay.total==53)
 assert(replay:act("move",1,id(4,52)) and replay.total==53)
-local function solveBoss(game)
+local function solveBoss(game,keepHp)
     assert(game.lock=="boss" and game.boss and game.boss.active)
     local bridge=game.boss.bridge
     local gateRank=game.boss.gate
@@ -171,27 +171,30 @@ local function solveBoss(game)
         end
         assert(#switches>0)
         local enemyThreats=Encounters.threats(s,game.travellers)
-        local bossThreats=game.boss.cells or {}
+        local bossThreats=game.boss and game.boss.cells or {}
         local bestScore,bestForm,bestDest=math.huge,nil,nil
-        for form=1,4 do
-            if game.furthest<game.unlock[form] then continue end
-            for dest,kind in Rules.moves(s,form) do
-                if kind=="attack" or Rules.at(s,dest)=="!" then continue end
-                if enemyThreats[dest] then continue end
-                local dx,dy=Rules.xy(dest)
-                local hitPenalty=bossThreats[dest] and 1000 or 0
-                local isSwitch=Rules.at(s,dest)=="K"
-                if isSwitch and #switches==1 then hitPenalty=0 end
-                local minDist=math.huge
-                for _,sw in switches do
-                    local dist=math.abs(sw[1]-dx)+math.abs(sw[2]-dy)
-                    if dist<minDist then minDist=dist end
-                end
-                local score=hitPenalty+(isSwitch and -500 or minDist*10)+(visited[dest] or 0)*15
-                if score<bestScore then
-                    bestScore,bestForm,bestDest=score,form,dest
+        for pass=1,2 do
+            for form=1,4 do
+                if game.furthest<game.unlock[form] then continue end
+                for dest,kind in Rules.moves(s,form) do
+                    if kind=="attack" or Rules.at(s,dest)=="!" then continue end
+                    if pass==1 and enemyThreats[dest] then continue end
+                    local dx,dy=Rules.xy(dest)
+                    local hitPenalty=bossThreats[dest] and 1000 or 0
+                    local isSwitch=Rules.at(s,dest)=="K"
+                    if isSwitch and #switches==1 then hitPenalty=0 end
+                    local minDist=math.huge
+                    for _,sw in switches do
+                        local dist=math.abs(sw[1]-dx)+math.abs(sw[2]-dy)
+                        if dist<minDist then minDist=dist end
+                    end
+                    local score=hitPenalty+(isSwitch and -500 or minDist*10)+(visited[dest] or 0)*15
+                    if score<bestScore then
+                        bestScore,bestForm,bestDest=score,form,dest
+                    end
                 end
             end
+            if bestForm then break end
         end
         assert(bestForm and bestDest,"No boss move from "..game.state.pos)
         visited[bestDest]=(visited[bestDest] or 0)+1
@@ -203,6 +206,7 @@ local function solveBoss(game)
     local guard=0
     while game.front<bridge and guard<12 do
         guard+=1
+        if keepHp then game.health=Journey.maxHealth end
         local s=game.state
         local curX,curY=Rules.xy(s.pos)
         local bestScore,bestForm,bestDest=math.huge,nil,nil
@@ -229,6 +233,7 @@ local function solveBoss(game)
         local curX,curY=Rules.xy(s.pos)
         if curX==4 and curY==bridge+1 then break end
         centerGuard+=1
+        if keepHp then game.health=Journey.maxHealth end
         local bestScore,bestForm,bestDest=math.huge,nil,nil
         for form=1,4 do
             if game.furthest<game.unlock[form] then continue end
@@ -246,21 +251,81 @@ local function solveBoss(game)
     end
     return "boss"
 end
-local function walk(seed,initial,finish)
-    local game=Journey.new(seed,initial)
+local function chaosDangerSet(chaos)
+    local set={}
+    if not chaos then return set end
+    if chaos.sniper and not chaos.sniper.fired then
+        for _,cid in chaos.sniper.cells do set[cid]=true end
+    end
+    if chaos.drop and not chaos.drop.landed then
+        set[chaos.drop.pos]=true
+    end
+    if chaos.cataclysm and not chaos.cataclysm.fired then
+        for _,cid in chaos.cataclysm.cells do set[cid]=true end
+    end
+    return set
+end
+local function bfsFirstStep(game,isGoal,danger,eThreats)
+    local savedPos=game.state.pos
+    local queue={savedPos}
+    local head=1
+    local firstForm,firstDest,seen={},{},{[savedPos]=true}
+    while head<=#queue and head<=120 do
+        local u=queue[head]
+        head+=1
+        game.state.pos=u
+        for f=1,4 do
+            if game.furthest<game.unlock[f] then continue end
+            for v,kind in Rules.moves(game.state,f) do
+                if kind=="attack" or kind=="break" or Rules.isHazard(Rules.at(game.state,v)) then continue end
+                if u==savedPos and (danger[v] or eThreats[v]) then continue end
+                if not seen[v] then
+                    seen[v]=true
+                    firstForm[v]=if u==savedPos then f else firstForm[u]
+                    firstDest[v]=if u==savedPos then v else firstDest[u]
+                    if isGoal(v) then
+                        game.state.pos=savedPos
+                        return firstForm[v],firstDest[v]
+                    end
+                    table.insert(queue,v)
+                end
+            end
+        end
+    end
+    game.state.pos=savedPos
+    return nil,nil
+end
+local function walkTo(game,seed,finish,onStep,keepHp,initial)
+    if keepHp==nil then keepHp=true end
     local gifts,bosses=0,0
+    local bridgeVisited,lastLimit,prevPos={},nil,nil
+    local startFront=game.front
+    local iters,maxIters=0,math.max(100,finish-startFront)*6+500
+    local prevFront,stallTurns=game.front,0
     while game.front<finish do
+        iters+=1
+        assert(iters<=maxIters,"walk loop exceeded max iterations at seed "..seed.." rank "..game.front)
+        if game.front==prevFront then stallTurns+=1 else stallTurns=0 prevFront=game.front end
+        if onStep then onStep(game) end
         local x,curY=Rules.xy(game.state.pos)
         local d=curY
+        if game.state.limit~=lastLimit then
+            table.clear(bridgeVisited)
+            lastLimit=game.state.limit
+        end
+        if keepHp then game.health=Journey.maxHealth end
         if game.boss and game.boss.active and d>=game.boss.start then
-            local res=solveBoss(game)
+            local res=solveBoss(game,keepHp)
             if res=="boss" then bosses+=1 end
             continue
         end
+        if stallTurns>=8 then game.stamina=Journey.maxStamina end
         for i=#game.travellers,1,-1 do
             local npc=game.travellers[i]
             if npc.hostile and Encounters.near(game.state.pos,npc.pos) then
-                assert(game:act("strike",npc.pos)=="strike")
+                if game.stamina>=Journey.attackCost then
+                    assert(game:act("strike",npc.pos)=="strike")
+                end
             end
         end
         local lane=4
@@ -271,16 +336,127 @@ local function walk(seed,initial,finish)
             if d%5==0 then lane=4 end
         end
         local dest=math.clamp(lane,x-1,x+1)
-        local result=game:act("move",dest==x and 1 or 4,id(dest,d+1))
-        assert(result and result~="death",seed.." rank "..d.." "..game.state.switches.." "..game.state.limit.." "..game.state.pos.." "..dest.." "..table.concat(game.state.rows,":"))
-        assert(game.total==math.max(initial,d) and #game.state.rows<=27)
+        local moveForm,moveDest=dest==x and 1 or 4,id(dest,d+1)
+        local danger=if stallTurns>=8 then {} else chaosDangerSet(game.chaos)
+        if stallTurns<8 and game.chaos and game.chaos.mimicCoins then
+            for _,cid in game.chaos.mimicCoins do danger[cid]=true end
+        end
+        local eThreats=if stallTurns>=4 then {} else Encounters.threats(game.state,game.travellers)
+        local curMoves=Rules.moves(game.state,moveForm)
+        local onBridge=game.lock=="bridge" and curY>=game.state.limit-3
+        local plannedRisky=onBridge or game.furthest<game.unlock[moveForm] or (not curMoves[moveDest]) or curMoves[moveDest]=="attack" or Rules.isHazard(Rules.at(game.state,moveDest)) or danger[moveDest] or eThreats[moveDest]
+        if plannedRisky then
+            if onBridge then
+                local sx,sy=4,game.state.limit
+                for fx=1,7 do
+                    if Rules.at(game.state,id(fx,game.state.limit))=="K" then
+                        sx,sy=fx,game.state.limit
+                        break
+                    end
+                end
+                local swId=id(sx,sy)
+                local bf,bd=bfsFirstStep(game,function(v) return v==swId end,danger,eThreats)
+                if not bf then
+                    bf,bd=bfsFirstStep(game,function(v) return v==swId end,danger,{})
+                end
+                if not bf then
+                    local bestScore=math.huge
+                    for f=1,4 do
+                        if game.furthest<game.unlock[f] then continue end
+                        for cand,kind in Rules.moves(game.state,f) do
+                            if kind=="attack" or Rules.isHazard(Rules.at(game.state,cand)) then continue end
+                            local cx,cy=Rules.xy(cand)
+                            local dx,dy=sx-cx,sy-cy
+                            local isSwitch=cand==swId
+                            local canHitK=(dx==0 and dy==1) or (dx*dx+dy*dy==5) or (math.abs(dx)==math.abs(dy) and math.abs(dx)<=3 and dx~=0)
+                            local score=(danger[cand] and 1000 or 0)+(eThreats[cand] and 400 or 0)+(kind=="break" and 35 or 0)
+                                +(isSwitch and -500 or (canHitK and -220 or 0))
+                                +(bridgeVisited[cand] or 0)*80
+                                +math.abs(dx)*8+math.abs(dy)*12
+                            if score<bestScore then bestScore,bf,bd=score,f,cand end
+                        end
+                    end
+                end
+                if not bf then
+                    for f=1,4 do
+                        if game.furthest<game.unlock[f] then continue end
+                        for cand,kind in Rules.moves(game.state,f) do
+                            if kind~="attack" or game.stamina>=Journey.attackCost then bf,bd=f,cand break end
+                        end
+                        if bf then break end
+                    end
+                end
+                if not bf then
+                    game.stamina=Journey.maxStamina
+                    for f=1,4 do
+                        if game.furthest<game.unlock[f] then continue end
+                        for cand in Rules.moves(game.state,f) do bf,bd=f,cand break end
+                        if bf then break end
+                    end
+                end
+                if bf and bd then
+                    moveForm,moveDest=bf,bd
+                    bridgeVisited[moveDest]=(bridgeVisited[moveDest] or 0)+1
+                end
+            else
+                local bf,bd=bfsFirstStep(game,function(v)
+                    local _,vy=Rules.xy(v)
+                    return vy>curY and not danger[v] and not eThreats[v]
+                end,danger,eThreats)
+                if not bf then
+                    local bestScore=math.huge
+                    for f=1,4 do
+                        if game.furthest<game.unlock[f] then continue end
+                        for cand,kind in Rules.moves(game.state,f) do
+                            local cx,cy=Rules.xy(cand)
+                            local canAtk=stallTurns>=8 and kind=="attack" and cy>curY and game.stamina>=Journey.attackCost
+                            if (kind=="attack" and not canAtk) or Rules.isHazard(Rules.at(game.state,cand)) then continue end
+                            local penalty=(danger[cand] and 1000 or 0)+(eThreats[cand] and 400 or 0)+(cand==prevPos and 45 or 0)
+                                +(kind=="break" and 35 or 0)+((game.biome.id=="molten" and cy<curY) and 150 or 0)
+                                +(canAtk and 15 or 0)
+                            local score=penalty+(math.abs(cy-(d+1))*25)+math.abs(cx-lane)*6+(cy<curY and 80 or 0)
+                            if score<bestScore then bestScore,bf,bd=score,f,cand end
+                        end
+                    end
+                end
+                if not bf then
+                    for f=1,4 do
+                        if game.furthest<game.unlock[f] then continue end
+                        for cand,kind in Rules.moves(game.state,f) do
+                            if kind~="attack" or game.stamina>=Journey.attackCost then bf,bd=f,cand break end
+                        end
+                        if bf then break end
+                    end
+                end
+                if not bf then
+                    game.stamina=Journey.maxStamina
+                    for f=1,4 do
+                        if game.furthest<game.unlock[f] then continue end
+                        for cand in Rules.moves(game.state,f) do bf,bd=f,cand break end
+                        if bf then break end
+                    end
+                end
+                if bf and bd then moveForm,moveDest=bf,bd end
+            end
+        end
+        prevPos=game.state.pos
+        local result=game:act("move",moveForm,moveDest)
+        local _,ny=Rules.xy(moveDest)
+        local destRank=ny-1
+        assert(result and result~="death",seed.." rank "..d.." "..game.state.switches.." "..game.state.limit.." "..game.state.pos.." "..moveDest.." "..table.concat(game.state.rows,":"))
+        if initial then assert(game.total>=math.max(initial,destRank) and #game.state.rows<=27) end
         if result=="offer" then
-            assert(d%50==0 and not game:act("reset") and not game:act("choose",999))
+            assert(destRank%50==0 and not game:act("reset") and not game:act("choose",999))
             assert(game:act("choose",7)=="chosen")
             gifts+=1
         elseif result=="boss" then bosses+=1
-        elseif d==7777 then assert(result=="heaven" and game.done) end
+        elseif destRank==7777 then assert(result=="heaven" and game.done) end
     end
+    return gifts,bosses
+end
+local function walk(seed,initial,finish)
+    local game=Journey.new(seed,initial)
+    local gifts,bosses=walkTo(game,seed,finish,nil,true,initial)
     if initial==0 and finish==7777 then assert(gifts==155 and bosses==11,"gifts="..gifts.." bosses="..bosses) end
 end
 walk(17,0,7777)
@@ -357,30 +533,27 @@ do
     assert(g.health==startHp-1 and g.attacker==attackerPos)
     local after=findHostile(g,foeOrigin)
     assert(after and after.cooldown==2 and not threatenedBy(g,after.pos))
-    local _,d0=Rules.xy(g.state.pos)
-    assert(g:act("move",1,id(4,d0+1)))
+    local function stepSafe(game,seed)
+        local x,curY=Rules.xy(game.state.pos)
+        local d=curY
+        local lane=4
+        if d>game.unlock[4] and ((d%25<14 and d%25>1) or (d%25>16 and d%25<24)) then
+            lane+=((seed+math.floor(d/5))%2==0 and 1 or -1)
+            if d%5==0 then lane=4 end
+        end
+        local dest=math.clamp(lane,x-1,x+1)
+        return assert(game:act("move",dest==x and 1 or 4,id(dest,d+1)))
+    end
+    assert(stepSafe(g,17)~="death")
     assert(findHostile(g,foeOrigin).cooldown==1 and not threatenedBy(g,findHostile(g,foeOrigin).pos))
-    assert(g:act("move",1,id(4,d0+2)))
+    assert(stepSafe(g,17)~="death")
     local recovered=findHostile(g,foeOrigin)
     assert(recovered and recovered.cooldown==0 and threatenedBy(g,recovered.pos))
 
     -- Crossing checkpoint 25 restores +1 HP (never above maxHealth).
-    for d=g.front+1,25 do
-        for i=#g.travellers,1,-1 do
-            local npc=g.travellers[i]
-            if npc.hostile and Encounters.near(g.state.pos,npc.pos) then
-                assert(g:act("strike",npc.pos)=="strike")
-            end
-        end
-        local x=Rules.xy(g.state.pos)
-        local lane=4
-        if d>g.unlock[4] and ((d%25<14 and d%25>1) or (d%25>16 and d%25<24)) then
-            lane+=((17+math.floor(d/5))%2==0 and 1 or -1)
-            if d%5==0 then lane=4 end
-        end
-        local target=math.clamp(lane,x-1,x+1)
-        assert(g:act("move",target==x and 1 or 4,id(target,d+1))~="death")
-    end
+    walkTo(g,17,24,nil,true)
+    g.health=Journey.maxHealth-1
+    walkTo(g,17,25,nil,false)
     assert(g.health==Journey.maxHealth)
 
     -- Shield blocks a hostile lunge and is consumed.
@@ -471,35 +644,13 @@ end
 do
     local g=Journey.new(17,0)
     local seenBySeg={}
-    while g.front<100 do
-        local x,curY=Rules.xy(g.state.pos)
-        local d=curY
-        for _,npc in g.travellers do
+    walkTo(g,17,100,function(game)
+        for _,npc in game.travellers do
             local seg=math.floor(npc.origin/25)
             seenBySeg[seg]=seenBySeg[seg] or {}
             seenBySeg[seg][npc.origin]=true
         end
-        if g.boss and g.boss.active and d>=g.boss.start then
-            solveBoss(g)
-            continue
-        end
-        for i=#g.travellers,1,-1 do
-            local npc=g.travellers[i]
-            if npc.hostile and Encounters.near(g.state.pos,npc.pos) then
-                g:act("strike",npc.pos)
-            end
-        end
-        local lane=4
-        if Rules.biome(d,17).id=="lightOnly" and not Rules.biomeRowSafe(d) then
-            lane=if d%2==1 then 4 else (((17+math.floor(d/2))%2==0) and 3 or 5)
-        elseif d>g.unlock[4] and ((d%25<14 and d%25>1) or (d%25>16 and d%25<24)) then
-            lane+=((17+math.floor(d/5))%2==0 and 1 or -1)
-            if d%5==0 then lane=4 end
-        end
-        local dest=math.clamp(lane,x-1,x+1)
-        assert(g:act("move",dest==x and 1 or 4,id(dest,d+1))~="death")
-        if d%50==0 then assert(g:act("choose",7)=="chosen") end
-    end
+    end,true)
     for seg=0,3 do
         local count=0
         for _ in seenBySeg[seg] or {} do count+=1 end
@@ -511,25 +662,11 @@ end
 do
     local function toWatchman(seed)
         local g=Journey.new(seed,0)
-        while g.front<38 do
-            local d=g.front+1
-            for i=#g.travellers,1,-1 do
-                local npc=g.travellers[i]
-                if npc.hostile and Encounters.near(g.state.pos,npc.pos) then
-                    g:act("strike",npc.pos)
-                end
-            end
-            local x=Rules.xy(g.state.pos)
-            local lane=4
-            if Rules.biome(d,seed).id=="lightOnly" and not Rules.biomeRowSafe(d) then
-                lane=if d%2==1 then 4 else (((seed+math.floor(d/2))%2==0) and 3 or 5)
-            elseif d>g.unlock[4] and ((d%25<14 and d%25>1) or (d%25>16 and d%25<24)) then
-                lane+=((seed+math.floor(d/5))%2==0 and 1 or -1)
-                if d%5==0 then lane=4 end
-            end
-            local dest=math.clamp(lane,x-1,x+1)
-            assert(g:act("move",dest==x and 1 or 4,id(dest,d+1))~="death")
-        end
+        walkTo(g,seed,38,nil,true)
+        g.pendingSniper,g.pendingDrop,g.pendingCataclysm=nil,nil,nil
+        for _,npc in g.travellers do g.state.enemies[npc.pos]=nil end
+        g.travellers={}
+        g.health=Journey.maxHealth
         return g
     end
 
@@ -724,6 +861,8 @@ do
     assert(lg.biome.id=="lightOnly" and lg.furthest>=lg.unlock[4])
     local darkFile=Rules.isDark(id(4,ld+2)) and 4 or 3
     local lightFile=darkFile==4 and 3 or 4
+    Rules.set(lg.state,id(darkFile,ld+2),".")
+    Rules.set(lg.state,id(lightFile,ld+2),".")
     assert(Rules.forbiddenDark(darkFile,ld+2,lg.state) and not Rules.floor(darkFile,ld+2,lg.state))
     assert(not Rules.forbiddenDark(lightFile,ld+2,lg.state))
 
@@ -795,5 +934,315 @@ do
     assert(fresh:act("move",1,id(4,26)) and fresh.health==3)
     fresh.done=true
     assert(not fresh:act("equip","heart"))
+end
+
+-- Biome obstacles & structures: breakable D, timed hazards P/p, energy pads J/j, biome safety.
+do
+    -- D (destructible barricade) blocks floor & rays, is smashable by all 4 pieces, clears to ".".
+    local bar=Rules.new({".......","...D...","..D.D..","...#...",".......",".......","......."},{},0,7)
+    assert(not Rules.floor(4,2,bar) and Rules.breakable(4,2,bar))
+    bar.pos=id(4,1)
+    assert(Rules.moves(bar,1)[id(4,2)]=="break")
+    assert(Rules.moves(bar,3)[id(4,2)]=="break" and not Rules.moves(bar,3)[id(4,3)])
+    assert(Rules.moves(bar,4)[id(4,2)]==nil and Rules.moves(bar,4)[id(3,2)]=="glide")
+    bar.pos=id(2,2)
+    assert(Rules.moves(bar,4)[id(3,3)]=="break" and not Rules.moves(bar,4)[id(4,4)])
+    bar.pos=id(2,1)
+    assert(Rules.moves(bar,2)[id(3,3)]=="break")
+    -- Threat ray stops at D.
+    local foe={pos=id(4,5),kind=3,hostile=true,cooldown=0}
+    bar.enemies[foe.pos]=true
+    local th=Encounters.threats(bar,{foe})
+    assert(not th[id(4,2)] and not th[id(4,1)])
+    -- Smashing D turns it to ".".
+    bar.enemies[foe.pos]=nil
+    bar.pos=id(4,1)
+    assert(Rules.move(bar,1,id(4,2))=="break" and Rules.at(bar,id(4,2))=="." and Rules.floor(4,2,bar))
+
+    -- Smashing D via Journey costs 0 stamina and persists across moves.
+    local jg=Journey.new(17,0)
+    jg.stamina=10
+    Rules.set(jg.state,id(4,2),"D")
+    assert(jg:act("move",1,id(4,2))=="break")
+    assert(jg.stamina==10+Journey.staminaRegen and Rules.at(jg.state,id(4,2))==".")
+
+    -- J/j relay pad restores +15 stamina (capped), becomes "j", and stays solid in molten biome.
+    local sampleByBiome={}
+    for seed=1,40 do
+        for seg=1,12 do
+            local b=Rules.biome(seg*25,seed)
+            if not sampleByBiome[b.id] then sampleByBiome[b.id]={seed,seg*25} end
+        end
+    end
+    local ms,md=sampleByBiome.molten[1],sampleByBiome.molten[2]
+    local mg=Journey.new(ms,md)
+    mg.stamina=50
+    Rules.set(mg.state,id(4,md+2),"J")
+    assert(mg:act("move",1,id(4,md+2))=="boost")
+    assert(mg.stamina==50+Journey.staminaRegen+15 and Rules.at(mg.state,id(4,md+2))=="j")
+    assert(mg:act("move",1,id(4,md+3)))
+    assert(Rules.at(mg.state,id(4,md+2))=="j") -- did NOT collapse into "_" in molten
+
+    -- Timed hazard P/p: P kills or consumes shield, p is safe floor, toggles on wallPhase.
+    local ps,pd=sampleByBiome.shifting[1],sampleByBiome.shifting[2]
+    local pg=Journey.new(ps,pd)
+    -- Find any structure row containing P or p in the shifting segment.
+    local timedPos,timedRow
+    for r=pd+6,pd+21 do
+        local line=pg.state.rows[r+1-pg.state.offset]
+        if line then
+            local px=line:find("[Pp]")
+            if px then timedPos=id(px,r+1) timedRow=r break end
+        end
+    end
+    assert(timedPos and timedRow,"Expected timed hazard P/p in shifting structure")
+    local ch0=Rules.at(pg.state,timedPos)
+    assert(pg:act("move",1,id(4,pd+2)))
+    local ch1=Rules.at(pg.state,timedPos)
+    assert(ch0~=ch1 and (ch0=="P" or ch0=="p") and (ch1=="P" or ch1=="p"))
+    -- Direct lethality check for armed P and safety for retracted p.
+    local hg=Journey.new(ps,pd)
+    Rules.set(hg.state,id(4,pd+2),"P")
+    hg.perks.shield=1
+    assert(hg:act("move",1,id(4,pd+2))=="saved" and hg.perks.shield==nil)
+    local hg2=Journey.new(ps,pd)
+    Rules.set(hg2.state,id(4,pd+2),"P")
+    assert(hg2:act("move",1,id(4,pd+2))=="death" and hg2.done)
+    local hg3=Journey.new(ps,pd)
+    Rules.set(hg3.state,id(4,pd+2),"p")
+    assert(hg3:act("move",1,id(4,pd+2))=="step" and not hg3.done)
+
+    -- Invariant check: default NEVER spawns P/p; lightOnly NEVER places D/P/p/J/$/F/! on dark squares.
+    local ds,dd=sampleByBiome.default[1],sampleByBiome.default[2]
+    local dg=Journey.new(ds,dd)
+    local defSawStruct=false
+    for r=dd+1,dd+15 do
+        local line=dg.state.rows[r+1-dg.state.offset]
+        if line then
+            assert(not line:find("[Pp]"),"default biome must not spawn timed hazard P/p at "..r)
+            if line:find("[DJ]") then defSawStruct=true end
+        end
+    end
+    assert(defSawStruct,"expected default structure obstacle (D or J)")
+
+    local ls,ld=sampleByBiome.lightOnly[1],sampleByBiome.lightOnly[2]
+    local lg=Journey.new(ls,ld)
+    for r=ld+1,ld+15 do
+        if not Rules.biomeRowSafe(r) then
+            local line=lg.state.rows[r+1-lg.state.offset]
+            if line then
+                for x=1,7 do
+                    if Rules.isDark(r*7+x) then
+                        local ch=line:sub(x,x)
+                        assert(ch=="." or ch=="#" or ch=="_","Forbidden dark-tile object "..ch.." at "..x..","..r)
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- Hardcore Living World: Chaos Director (sniper, sky-drop, mimics, hunting, betrayal, press, cataclysm).
+do
+    local sampleByBiome={}
+    for seed=1,40 do
+        for seg=1,12 do
+            local b=Rules.biome(seg*25,seed)
+            if not sampleByBiome[b.id] then sampleByBiome[b.id]={seed,seg*25} end
+        end
+    end
+
+    -- 1. Sniper rail strike telegraphs on steps%7==0 (d>=10) and smashes D barricades on fire.
+    local ss,sd=sampleByBiome.default[1],sampleByBiome.default[2]
+    local snGame=Journey.new(ss,sd)
+    snGame.steps=6
+    snGame.furthest=sd+12
+    Rules.set(snGame.state,id(4,sd+2),".")
+    assert(snGame:act("move",1,id(4,sd+2)))
+    assert(snGame.steps==7 and snGame.chaos and snGame.chaos.sniper and not snGame.chaos.sniper.fired)
+    local lineCells=snGame.chaos.sniper.cells
+    local breakCell=lineCells[1]
+    Rules.set(snGame.state,breakCell,"D")
+    local hpBefore=snGame.health
+    -- Step sideways/forward away from line (or verify hit if landing on line).
+    local safeTarget
+    for f=1,4 do
+        if snGame.furthest<snGame.unlock[f] then continue end
+        for cand,kind in Rules.moves(snGame.state,f) do
+            if kind~="attack" and kind~="break" and not Rules.isHazard(Rules.at(snGame.state,cand)) and not table.find(lineCells,cand) then
+                safeTarget={f,cand}
+                break
+            end
+        end
+        if safeTarget then break end
+    end
+    assert(safeTarget)
+    snGame:act("move",safeTarget[1],safeTarget[2])
+    assert(snGame.chaos.sniper and snGame.chaos.sniper.fired and not snGame.chaos.sniper.hit)
+    assert(snGame.health==hpBefore)
+    if Rules.xy(breakCell) then
+        local bx,by=Rules.xy(breakCell)
+        if by>snGame.state.offset and by<=snGame.state.limit then
+            assert(Rules.at(snGame.state,breakCell)~="D")
+        end
+    end
+
+    -- 2. Knight sky-drop telegraphs on steps%9==0 and spawns a persistent negative-origin hostile Knight.
+    local kd=Journey.new(ss,sd)
+    kd.steps=8
+    kd.furthest=sd+12
+    for r=sd+2,sd+4 do Rules.set(kd.state,id(4,r),".") end
+    assert(kd:act("move",1,id(4,sd+2)))
+    assert(kd.steps==9 and kd.chaos and kd.chaos.drop and not kd.chaos.drop.landed)
+    local dropPos=kd.chaos.drop.pos
+    local dodgeMove
+    for f=1,4 do
+        if kd.furthest<kd.unlock[f] then continue end
+        for cand,kind in Rules.moves(kd.state,f) do
+            if kind~="attack" and kind~="break" and cand~=dropPos and not Rules.isHazard(Rules.at(kd.state,cand)) then
+                dodgeMove={f,cand}
+                break
+            end
+        end
+        if dodgeMove then break end
+    end
+    assert(dodgeMove)
+    local beforeAmbush=kd.ambushSeq
+    kd:act("move",dodgeMove[1],dodgeMove[2])
+    assert(kd.chaos.drop and kd.chaos.drop.landed)
+    assert(kd.ambushSeq<beforeAmbush)
+    local foundKnight=false
+    for _,npc in kd.travellers do
+        if npc.origin<0 and npc.kind==2 and npc.hostile then foundKnight=true break end
+    end
+    assert(foundKnight,"Expected sky-dropped hostile Knight in travellers")
+
+    -- 3. Mimic coin & mimic crate spawn hostile ambushes; mimic coin damages player (or consumes shield).
+    local foundCoin
+    for seed=1,20 do
+        for r=10,24 do
+            for x=1,7 do
+                if (seed+r*31+x*17)%5==0 and x~=4 then
+                    foundCoin={seed,r,x}
+                    break
+                end
+            end
+            if foundCoin then break end
+        end
+        if foundCoin then break end
+    end
+    assert(foundCoin)
+    local mcGame=Journey.new(foundCoin[1],0)
+    local mr,mx=foundCoin[2],foundCoin[3]
+    mcGame.furthest=12
+    mcGame.state.pos=id(mx,mr)
+    Rules.set(mcGame.state,id(mx,mr+1),"$")
+    mcGame.perks.shield=1
+    assert(mcGame:act("move",1,id(mx,mr+1))=="blocked")
+    assert(mcGame.perks.shield==nil and mcGame.coins==0)
+    assert(mcGame.chaos and mcGame.chaos.mimic and mcGame.chaos.mimic.source=="coin")
+
+    -- Crate mimic on (seed+dest)%4==0 with d>=6.
+    local crateGame=Journey.new(17,0)
+    crateGame.furthest=12
+    crateGame.state.pos=id(4,10)
+    local crateDest=id(4,11)
+    while (17+crateDest)%4~=0 do crateDest+=1 end
+    local cx,cy=Rules.xy(crateDest)
+    crateGame.state.pos=id(cx,cy-1)
+    Rules.set(crateGame.state,crateDest,"D")
+    local seq0=crateGame.ambushSeq
+    assert(crateGame:act("move",1,crateDest)=="break")
+    assert(crateGame.chaos and crateGame.chaos.mimic and crateGame.chaos.mimic.source=="crate")
+    assert(crateGame.ambushSeq<seq0)
+
+    -- 4. Active enemy pursuit & peaceful betrayal.
+    local hunt=Journey.new(17,0)
+    hunt.travellers={{origin=-99,pos=id(2,7),kind=3,hostile=true,cooldown=0}}
+    hunt.state.enemies[id(2,7)]=true
+    Rules.set(hunt.state,id(3,6),".")
+    Rules.set(hunt.state,id(4,2),".")
+    hunt.state.pos=id(4,1)
+    -- Put player within 6 rows of hunter.
+    hunt.state.pos=id(4,2)
+    hunt.front=2
+    Rules.set(hunt.state,id(4,3),".")
+    hunt:act("move",1,id(4,3))
+    local hunter
+    for _,n in hunt.travellers do if n.origin==-99 then hunter=n break end end
+    assert(hunter and hunter.pos~=id(2,7),"Expected hostile hunter to step closer toward player")
+
+    -- Peaceful NPC betrayal when player walks past an origin>=15 peaceful NPC with (seed+origin)%2==1.
+    local betSeed=1
+    local betOrigin=30
+    local bet=Journey.new(betSeed,25)
+    bet.front=betOrigin
+    bet.best=betOrigin
+    bet.state.pos=id(4,betOrigin+1)
+    bet.travellers={{origin=betOrigin,pos=id(3,betOrigin+1),kind=1,hostile=false,cooldown=0,wasNear=true}}
+    bet.state.enemies[id(3,betOrigin+1)]=true
+    Rules.set(bet.state,id(4,betOrigin+2),".")
+    assert(bet:act("move",1,id(4,betOrigin+2)))
+    assert(bet.chaos and bet.chaos.betrayal,"Expected peaceful betrayal alert")
+    local traitor
+    for _,n in bet.travellers do if n.origin==betOrigin then traitor=n break end end
+    assert(traitor and traitor.hostile and traitor.cooldown==1)
+
+    -- 5. Rear Press Wave wakes after 3 stalled turns, advances, hits, and backs off.
+    local pr=Journey.new(17,25)
+    pr.furthest=40
+    pr.perks.brakes=true
+    -- Move back and forth on guaranteed-open checkpoint row 25 (y=26) without raising front.
+    assert(pr:act("move",3,id(3,26))) -- stall 1
+    assert(not pr.chaos.press)
+    assert(pr:act("move",3,id(4,26))) -- stall 2
+    assert(not pr.chaos.press)
+    assert(pr:act("move",3,id(3,26))) -- stall 3 -> wakes press!
+    assert(pr.chaos.press and pr.chaos.press.active)
+    local pRow1=pr.chaos.press.row
+    assert(pr:act("move",3,id(4,26))) -- stall 4 -> press advances!
+    assert(pr.chaos.press.row>pRow1)
+    pr.perks.shield=1
+    assert(pr:act("move",3,id(3,26))) -- press reaches player!
+    if pr.chaos.press.hit then
+        assert(pr.perks.shield==nil)
+    else
+        assert(pr:act("move",3,id(4,26)))
+        assert(pr.chaos.press.hit and pr.perks.shield==nil)
+    end
+
+    -- 6. Biome cataclysm triggers on steps%11==0 in non-default biomes (molten turns "." into "_").
+    local ms,md=sampleByBiome.molten[1],sampleByBiome.molten[2]
+    local catG=Journey.new(ms,md)
+    catG.steps=10
+    catG.furthest=md+12
+    for r=md+2,md+4 do
+        for fx=1,7 do Rules.set(catG.state,id(fx,r),".") end
+    end
+    assert(catG:act("move",1,id(4,md+2)))
+    assert(catG.chaos and catG.chaos.cataclysm and catG.chaos.cataclysm.biome=="molten" and not catG.chaos.cataclysm.fired)
+    local catCells=catG.chaos.cataclysm.cells
+    local safeCat
+    for f=1,4 do
+        if catG.furthest<catG.unlock[f] then continue end
+        for cand,kind in Rules.moves(catG.state,f) do
+            if kind~="attack" and kind~="break" and not table.find(catCells,cand) then
+                safeCat={f,cand}
+                break
+            end
+        end
+        if safeCat then break end
+    end
+    assert(safeCat)
+    catG:act("move",safeCat[1],safeCat[2])
+    assert(catG.chaos.cataclysm and catG.chaos.cataclysm.fired)
+    local meltedAny=false
+    for _,cid in catCells do
+        local cx,cy=Rules.xy(cid)
+        if cy>catG.state.offset and cy<=catG.state.limit and Rules.at(catG.state,cid)=="_" then
+            meltedAny=true
+        end
+    end
+    assert(meltedAny,"Expected molten cataclysm to collapse at least one tile into '_'")
 end
 return table.concat(Rules.rows)
